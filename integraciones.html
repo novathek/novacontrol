@@ -1,0 +1,482 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Integraciones y APIs — NovaControl</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet"/>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-background": "#181c20","outline": "#8f6f6c","surface-variant": "#e0e3e8","on-tertiary-fixed": "#071e27","error": "#ba1a1a","surface": "#f7f9ff","surface-container-high": "#e5e8ee","primary": "#af101a","on-tertiary": "#ffffff","background": "#f7f9ff","primary-container": "#d32f2f","on-secondary-fixed": "#1a1c1c","primary-fixed-dim": "#ffb3ac","error-container": "#ffdad6","surface-container-lowest": "#ffffff","on-primary-fixed": "#410003","on-tertiary-container": "#e9f7ff","surface-dim": "#d7dadf","on-primary-fixed-variant": "#930010","outline-variant": "#e4beba","inverse-primary": "#ffb3ac","secondary-container": "#dfe0e0","on-surface-variant": "#5b403d","surface-container-highest": "#e0e3e8","surface-tint": "#ba1a20","tertiary": "#455b65","on-primary-container": "#fff2f0","tertiary-fixed": "#cfe6f2","on-secondary-container": "#616363","on-primary": "#ffffff","primary-fixed": "#ffdad6","surface-bright": "#f7f9ff","on-error": "#ffffff","secondary": "#5d5f5f","surface-container-low": "#f1f4f9","inverse-on-surface": "#eef1f6","on-tertiary-fixed-variant": "#354a53","on-surface": "#181c20","secondary-fixed-dim": "#c6c6c7","inverse-surface": "#2d3135","on-secondary": "#ffffff","on-secondary-fixed-variant": "#454747","tertiary-container": "#5e737d","on-error-container": "#93000a","secondary-fixed": "#e2e2e2","tertiary-fixed-dim": "#b4cad6","surface-container": "#ebeef3"
+          },
+          "borderRadius": {"DEFAULT": "0.25rem","lg": "0.5rem","xl": "0.75rem","full": "9999px"},
+          "spacing": {"stack_sm": "8px","stack_lg": "24px","container_padding_desktop": "32px","container_padding_mobile": "16px","gutter": "24px","stack_md": "16px","base": "8px","sidebar_width": "280px"},
+          "fontFamily": {"body-md": ["Inter"],"label-lg": ["Inter"],"display-lg": ["Inter"],"headline-lg": ["Inter"],"title-md": ["Inter"],"body-lg": ["Inter"],"label-md": ["Inter"],"headline-lg-mobile": ["Inter"],"title-lg": ["Inter"]},
+          "fontSize": {"body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],"label-lg": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],"display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],"headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],"title-md": ["16px", {"lineHeight": "24px", "fontWeight": "600"}],"body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],"label-md": ["11px", {"lineHeight": "16px", "fontWeight": "500"}],"headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],"title-lg": ["20px", {"lineHeight": "28px", "fontWeight": "600"}]}
+        }
+      }
+    }
+  </script>
+  <style>
+    body { background-color: #f7f9ff; color: #181c20; font-family: 'Inter', sans-serif; }
+    .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+    .custom-scrollbar::-webkit-scrollbar { width: 4px; }
+    .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+    .custom-scrollbar::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 4px; }
+    .shadow-ambient-1 { box-shadow: 0 1px 2px 0 rgba(0,0,0,0.05), 0 1px 3px 0 rgba(0,0,0,0.1); }
+    .integration-card:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+    .integration-card { transition: transform 0.2s, box-shadow 0.2s; }
+  </style>
+</head>
+<body class="bg-surface">
+
+  <!-- Sidebar -->
+  <nav class="bg-[#212529] fixed left-0 top-0 h-full w-[280px] shadow-lg flex flex-col py-6 z-50 overflow-y-auto custom-scrollbar">
+    <a href="index.html" class="px-6 mb-8 flex items-center gap-3 hover:opacity-90 transition-opacity">
+      <div class="w-10 h-10 rounded bg-primary-container flex items-center justify-center shrink-0">
+        <span class="font-bold text-white text-lg">NC</span>
+      </div>
+      <div>
+        <div class="text-[20px] font-bold text-white leading-tight">NovaControl</div>
+        <p class="text-[11px] text-secondary-fixed-dim opacity-80 uppercase tracking-wider">Paint & Hardware ERP</p>
+      </div>
+    </a>
+    <div class="flex-1 px-4 space-y-1">
+      <a href="index.html" class="flex items-center gap-3 px-4 py-3 rounded-lg border-l-4 border-transparent text-secondary-fixed-dim hover:text-white hover:bg-secondary-container/5 transition-colors">
+        <span class="material-symbols-outlined">dashboard</span>
+        <span class="font-label-lg text-label-lg">Panel Principal</span>
+      </a>
+      <a href="ventas.html" class="flex items-center gap-3 px-4 py-3 rounded-lg border-l-4 border-transparent text-secondary-fixed-dim hover:text-white hover:bg-secondary-container/5 transition-colors">
+        <span class="material-symbols-outlined">point_of_sale</span>
+        <span class="font-label-lg text-label-lg">Ventas / POS</span>
+      </a>
+      <a href="inventario.html" class="flex items-center gap-3 px-4 py-3 rounded-lg border-l-4 border-transparent text-secondary-fixed-dim hover:text-white hover:bg-secondary-container/5 transition-colors">
+        <span class="material-symbols-outlined">inventory_2</span>
+        <span class="font-label-lg text-label-lg">Inventario</span>
+      </a>
+      <a href="clientes.html" class="flex items-center gap-3 px-4 py-3 rounded-lg border-l-4 border-transparent text-secondary-fixed-dim hover:text-white hover:bg-secondary-container/5 transition-colors">
+        <span class="material-symbols-outlined">group</span>
+        <span class="font-label-lg text-label-lg">Clientes</span>
+      </a>
+      <a href="sucursales.html" class="flex items-center gap-3 px-4 py-3 rounded-lg border-l-4 border-transparent text-secondary-fixed-dim hover:text-white hover:bg-secondary-container/5 transition-colors">
+        <span class="material-symbols-outlined">store</span>
+        <span class="font-label-lg text-label-lg">Sucursales</span>
+      </a>
+      <a href="usuarios.html" class="flex items-center gap-3 px-4 py-3 rounded-lg border-l-4 border-transparent text-secondary-fixed-dim hover:text-white hover:bg-secondary-container/5 transition-colors">
+        <span class="material-symbols-outlined">manage_accounts</span>
+        <span class="font-label-lg text-label-lg">Usuarios</span>
+      </a>
+      <a href="compras.html" class="flex items-center gap-3 px-4 py-3 rounded-lg border-l-4 border-transparent text-secondary-fixed-dim hover:text-white hover:bg-secondary-container/5 transition-colors">
+        <span class="material-symbols-outlined">shopping_cart</span>
+        <span class="font-label-lg text-label-lg">Compras</span>
+      </a>
+      <a href="finanzas.html" class="flex items-center gap-3 px-4 py-3 rounded-lg border-l-4 border-transparent text-secondary-fixed-dim hover:text-white hover:bg-secondary-container/5 transition-colors">
+        <span class="material-symbols-outlined">payments</span>
+        <span class="font-label-lg text-label-lg">Finanzas</span>
+      </a>
+      <a href="analytics.html" class="flex items-center gap-3 px-4 py-3 rounded-lg border-l-4 border-transparent text-secondary-fixed-dim hover:text-white hover:bg-secondary-container/5 transition-colors">
+        <span class="material-symbols-outlined">analytics</span>
+        <span class="font-label-lg text-label-lg">Analítica</span>
+      </a>
+      <a href="tintometria.html" class="flex items-center gap-3 px-4 py-3 rounded-lg border-l-4 border-transparent text-secondary-fixed-dim hover:text-white hover:bg-secondary-container/5 transition-colors">
+        <span class="material-symbols-outlined">palette</span>
+        <span class="font-label-lg text-label-lg">Tintometría</span>
+      </a>
+      <a href="logistica.html" class="flex items-center gap-3 px-4 py-3 rounded-lg border-l-4 border-transparent text-secondary-fixed-dim hover:text-white hover:bg-secondary-container/5 transition-colors">
+        <span class="material-symbols-outlined">local_shipping</span>
+        <span class="font-label-lg text-label-lg">Logística</span>
+      </a>
+      <a href="integraciones.html" class="flex items-center gap-3 px-4 py-3 rounded-lg border-l-4 border-primary bg-secondary-container/10 text-white font-bold">
+        <span class="material-symbols-outlined">extension</span>
+        <span class="font-label-lg text-label-lg">Integraciones</span>
+      </a>
+    </div>
+    <div class="px-4 mt-auto pt-4 border-t border-secondary-fixed-dim/20 space-y-1">
+      <a href="configuracion.html" class="flex items-center gap-3 px-4 py-3 rounded-lg border-l-4 border-transparent text-secondary-fixed-dim hover:text-white hover:bg-secondary-container/5 transition-colors">
+        <span class="material-symbols-outlined">settings</span>
+        <span class="font-label-lg text-label-lg">Configuración</span>
+      </a>
+      <a href="soporte.html" class="flex items-center gap-3 px-4 py-3 rounded-lg border-l-4 border-transparent text-secondary-fixed-dim hover:text-white hover:bg-secondary-container/5 transition-colors">
+        <span class="material-symbols-outlined">help</span>
+        <span class="font-label-lg text-label-lg">Soporte</span>
+      </a>
+    </div>
+  </nav>
+
+  <!-- Header -->
+  <header class="bg-surface border-b border-outline-variant shadow-sm fixed top-0 flex justify-between items-center h-16 px-container_padding_desktop ml-[280px] w-[calc(100%-280px)] z-40">
+    <div class="flex items-center gap-4">
+      <span class="font-title-lg text-title-lg font-black text-on-surface">NovaControl</span>
+    </div>
+    <div class="flex-1 max-w-md mx-8 hidden md:block">
+      <div class="relative w-full">
+        <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-sm">search</span>
+        <input class="w-full pl-10 pr-4 py-2 bg-surface-container-high border-none rounded-full font-body-md text-body-md focus:ring-2 focus:ring-primary focus:bg-surface-container-lowest transition-colors placeholder:text-on-surface-variant/70" placeholder="Buscar integraciones, APIs..." type="text"/>
+      </div>
+    </div>
+    <div class="flex items-center gap-4">
+      <button class="p-2 text-on-surface-variant hover:bg-surface-container-high transition-all rounded-full relative">
+        <span class="material-symbols-outlined">notifications</span>
+        <span class="absolute top-1.5 right-1.5 w-2.5 h-2.5 bg-error rounded-full border-2 border-surface"></span>
+      </button>
+      <div class="h-6 w-px bg-outline-variant mx-2"></div>
+      <button class="flex items-center gap-2 bg-primary-container hover:bg-primary text-white px-4 py-2 rounded-lg font-label-lg text-label-lg transition-colors">
+        <span class="material-symbols-outlined text-[18px]">add</span>
+        Nueva Integración
+      </button>
+      <div class="ml-2 w-8 h-8 rounded-full bg-tertiary-container overflow-hidden border border-outline-variant cursor-pointer">
+        <img alt="User Profile" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDVoNSJZlgHffk6jtXORNay54pEWS0paz9IWkL46batNPy5M7Bt-mR3JaX99_0L0R2hmvb4WLt6cNIpLoToYW8oEwaKjrKHpdYMjRc_COb5qgfL-pxisPdzMLEpADR_MkF7VPQddXji35cI6e893QkIB3sn83Qju_xMQEIU_PPamxnJgu_gZ1GmIcSDgfldDL0pcsOGepqvt4_SFhbxc02Hu0Qr9wFNAhdFzLsCbngaohj5jV0f9pqual4fYTYMslIuKOQcdAsncKMX"/>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="ml-[280px] pt-16 min-h-screen">
+    <div class="p-container_padding_desktop max-w-[1600px] mx-auto">
+
+      <!-- Page Header -->
+      <div class="mb-stack_lg flex justify-between items-end mt-6">
+        <div>
+          <h1 class="font-headline-lg text-headline-lg text-on-surface mb-1">Integraciones y APIs</h1>
+          <p class="font-body-md text-body-md text-on-surface-variant">Gestión de conexiones externas, webhooks y sincronizaciones</p>
+        </div>
+        <div class="flex gap-3">
+          <button class="flex items-center gap-2 bg-surface-container-lowest border border-outline-variant hover:bg-surface-container-high text-on-surface px-4 py-2 rounded-lg font-label-lg text-label-lg transition-colors">
+            <span class="material-symbols-outlined text-[18px]">refresh</span>
+            Sincronizar Todo
+          </button>
+          <button class="flex items-center gap-2 bg-surface-container-lowest border border-outline-variant hover:bg-surface-container-high text-on-surface px-4 py-2 rounded-lg font-label-lg text-label-lg transition-colors">
+            <span class="material-symbols-outlined text-[18px]">vpn_key</span>
+            API Keys
+          </button>
+        </div>
+      </div>
+
+      <!-- KPI Cards -->
+      <div class="grid grid-cols-4 gap-gutter mb-stack_lg">
+        <div class="bg-surface-container-lowest rounded-lg border border-[#E0E0E0] shadow-ambient-1 p-6 hover:-translate-y-0.5 transition-transform cursor-pointer">
+          <div class="flex items-center justify-between mb-3">
+            <div class="w-10 h-10 rounded-lg bg-green-100 flex items-center justify-center">
+              <span class="material-symbols-outlined text-green-700">extension</span>
+            </div>
+            <span class="text-xs font-semibold text-green-700 bg-green-50 px-2 py-0.5 rounded-full">Activas</span>
+          </div>
+          <p class="font-body-md text-body-md text-on-surface-variant mb-1">Integraciones Activas</p>
+          <p class="text-2xl font-bold text-on-surface">7 / 8</p>
+          <p class="font-body-md text-body-md text-on-surface-variant mt-1">1 con error de conexión</p>
+        </div>
+        <div class="bg-surface-container-lowest rounded-lg border border-[#E0E0E0] shadow-ambient-1 p-6 hover:-translate-y-0.5 transition-transform cursor-pointer">
+          <div class="flex items-center justify-between mb-3">
+            <div class="w-10 h-10 rounded-lg bg-tertiary/10 flex items-center justify-center">
+              <span class="material-symbols-outlined text-tertiary">sync</span>
+            </div>
+            <span class="text-xs font-semibold text-tertiary bg-tertiary/10 px-2 py-0.5 rounded-full">Reciente</span>
+          </div>
+          <p class="font-body-md text-body-md text-on-surface-variant mb-1">Última Sincronización</p>
+          <p class="text-2xl font-bold text-on-surface">hace 3 min</p>
+          <p class="font-body-md text-body-md text-on-surface-variant mt-1">22:16:42 — AFIP/ARCA</p>
+        </div>
+        <div class="bg-surface-container-lowest rounded-lg border border-[#E0E0E0] shadow-ambient-1 p-6 hover:-translate-y-0.5 transition-transform cursor-pointer">
+          <div class="flex items-center justify-between mb-3">
+            <div class="w-10 h-10 rounded-lg bg-blue-100 flex items-center justify-center">
+              <span class="material-symbols-outlined text-blue-700">api</span>
+            </div>
+            <span class="text-xs font-semibold text-blue-700 bg-blue-50 px-2 py-0.5 rounded-full">Hoy</span>
+          </div>
+          <p class="font-body-md text-body-md text-on-surface-variant mb-1">Llamadas API / día</p>
+          <p class="text-2xl font-bold text-on-surface">12,450</p>
+          <p class="font-body-md text-body-md text-on-surface-variant mt-1">Límite: 50,000/día</p>
+        </div>
+        <div class="bg-surface-container-lowest rounded-lg border border-[#E0E0E0] shadow-ambient-1 p-6 hover:-translate-y-0.5 transition-transform cursor-pointer">
+          <div class="flex items-center justify-between mb-3">
+            <div class="w-10 h-10 rounded-lg bg-green-100 flex items-center justify-center">
+              <span class="material-symbols-outlined text-green-700">check_circle</span>
+            </div>
+            <span class="text-xs font-semibold text-green-700 bg-green-50 px-2 py-0.5 rounded-full">SLA: OK</span>
+          </div>
+          <p class="font-body-md text-body-md text-on-surface-variant mb-1">Uptime</p>
+          <p class="text-2xl font-bold text-on-surface">99.8%</p>
+          <p class="font-body-md text-body-md text-on-surface-variant mt-1">Últimos 30 días</p>
+        </div>
+      </div>
+
+      <!-- Integration Cards Grid -->
+      <div class="mb-stack_lg">
+        <h2 class="font-title-md text-title-md text-on-surface mb-4">Integraciones Configuradas</h2>
+        <div class="grid grid-cols-4 gap-gutter">
+
+          <!-- AFIP/ARCA -->
+          <div class="integration-card bg-surface-container-lowest rounded-lg border border-[#E0E0E0] shadow-ambient-1 p-5 cursor-pointer">
+            <div class="flex items-start justify-between mb-4">
+              <div class="w-12 h-12 rounded-xl bg-blue-100 flex items-center justify-center">
+                <span class="material-symbols-outlined text-blue-700 text-[26px]">receipt_long</span>
+              </div>
+              <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-green-100 text-green-700">Activo</span>
+            </div>
+            <h3 class="font-semibold text-on-surface text-sm mb-1">AFIP / ARCA</h3>
+            <p class="text-xs text-on-surface-variant mb-3">Facturación electrónica y comprobantes fiscales</p>
+            <div class="text-xs text-on-surface-variant mb-4 flex items-center gap-1">
+              <span class="material-symbols-outlined text-[12px]">schedule</span>
+              Sync: hace 3 min
+            </div>
+            <button class="w-full border border-outline-variant hover:bg-surface-container-high text-on-surface py-2 rounded-lg text-xs font-semibold transition-colors flex items-center justify-center gap-1">
+              <span class="material-symbols-outlined text-[14px]">settings</span>
+              Configurar
+            </button>
+          </div>
+
+          <!-- WhatsApp Business -->
+          <div class="integration-card bg-surface-container-lowest rounded-lg border border-[#E0E0E0] shadow-ambient-1 p-5 cursor-pointer">
+            <div class="flex items-start justify-between mb-4">
+              <div class="w-12 h-12 rounded-xl bg-green-100 flex items-center justify-center">
+                <span class="material-symbols-outlined text-green-700 text-[26px]">chat</span>
+              </div>
+              <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-green-100 text-green-700">Activo</span>
+            </div>
+            <h3 class="font-semibold text-on-surface text-sm mb-1">WhatsApp Business</h3>
+            <p class="text-xs text-on-surface-variant mb-3">Notificaciones a clientes y confirmaciones de pedido</p>
+            <div class="text-xs text-on-surface-variant mb-4 flex items-center gap-1">
+              <span class="material-symbols-outlined text-[12px]">schedule</span>
+              Sync: hace 7 min
+            </div>
+            <button class="w-full border border-outline-variant hover:bg-surface-container-high text-on-surface py-2 rounded-lg text-xs font-semibold transition-colors flex items-center justify-center gap-1">
+              <span class="material-symbols-outlined text-[14px]">settings</span>
+              Configurar
+            </button>
+          </div>
+
+          <!-- MercadoPago -->
+          <div class="integration-card bg-surface-container-lowest rounded-lg border border-[#E0E0E0] shadow-ambient-1 p-5 cursor-pointer">
+            <div class="flex items-start justify-between mb-4">
+              <div class="w-12 h-12 rounded-xl bg-sky-100 flex items-center justify-center">
+                <span class="material-symbols-outlined text-sky-700 text-[26px]">credit_card</span>
+              </div>
+              <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-green-100 text-green-700">Activo</span>
+            </div>
+            <h3 class="font-semibold text-on-surface text-sm mb-1">MercadoPago</h3>
+            <p class="text-xs text-on-surface-variant mb-3">Pagos online, cuotas y QR de punto de venta</p>
+            <div class="text-xs text-on-surface-variant mb-4 flex items-center gap-1">
+              <span class="material-symbols-outlined text-[12px]">schedule</span>
+              Sync: hace 1 min
+            </div>
+            <button class="w-full border border-outline-variant hover:bg-surface-container-high text-on-surface py-2 rounded-lg text-xs font-semibold transition-colors flex items-center justify-center gap-1">
+              <span class="material-symbols-outlined text-[14px]">settings</span>
+              Configurar
+            </button>
+          </div>
+
+          <!-- Correo Argentino -->
+          <div class="integration-card bg-surface-container-lowest rounded-lg border border-[#E0E0E0] shadow-ambient-1 p-5 cursor-pointer">
+            <div class="flex items-start justify-between mb-4">
+              <div class="w-12 h-12 rounded-xl bg-amber-100 flex items-center justify-center">
+                <span class="material-symbols-outlined text-amber-700 text-[26px]">local_post_office</span>
+              </div>
+              <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-green-100 text-green-700">Activo</span>
+            </div>
+            <h3 class="font-semibold text-on-surface text-sm mb-1">Correo Argentino</h3>
+            <p class="text-xs text-on-surface-variant mb-3">Tracking de envíos y generación de etiquetas</p>
+            <div class="text-xs text-on-surface-variant mb-4 flex items-center gap-1">
+              <span class="material-symbols-outlined text-[12px]">schedule</span>
+              Sync: hace 15 min
+            </div>
+            <button class="w-full border border-outline-variant hover:bg-surface-container-high text-on-surface py-2 rounded-lg text-xs font-semibold transition-colors flex items-center justify-center gap-1">
+              <span class="material-symbols-outlined text-[14px]">settings</span>
+              Configurar
+            </button>
+          </div>
+
+          <!-- Google Sheets -->
+          <div class="integration-card bg-surface-container-lowest rounded-lg border border-[#E0E0E0] shadow-ambient-1 p-5 cursor-pointer">
+            <div class="flex items-start justify-between mb-4">
+              <div class="w-12 h-12 rounded-xl bg-green-100 flex items-center justify-center">
+                <span class="material-symbols-outlined text-green-700 text-[26px]">table_chart</span>
+              </div>
+              <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-green-100 text-green-700">Activo</span>
+            </div>
+            <h3 class="font-semibold text-on-surface text-sm mb-1">Google Sheets</h3>
+            <p class="text-xs text-on-surface-variant mb-3">Exportación automática de reportes e inventario</p>
+            <div class="text-xs text-on-surface-variant mb-4 flex items-center gap-1">
+              <span class="material-symbols-outlined text-[12px]">schedule</span>
+              Sync: hace 30 min
+            </div>
+            <button class="w-full border border-outline-variant hover:bg-surface-container-high text-on-surface py-2 rounded-lg text-xs font-semibold transition-colors flex items-center justify-center gap-1">
+              <span class="material-symbols-outlined text-[14px]">settings</span>
+              Configurar
+            </button>
+          </div>
+
+          <!-- Shopify -->
+          <div class="integration-card bg-surface-container-lowest rounded-lg border border-[#E0E0E0] shadow-ambient-1 p-5 cursor-pointer">
+            <div class="flex items-start justify-between mb-4">
+              <div class="w-12 h-12 rounded-xl bg-emerald-100 flex items-center justify-center">
+                <span class="material-symbols-outlined text-emerald-700 text-[26px]">store</span>
+              </div>
+              <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-green-100 text-green-700">Activo</span>
+            </div>
+            <h3 class="font-semibold text-on-surface text-sm mb-1">Shopify</h3>
+            <p class="text-xs text-on-surface-variant mb-3">Sincronización de catálogo y pedidos ecommerce</p>
+            <div class="text-xs text-on-surface-variant mb-4 flex items-center gap-1">
+              <span class="material-symbols-outlined text-[12px]">schedule</span>
+              Sync: hace 2 min
+            </div>
+            <button class="w-full border border-outline-variant hover:bg-surface-container-high text-on-surface py-2 rounded-lg text-xs font-semibold transition-colors flex items-center justify-center gap-1">
+              <span class="material-symbols-outlined text-[14px]">settings</span>
+              Configurar
+            </button>
+          </div>
+
+          <!-- SAP -->
+          <div class="integration-card bg-surface-container-lowest rounded-lg border border-[#E0E0E0] shadow-ambient-1 p-5 cursor-pointer">
+            <div class="flex items-start justify-between mb-4">
+              <div class="w-12 h-12 rounded-xl bg-blue-100 flex items-center justify-center">
+                <span class="material-symbols-outlined text-blue-700 text-[26px]">business</span>
+              </div>
+              <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-error/10 text-error">Error</span>
+            </div>
+            <h3 class="font-semibold text-on-surface text-sm mb-1">SAP Business One</h3>
+            <p class="text-xs text-on-surface-variant mb-3">Sincronización contable y de proveedores</p>
+            <div class="text-xs text-error mb-4 flex items-center gap-1">
+              <span class="material-symbols-outlined text-[12px]">error</span>
+              Error auth: hace 2h
+            </div>
+            <button class="w-full border border-error/30 hover:bg-error/5 text-error py-2 rounded-lg text-xs font-semibold transition-colors flex items-center justify-center gap-1">
+              <span class="material-symbols-outlined text-[14px]">refresh</span>
+              Reconectar
+            </button>
+          </div>
+
+          <!-- Email SMTP -->
+          <div class="integration-card bg-surface-container-lowest rounded-lg border border-[#E0E0E0] shadow-ambient-1 p-5 cursor-pointer">
+            <div class="flex items-start justify-between mb-4">
+              <div class="w-12 h-12 rounded-xl bg-secondary/10 flex items-center justify-center">
+                <span class="material-symbols-outlined text-secondary text-[26px]">mail</span>
+              </div>
+              <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-green-100 text-green-700">Activo</span>
+            </div>
+            <h3 class="font-semibold text-on-surface text-sm mb-1">Email SMTP</h3>
+            <p class="text-xs text-on-surface-variant mb-3">Envío de facturas, presupuestos y alertas por email</p>
+            <div class="text-xs text-on-surface-variant mb-4 flex items-center gap-1">
+              <span class="material-symbols-outlined text-[12px]">schedule</span>
+              Último envío: hace 8 min
+            </div>
+            <button class="w-full border border-outline-variant hover:bg-surface-container-high text-on-surface py-2 rounded-lg text-xs font-semibold transition-colors flex items-center justify-center gap-1">
+              <span class="material-symbols-outlined text-[14px]">settings</span>
+              Configurar
+            </button>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Activity Log -->
+      <div class="bg-surface-container-lowest rounded-lg border border-[#E0E0E0] shadow-ambient-1 p-6">
+        <div class="flex items-center justify-between mb-6">
+          <div>
+            <h2 class="font-title-md text-title-md text-on-surface">Registro de Actividad API</h2>
+            <p class="font-body-md text-body-md text-on-surface-variant">Últimas llamadas y eventos de integración</p>
+          </div>
+          <div class="flex gap-2">
+            <button class="flex items-center gap-1.5 text-on-surface-variant hover:text-on-surface bg-surface-container-high px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors">
+              <span class="material-symbols-outlined text-[14px]">filter_list</span>
+              Filtrar
+            </button>
+            <button class="flex items-center gap-1.5 text-on-surface-variant hover:text-on-surface bg-surface-container-high px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors">
+              <span class="material-symbols-outlined text-[14px]">download</span>
+              Exportar Log
+            </button>
+          </div>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full">
+            <thead>
+              <tr class="border-b border-outline-variant/50">
+                <th class="text-left py-3 px-4 font-label-lg text-label-lg text-on-surface-variant uppercase">Timestamp</th>
+                <th class="text-left py-3 px-4 font-label-lg text-label-lg text-on-surface-variant uppercase">Integración</th>
+                <th class="text-left py-3 px-4 font-label-lg text-label-lg text-on-surface-variant uppercase">Endpoint / Acción</th>
+                <th class="text-left py-3 px-4 font-label-lg text-label-lg text-on-surface-variant uppercase">Método</th>
+                <th class="text-right py-3 px-4 font-label-lg text-label-lg text-on-surface-variant uppercase">Status</th>
+                <th class="text-right py-3 px-4 font-label-lg text-label-lg text-on-surface-variant uppercase">Latencia</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-outline-variant/30">
+              <tr class="hover:bg-surface-container-low transition-colors">
+                <td class="py-3.5 px-4 text-xs font-mono text-on-surface-variant">22:19:03</td>
+                <td class="py-3.5 px-4">
+                  <div class="flex items-center gap-2">
+                    <span class="material-symbols-outlined text-blue-600 text-[16px]">receipt_long</span>
+                    <span class="text-sm text-on-surface font-medium">AFIP/ARCA</span>
+                  </div>
+                </td>
+                <td class="py-3.5 px-4 text-xs font-mono text-on-surface-variant">/fe/CAE/solicitar</td>
+                <td class="py-3.5 px-4"><span class="text-xs font-bold text-blue-700 bg-blue-50 px-2 py-0.5 rounded">POST</span></td>
+                <td class="py-3.5 px-4 text-right"><span class="text-xs font-bold text-green-700 bg-green-50 px-2 py-0.5 rounded">200 OK</span></td>
+                <td class="py-3.5 px-4 text-right text-xs font-mono text-on-surface">312 ms</td>
+              </tr>
+              <tr class="hover:bg-surface-container-low transition-colors">
+                <td class="py-3.5 px-4 text-xs font-mono text-on-surface-variant">22:18:47</td>
+                <td class="py-3.5 px-4">
+                  <div class="flex items-center gap-2">
+                    <span class="material-symbols-outlined text-emerald-600 text-[16px]">store</span>
+                    <span class="text-sm text-on-surface font-medium">Shopify</span>
+                  </div>
+                </td>
+                <td class="py-3.5 px-4 text-xs font-mono text-on-surface-variant">/admin/products/sync</td>
+                <td class="py-3.5 px-4"><span class="text-xs font-bold text-green-700 bg-green-50 px-2 py-0.5 rounded">GET</span></td>
+                <td class="py-3.5 px-4 text-right"><span class="text-xs font-bold text-green-700 bg-green-50 px-2 py-0.5 rounded">200 OK</span></td>
+                <td class="py-3.5 px-4 text-right text-xs font-mono text-on-surface">841 ms</td>
+              </tr>
+              <tr class="hover:bg-surface-container-low transition-colors">
+                <td class="py-3.5 px-4 text-xs font-mono text-on-surface-variant">22:17:20</td>
+                <td class="py-3.5 px-4">
+                  <div class="flex items-center gap-2">
+                    <span class="material-symbols-outlined text-blue-700 text-[16px]">business</span>
+                    <span class="text-sm text-on-surface font-medium">SAP Business One</span>
+                  </div>
+                </td>
+                <td class="py-3.5 px-4 text-xs font-mono text-on-surface-variant">/b1s/v1/auth/token</td>
+                <td class="py-3.5 px-4"><span class="text-xs font-bold text-blue-700 bg-blue-50 px-2 py-0.5 rounded">POST</span></td>
+                <td class="py-3.5 px-4 text-right"><span class="text-xs font-bold text-error bg-error/10 px-2 py-0.5 rounded">401 Unauth</span></td>
+                <td class="py-3.5 px-4 text-right text-xs font-mono text-on-surface">203 ms</td>
+              </tr>
+              <tr class="hover:bg-surface-container-low transition-colors">
+                <td class="py-3.5 px-4 text-xs font-mono text-on-surface-variant">22:16:42</td>
+                <td class="py-3.5 px-4">
+                  <div class="flex items-center gap-2">
+                    <span class="material-symbols-outlined text-sky-600 text-[16px]">credit_card</span>
+                    <span class="text-sm text-on-surface font-medium">MercadoPago</span>
+                  </div>
+                </td>
+                <td class="py-3.5 px-4 text-xs font-mono text-on-surface-variant">/v1/payments/webhook</td>
+                <td class="py-3.5 px-4"><span class="text-xs font-bold text-amber-700 bg-amber-50 px-2 py-0.5 rounded">PUT</span></td>
+                <td class="py-3.5 px-4 text-right"><span class="text-xs font-bold text-green-700 bg-green-50 px-2 py-0.5 rounded">200 OK</span></td>
+                <td class="py-3.5 px-4 text-right text-xs font-mono text-on-surface">127 ms</td>
+              </tr>
+              <tr class="hover:bg-surface-container-low transition-colors">
+                <td class="py-3.5 px-4 text-xs font-mono text-on-surface-variant">22:15:10</td>
+                <td class="py-3.5 px-4">
+                  <div class="flex items-center gap-2">
+                    <span class="material-symbols-outlined text-secondary text-[16px]">mail</span>
+                    <span class="text-sm text-on-surface font-medium">Email SMTP</span>
+                  </div>
+                </td>
+                <td class="py-3.5 px-4 text-xs font-mono text-on-surface-variant">/send — Factura FC-00892</td>
+                <td class="py-3.5 px-4"><span class="text-xs font-bold text-blue-700 bg-blue-50 px-2 py-0.5 rounded">POST</span></td>
+                <td class="py-3.5 px-4 text-right"><span class="text-xs font-bold text-green-700 bg-green-50 px-2 py-0.5 rounded">250 Sent</span></td>
+                <td class="py-3.5 px-4 text-right text-xs font-mono text-on-surface">560 ms</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+</body>
+</html>

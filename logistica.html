@@ -1,0 +1,490 @@
+﻿<!DOCTYPE html>
+
+<html class="light" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Logística y Entregas - NovaControl</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-background": "#181c20",
+                        "outline": "#8f6f6c",
+                        "surface-variant": "#e0e3e8",
+                        "on-tertiary-fixed": "#071e27",
+                        "error": "#ba1a1a",
+                        "surface": "#f7f9ff",
+                        "surface-container-high": "#e5e8ee",
+                        "primary": "#af101a",
+                        "on-tertiary": "#ffffff",
+                        "background": "#f7f9ff",
+                        "primary-container": "#d32f2f",
+                        "on-secondary-fixed": "#1a1c1c",
+                        "primary-fixed-dim": "#ffb3ac",
+                        "error-container": "#ffdad6",
+                        "surface-container-lowest": "#ffffff",
+                        "on-primary-fixed": "#410003",
+                        "on-tertiary-container": "#e9f7ff",
+                        "surface-dim": "#d7dadf",
+                        "on-primary-fixed-variant": "#930010",
+                        "outline-variant": "#e4beba",
+                        "inverse-primary": "#ffb3ac",
+                        "secondary-container": "#dfe0e0",
+                        "on-surface-variant": "#5b403d",
+                        "surface-container-highest": "#e0e3e8",
+                        "surface-tint": "#ba1a20",
+                        "tertiary": "#455b65",
+                        "on-primary-container": "#fff2f0",
+                        "tertiary-fixed": "#cfe6f2",
+                        "on-secondary-container": "#616363",
+                        "on-primary": "#ffffff",
+                        "primary-fixed": "#ffdad6",
+                        "surface-bright": "#f7f9ff",
+                        "on-error": "#ffffff",
+                        "secondary": "#5d5f5f",
+                        "surface-container-low": "#f1f4f9",
+                        "inverse-on-surface": "#eef1f6",
+                        "on-tertiary-fixed-variant": "#354a53",
+                        "on-surface": "#181c20",
+                        "secondary-fixed-dim": "#c6c6c7",
+                        "inverse-surface": "#2d3135",
+                        "on-secondary": "#ffffff",
+                        "on-secondary-fixed-variant": "#454747",
+                        "tertiary-container": "#5e737d",
+                        "on-error-container": "#93000a",
+                        "secondary-fixed": "#e2e2e2",
+                        "tertiary-fixed-dim": "#b4cad6",
+                        "surface-container": "#ebeef3"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack_sm": "8px",
+                        "stack_lg": "24px",
+                        "container_padding_desktop": "32px",
+                        "container_padding_mobile": "16px",
+                        "gutter": "24px",
+                        "stack_md": "16px",
+                        "base": "8px",
+                        "sidebar_width": "280px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Inter"],
+                        "label-lg": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "title-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "label-md": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "title-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "label-lg": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "title-md": ["16px", { "lineHeight": "24px", "fontWeight": "600" }],
+                        "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "label-md": ["11px", { "lineHeight": "16px", "fontWeight": "500" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "title-lg": ["20px", { "lineHeight": "28px", "fontWeight": "600" }]
+                    }
+                }
+            }
+        };
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .icon-fill {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        
+        /* Custom scrollbar for data tables to maintain ERP feel */
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #f1f4f9; 
+            border-radius: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #c6c6c7; 
+            border-radius: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #8f6f6c; 
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md min-h-screen flex flex-col md:flex-row overflow-x-hidden">
+<!-- SideNavBar -->
+<nav class="bg-[#212529] fixed left-0 top-0 h-full w-[280px] shadow-lg flex flex-col py-6 z-50 overflow-y-auto">
+  <a href="index.html" class="px-6 mb-8 flex items-center gap-3 hover:opacity-90 transition-opacity">
+    <div class="w-10 h-10 rounded bg-primary-container flex items-center justify-center shrink-0">
+      <span class="font-bold text-white text-lg">NC</span>
+    </div>
+    <div>
+      <div class="text-[20px] font-bold text-white leading-tight">NovaControl</div>
+      <p class="text-[11px] text-secondary-fixed-dim opacity-80 uppercase tracking-wider">Paint &amp; Hardware ERP</p>
+    </div>
+  </a>
+  <div class="flex-1 px-4 space-y-1">
+    <a href="index.html" class="flex items-center gap-3 px-4 py-3 rounded-lg border-l-4 border-transparent text-secondary-fixed-dim hover:text-white hover:bg-secondary-container/5 transition-colors">
+      <span class="material-symbols-outlined">dashboard</span>
+      <span class="font-label-lg text-label-lg">Panel Principal</span>
+    </a>
+    <a href="ventas.html" class="flex items-center gap-3 px-4 py-3 rounded-lg border-l-4 border-transparent text-secondary-fixed-dim hover:text-white hover:bg-secondary-container/5 transition-colors">
+      <span class="material-symbols-outlined">point_of_sale</span>
+      <span class="font-label-lg text-label-lg">Ventas / POS</span>
+    </a>
+    <a href="inventario.html" class="flex items-center gap-3 px-4 py-3 rounded-lg border-l-4 border-transparent text-secondary-fixed-dim hover:text-white hover:bg-secondary-container/5 transition-colors">
+      <span class="material-symbols-outlined">inventory_2</span>
+      <span class="font-label-lg text-label-lg">Inventario</span>
+    </a>
+    <a href="clientes.html" class="flex items-center gap-3 px-4 py-3 rounded-lg border-l-4 border-transparent text-secondary-fixed-dim hover:text-white hover:bg-secondary-container/5 transition-colors">
+      <span class="material-symbols-outlined">group</span>
+      <span class="font-label-lg text-label-lg">Clientes</span>
+    </a>
+    <a href="sucursales.html" class="flex items-center gap-3 px-4 py-3 rounded-lg border-l-4 border-transparent text-secondary-fixed-dim hover:text-white hover:bg-secondary-container/5 transition-colors">
+      <span class="material-symbols-outlined">store</span>
+      <span class="font-label-lg text-label-lg">Sucursales</span>
+    </a>
+    <a href="usuarios.html" class="flex items-center gap-3 px-4 py-3 rounded-lg border-l-4 border-transparent text-secondary-fixed-dim hover:text-white hover:bg-secondary-container/5 transition-colors">
+      <span class="material-symbols-outlined">manage_accounts</span>
+      <span class="font-label-lg text-label-lg">Usuarios</span>
+    </a>
+    <a href="compras.html" class="flex items-center gap-3 px-4 py-3 rounded-lg border-l-4 border-transparent text-secondary-fixed-dim hover:text-white hover:bg-secondary-container/5 transition-colors">
+      <span class="material-symbols-outlined">shopping_cart</span>
+      <span class="font-label-lg text-label-lg">Compras</span>
+    </a>
+    <a href="finanzas.html" class="flex items-center gap-3 px-4 py-3 rounded-lg border-l-4 border-transparent text-secondary-fixed-dim hover:text-white hover:bg-secondary-container/5 transition-colors">
+      <span class="material-symbols-outlined">payments</span>
+      <span class="font-label-lg text-label-lg">Finanzas</span>
+    </a>
+    <a href="analytics.html" class="flex items-center gap-3 px-4 py-3 rounded-lg border-l-4 border-transparent text-secondary-fixed-dim hover:text-white hover:bg-secondary-container/5 transition-colors">
+      <span class="material-symbols-outlined">analytics</span>
+      <span class="font-label-lg text-label-lg">Analítica</span>
+    </a>
+    <a href="tintometria.html" class="flex items-center gap-3 px-4 py-3 rounded-lg border-l-4 border-transparent text-secondary-fixed-dim hover:text-white hover:bg-secondary-container/5 transition-colors">
+      <span class="material-symbols-outlined">palette</span>
+      <span class="font-label-lg text-label-lg">Tintometría</span>
+    </a>
+    <a href="logistica.html" class="flex items-center gap-3 px-4 py-3 rounded-lg border-l-4 border-primary bg-secondary-container/10 text-white font-bold">
+      <span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1">local_shipping</span>
+      <span class="font-label-lg text-label-lg">Logística</span>
+    </a>
+    <a href="integraciones.html" class="flex items-center gap-3 px-4 py-3 rounded-lg border-l-4 border-transparent text-secondary-fixed-dim hover:text-white hover:bg-secondary-container/5 transition-colors">
+      <span class="material-symbols-outlined">extension</span>
+      <span class="font-label-lg text-label-lg">Integraciones</span>
+    </a>
+  </div>
+  <div class="px-4 mt-auto pt-4 border-t border-secondary-fixed-dim/20 space-y-1">
+    <a href="configuracion.html" class="flex items-center gap-3 px-4 py-3 rounded-lg border-l-4 border-transparent text-secondary-fixed-dim hover:text-white hover:bg-secondary-container/5 transition-colors">
+      <span class="material-symbols-outlined">settings</span>
+      <span class="font-label-lg text-label-lg">Configuración</span>
+    </a>
+    <a href="soporte.html" class="flex items-center gap-3 px-4 py-3 rounded-lg border-l-4 border-transparent text-secondary-fixed-dim hover:text-white hover:bg-secondary-container/5 transition-colors">
+      <span class="material-symbols-outlined">help</span>
+      <span class="font-label-lg text-label-lg">Soporte</span>
+    </a>
+  </div>
+</nav>
+<!-- Main Content Wrapper -->
+<div class="flex-1 flex flex-col md:ml-[280px] w-full md:w-[calc(100%-280px)] min-h-screen">
+<!-- TopNavBar -->
+<header class="flex justify-between items-center h-16 px-container_padding_desktop bg-surface dark:bg-surface-dim border-b border-outline-variant shadow-sm sticky top-0 z-40">
+<!-- Left: Search -->
+<div class="flex-1 max-w-md">
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant group-focus-within:text-primary transition-colors" data-icon="search">search</span>
+<input class="w-full h-10 pl-10 pr-4 bg-surface-container-low border border-surface-variant rounded-DEFAULT font-body-md text-body-md text-on-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all" placeholder="Buscar rutas, despachos, clientes..." type="text"/>
+</div>
+</div>
+<!-- Right: Actions & Profile -->
+<div class="flex items-center gap-4">
+<button class="w-10 h-10 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-all hover:opacity-80">
+<span class="material-symbols-outlined" data-icon="storefront">storefront</span>
+</button>
+<button class="w-10 h-10 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-all hover:opacity-80 relative">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full"></span>
+</button>
+<div class="h-6 w-[1px] bg-outline-variant mx-2"></div>
+<button class="h-10 px-4 rounded-DEFAULT bg-primary-container text-on-primary-container font-label-lg text-label-lg flex items-center gap-2 hover:opacity-80 transition-opacity shadow-sm">
+<span class="material-symbols-outlined text-[18px]" data-icon="add">add</span>
+                    Quick Action
+                </button>
+<button class="w-10 h-10 rounded-full overflow-hidden border border-outline-variant hover:opacity-80 transition-opacity ml-2">
+<div class="w-full h-full bg-tertiary-container flex items-center justify-center text-on-tertiary-container font-title-md font-bold">
+                        AM
+                    </div>
+</button>
+</div>
+</header>
+<!-- Canvas Area -->
+<main class="flex-1 p-container_padding_mobile md:p-container_padding_desktop flex flex-col gap-gutter max-w-[1600px] mx-auto w-full">
+<!-- Page Header -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+<div>
+<h2 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg font-semibold text-on-background tracking-tight">Logística y Entregas</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant mt-1">Gestión de rutas, transportistas y monitoreo de despachos.</p>
+</div>
+<div class="flex gap-3">
+<button class="h-10 px-4 rounded-DEFAULT border border-outline text-on-surface font-label-lg text-label-lg hover:bg-surface-container-low transition-colors shadow-sm flex items-center gap-2 bg-surface-container-lowest">
+<span class="material-symbols-outlined text-[18px]" data-icon="download">download</span>
+                        Exportar Manifiesto
+                    </button>
+<button class="h-10 px-4 rounded-DEFAULT bg-primary text-on-primary font-label-lg text-label-lg hover:bg-primary/90 transition-colors shadow-sm flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]" data-icon="route">route</span>
+                        Planificar Ruta
+                    </button>
+</div>
+</div>
+<!-- Dashboard Bento Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+<!-- Main Focus: Data Table Card (Takes up 8 columns on large screens) -->
+<div class="lg:col-span-8 flex flex-col gap-gutter">
+<!-- Metrics Row -->
+<div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+<div class="bg-surface-container-lowest border border-surface-variant rounded-lg p-4 shadow-sm flex flex-col">
+<span class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider mb-1">Pendientes</span>
+<div class="flex items-end gap-2">
+<span class="font-headline-lg text-headline-lg font-bold text-on-background">42</span>
+<span class="material-symbols-outlined text-secondary-fixed-dim mb-1" data-icon="hourglass_empty">hourglass_empty</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest border border-surface-variant rounded-lg p-4 shadow-sm flex flex-col">
+<span class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider mb-1">En Preparación</span>
+<div class="flex items-end gap-2">
+<span class="font-headline-lg text-headline-lg font-bold text-tertiary">18</span>
+<span class="material-symbols-outlined text-tertiary mb-1" data-icon="inventory_2">inventory_2</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest border border-primary-fixed rounded-lg p-4 shadow-sm flex flex-col relative overflow-hidden">
+<div class="absolute right-0 top-0 w-16 h-16 bg-primary-fixed-dim/20 rounded-bl-full"></div>
+<span class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider mb-1">En Camino</span>
+<div class="flex items-end gap-2 relative z-10">
+<span class="font-headline-lg text-headline-lg font-bold text-primary">24</span>
+<span class="material-symbols-outlined text-primary mb-1" data-icon="local_shipping">local_shipping</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest border border-surface-variant rounded-lg p-4 shadow-sm flex flex-col">
+<span class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider mb-1">Entregados Hoy</span>
+<div class="flex items-end gap-2">
+<span class="font-headline-lg text-headline-lg font-bold text-secondary">56</span>
+<span class="material-symbols-outlined text-secondary mb-1" data-icon="check_circle">check_circle</span>
+</div>
+</div>
+</div>
+<!-- Dispatch List Table -->
+<div class="bg-surface-container-lowest border border-surface-variant rounded-lg shadow-sm flex-1 flex flex-col overflow-hidden">
+<div class="p-4 border-b border-surface-variant flex justify-between items-center bg-surface-container-low/50">
+<h3 class="font-title-md text-title-md font-semibold text-on-background">Despachos Programados</h3>
+<div class="flex gap-2">
+<button class="p-1.5 rounded-DEFAULT hover:bg-surface-variant transition-colors text-on-surface-variant">
+<span class="material-symbols-outlined text-[20px]" data-icon="filter_list">filter_list</span>
+</button>
+<button class="p-1.5 rounded-DEFAULT hover:bg-surface-variant transition-colors text-on-surface-variant">
+<span class="material-symbols-outlined text-[20px]" data-icon="more_vert">more_vert</span>
+</button>
+</div>
+</div>
+<div class="overflow-x-auto custom-scrollbar">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low border-b border-surface-variant">
+<th class="px-4 py-3 font-label-lg text-label-lg text-on-surface-variant font-semibold whitespace-nowrap">ID DESPACHO</th>
+<th class="px-4 py-3 font-label-lg text-label-lg text-on-surface-variant font-semibold whitespace-nowrap">ESTADO</th>
+<th class="px-4 py-3 font-label-lg text-label-lg text-on-surface-variant font-semibold whitespace-nowrap">CLIENTE / DESTINO</th>
+<th class="px-4 py-3 font-label-lg text-label-lg text-on-surface-variant font-semibold whitespace-nowrap">TRANSPORTISTA</th>
+<th class="px-4 py-3 font-label-lg text-label-lg text-on-surface-variant font-semibold whitespace-nowrap text-right">BULTOS</th>
+</tr>
+</thead>
+<tbody class="font-body-md text-body-md text-on-surface">
+<!-- Row 1: Active/Selected -->
+<tr class="border-b border-surface-variant bg-surface-container-high/30 hover:bg-surface-container-high/50 transition-colors cursor-pointer group">
+<td class="px-4 py-3 whitespace-nowrap font-medium text-primary">#DSP-8492</td>
+<td class="px-4 py-3 whitespace-nowrap">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-primary-fixed text-on-primary-fixed text-label-md font-semibold border border-primary-fixed-dim">
+<span class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span>
+                                                En Camino
+                                            </span>
+</td>
+<td class="px-4 py-3">
+<div class="font-medium">Constructora Vértice S.A.</div>
+<div class="text-label-md text-on-surface-variant">Obra Central, Av. Libertador 1200</div>
+</td>
+<td class="px-4 py-3 whitespace-nowrap">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant" data-icon="local_shipping">local_shipping</span>
+                                                Logística Andes
+                                            </div>
+</td>
+<td class="px-4 py-3 whitespace-nowrap text-right font-medium">12 Pallets</td>
+</tr>
+<!-- Row 2 -->
+<tr class="border-b border-surface-variant hover:bg-surface-container-low transition-colors cursor-pointer">
+<td class="px-4 py-3 whitespace-nowrap">#DSP-8493</td>
+<td class="px-4 py-3 whitespace-nowrap">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-tertiary-fixed text-on-tertiary-fixed text-label-md font-semibold border border-tertiary-fixed-dim">
+<span class="material-symbols-outlined text-[12px]" data-icon="inventory_2">inventory_2</span>
+                                                En Preparación
+                                            </span>
+</td>
+<td class="px-4 py-3">
+<div class="font-medium">Ferretería El Maestro</div>
+<div class="text-label-md text-on-surface-variant">Sucursal Norte, Calle 45</div>
+</td>
+<td class="px-4 py-3 whitespace-nowrap text-on-surface-variant italic text-label-md">Asignando...</td>
+<td class="px-4 py-3 whitespace-nowrap text-right">3 Cajas</td>
+</tr>
+<!-- Row 3 -->
+<tr class="border-b border-surface-variant hover:bg-surface-container-low transition-colors cursor-pointer">
+<td class="px-4 py-3 whitespace-nowrap">#DSP-8494</td>
+<td class="px-4 py-3 whitespace-nowrap">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-variant text-on-surface-variant text-label-md font-semibold border border-outline-variant">
+<span class="material-symbols-outlined text-[12px]" data-icon="pending">pending</span>
+                                                Pendiente
+                                            </span>
+</td>
+<td class="px-4 py-3">
+<div class="font-medium">Pinturas Colorama</div>
+<div class="text-label-md text-on-surface-variant">Centro Comercial Plaza, L-22</div>
+</td>
+<td class="px-4 py-3 whitespace-nowrap">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant" data-icon="local_shipping">local_shipping</span>
+                                                Flota Propia (Camión 3)
+                                            </div>
+</td>
+<td class="px-4 py-3 whitespace-nowrap text-right">45 Tinetas</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-surface-container-low transition-colors cursor-pointer opacity-70">
+<td class="px-4 py-3 whitespace-nowrap">#DSP-8490</td>
+<td class="px-4 py-3 whitespace-nowrap">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container-highest text-secondary text-label-md font-semibold border border-surface-variant">
+<span class="material-symbols-outlined text-[12px]" data-icon="check">check</span>
+                                                Entregado
+                                            </span>
+</td>
+<td class="px-4 py-3">
+<div class="font-medium line-through decoration-outline-variant">Taller Mecánico RZ</div>
+<div class="text-label-md text-on-surface-variant">Parque Industrial, Nave 4</div>
+</td>
+<td class="px-4 py-3 whitespace-nowrap">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant" data-icon="local_shipping">local_shipping</span>
+                                                Logística Andes
+                                            </div>
+</td>
+<td class="px-4 py-3 whitespace-nowrap text-right">1 Tambor</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="p-3 border-t border-surface-variant flex justify-center bg-surface-container-low/30">
+<button class="text-primary font-label-lg text-label-lg hover:underline">Ver todos los despachos</button>
+</div>
+</div>
+</div>
+<!-- Side Panel: Map & Details (Takes up 4 columns) -->
+<div class="lg:col-span-4 flex flex-col gap-gutter h-full">
+<!-- Integrated Map Card -->
+<div class="bg-surface-container-lowest border border-surface-variant rounded-lg shadow-sm flex flex-col overflow-hidden h-[300px] relative group">
+<!-- Dynamic Map Placeholder -->
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-105" data-alt="A modern, high-contrast digital map interface showing a complex logistical route overlaying a sprawling urban cityscape. The map uses a sleek light-mode color palette with crisp white backgrounds, subtle gray street lines, and stark, bold red primary route paths that highlight active delivery tracks. A prominent destination pin rests atop a dense industrial zone. The overall aesthetic is precise, clean, and highly functional, typical of an advanced enterprise resource planning system dashboard." data-location="Santiago de Chile" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBMCUBfBwWwLnc88yztF5Ll9ixC5I7adXrF1ga5rbMhsBlFPENDA0vlSh3_I-gKC1_H5HB9isHv4UAOy-k73XHeds44Qd8KhUU1LGdZDMVb2U6hubzW7837BmHAAKzdFUTraWHu-E4RJHzg7j74LcxlZDE5bKTtkUzvCj3D-ZvdN8Mv7EU3X4Viys4UEXrLBStL23QJCyBHgTP1bM5kuCrFOjhXk-WP1y_mcsB2GOvTiZOFU-hrf9RTr7zYH_ZvkR_bDjKrVx7aF-QS');">
+</div>
+<!-- Overlay gradient for readability -->
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest via-surface-container-lowest/40 to-transparent"></div>
+<!-- Floating Header -->
+<div class="absolute top-4 left-4 right-4 flex justify-between items-start z-10">
+<div class="bg-surface-container-lowest/90 backdrop-blur-sm px-3 py-1.5 rounded-DEFAULT border border-surface-variant shadow-sm flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[18px]" data-icon="gps_fixed">gps_fixed</span>
+<span class="font-label-lg text-label-lg font-bold text-on-background">Ruta Activa #8492</span>
+</div>
+</div>
+<!-- Bottom Info -->
+<div class="mt-auto relative z-10 p-4 pb-3">
+<div class="flex items-center gap-2 mb-1">
+<div class="w-2.5 h-2.5 rounded-full bg-primary animate-pulse"></div>
+<span class="font-body-md text-body-md text-on-background font-medium">Camión aproximándose</span>
+</div>
+<div class="w-full bg-surface-variant rounded-full h-1.5 mb-2 overflow-hidden">
+<div class="bg-primary h-1.5 rounded-full" style="width: 75%"></div>
+</div>
+<div class="flex justify-between text-label-md text-on-surface-variant font-medium">
+<span>Origen: Bodega Central</span>
+<span>ETA: 15 min</span>
+</div>
+</div>
+</div>
+<!-- Dispatch Details & Actions Card -->
+<div class="bg-surface-container-lowest border border-surface-variant rounded-lg shadow-sm flex-1 p-5 flex flex-col">
+<div class="flex items-center gap-3 mb-4 pb-4 border-b border-surface-variant">
+<div class="w-12 h-12 rounded-lg bg-tertiary-fixed flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-on-tertiary-fixed text-[24px]" data-icon="box">box</span>
+</div>
+<div>
+<h4 class="font-title-md text-title-md font-bold text-on-background">Detalle de Bultos</h4>
+<p class="font-label-md text-label-md text-on-surface-variant">Despacho #DSP-8492</p>
+</div>
+</div>
+<div class="space-y-3 mb-6 flex-1">
+<div class="flex justify-between items-center p-3 rounded-DEFAULT border border-outline-variant bg-surface">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary" data-icon="format_paint">format_paint</span>
+<div>
+<div class="font-body-md text-body-md font-medium text-on-background">Látex Acrílico Pro 20L</div>
+<div class="font-label-md text-label-md text-on-surface-variant">SKU: PT-8821 • Lote A12</div>
+</div>
+</div>
+<span class="font-title-md text-title-md font-bold text-on-background">x40</span>
+</div>
+<div class="flex justify-between items-center p-3 rounded-DEFAULT border border-outline-variant bg-surface">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary" data-icon="construction">construction</span>
+<div>
+<div class="font-body-md text-body-md font-medium text-on-background">Rodillo Microfibra 22cm</div>
+<div class="font-label-md text-label-md text-on-surface-variant">SKU: HW-402 • Caja 50u</div>
+</div>
+</div>
+<span class="font-title-md text-title-md font-bold text-on-background">x5</span>
+</div>
+</div>
+<!-- Integration Actions -->
+<div class="mt-auto space-y-3 pt-4 border-t border-surface-variant">
+<div class="flex justify-between items-center mb-2">
+<span class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Recepción Digital</span>
+<span class="flex items-center gap-1 text-primary text-label-md font-bold">
+<span class="material-symbols-outlined text-[14px]" data-icon="verified_user">verified_user</span>
+                                    Integrado
+                                </span>
+</div>
+<button class="w-full h-12 rounded-lg bg-surface border-2 border-primary border-dashed text-primary font-title-md text-title-md flex items-center justify-center gap-2 hover:bg-primary-fixed transition-colors">
+<span class="material-symbols-outlined" data-icon="draw">draw</span>
+                                Solicitar Firma de Recepción
+                            </button>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

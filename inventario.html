@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+
+<html lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Inventario - NovaControl</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-background": "#181c20",
+                        "outline": "#8f6f6c",
+                        "surface-variant": "#e0e3e8",
+                        "on-tertiary-fixed": "#071e27",
+                        "error": "#ba1a1a",
+                        "surface": "#f7f9ff",
+                        "surface-container-high": "#e5e8ee",
+                        "primary": "#af101a",
+                        "on-tertiary": "#ffffff",
+                        "background": "#f7f9ff",
+                        "primary-container": "#d32f2f",
+                        "on-secondary-fixed": "#1a1c1c",
+                        "primary-fixed-dim": "#ffb3ac",
+                        "error-container": "#ffdad6",
+                        "surface-container-lowest": "#ffffff",
+                        "on-primary-fixed": "#410003",
+                        "on-tertiary-container": "#e9f7ff",
+                        "surface-dim": "#d7dadf",
+                        "on-primary-fixed-variant": "#930010",
+                        "outline-variant": "#e4beba",
+                        "inverse-primary": "#ffb3ac",
+                        "secondary-container": "#dfe0e0",
+                        "on-surface-variant": "#5b403d",
+                        "surface-container-highest": "#e0e3e8",
+                        "surface-tint": "#ba1a20",
+                        "tertiary": "#455b65",
+                        "on-primary-container": "#fff2f0",
+                        "tertiary-fixed": "#cfe6f2",
+                        "on-secondary-container": "#616363",
+                        "on-primary": "#ffffff",
+                        "primary-fixed": "#ffdad6",
+                        "surface-bright": "#f7f9ff",
+                        "on-error": "#ffffff",
+                        "secondary": "#5d5f5f",
+                        "surface-container-low": "#f1f4f9",
+                        "inverse-on-surface": "#eef1f6",
+                        "on-tertiary-fixed-variant": "#354a53",
+                        "on-surface": "#181c20",
+                        "secondary-fixed-dim": "#c6c6c7",
+                        "inverse-surface": "#2d3135",
+                        "on-secondary": "#ffffff",
+                        "on-secondary-fixed-variant": "#454747",
+                        "tertiary-container": "#5e737d",
+                        "on-error-container": "#93000a",
+                        "secondary-fixed": "#e2e2e2",
+                        "tertiary-fixed-dim": "#b4cad6",
+                        "surface-container": "#ebeef3"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack_sm": "8px",
+                        "stack_lg": "24px",
+                        "container_padding_desktop": "32px",
+                        "container_padding_mobile": "16px",
+                        "gutter": "24px",
+                        "stack_md": "16px",
+                        "base": "8px",
+                        "sidebar_width": "280px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Inter"],
+                        "label-lg": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "title-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "label-md": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "title-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "label-lg": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "title-md": ["16px", { "lineHeight": "24px", "fontWeight": "600" }],
+                        "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "label-md": ["11px", { "lineHeight": "16px", "fontWeight": "500" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "title-lg": ["20px", { "lineHeight": "28px", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; background-color: #f7f9ff; color: #181c20; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .fill-icon { font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+    </style>
+</head>
+<body class="bg-background text-on-background flex min-h-screen antialiased">
+<!-- SideNavBar -->
+<nav class="bg-[#212529] fixed left-0 top-0 h-full w-[280px] shadow-lg flex flex-col py-6 z-50 overflow-y-auto">
+  <a href="index.html" class="px-6 mb-8 flex items-center gap-3 hover:opacity-90 transition-opacity">
+    <div class="w-10 h-10 rounded bg-primary-container flex items-center justify-center shrink-0">
+      <span class="font-bold text-white text-lg">NC</span>
+    </div>
+    <div>
+      <div class="text-[20px] font-bold text-white leading-tight">NovaControl</div>
+      <p class="text-[11px] text-secondary-fixed-dim opacity-80 uppercase tracking-wider">Pinturas &amp; Ferretería ERP</p>
+    </div>
+  </a>
+  <div class="flex-1 px-4 space-y-1">
+    <a href="index.html" class="flex items-center gap-3 px-4 py-3 rounded-lg border-l-4 border-transparent text-secondary-fixed-dim hover:text-white hover:bg-secondary-container/5 transition-colors">
+      <span class="material-symbols-outlined">dashboard</span>
+      <span class="font-label-lg text-label-lg">Panel Principal</span>
+    </a>
+    <a href="ventas.html" class="flex items-center gap-3 px-4 py-3 rounded-lg border-l-4 border-transparent text-secondary-fixed-dim hover:text-white hover:bg-secondary-container/5 transition-colors">
+      <span class="material-symbols-outlined">point_of_sale</span>
+      <span class="font-label-lg text-label-lg">Ventas / POS</span>
+    </a>
+    <a href="inventario.html" class="flex items-center gap-3 px-4 py-3 rounded-lg border-l-4 border-primary bg-secondary-container/10 text-white font-bold">
+      <span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1">inventory_2</span>
+      <span class="font-label-lg text-label-lg">Inventario</span>
+    </a>
+    <a href="clientes.html" class="flex items-center gap-3 px-4 py-3 rounded-lg border-l-4 border-transparent text-secondary-fixed-dim hover:text-white hover:bg-secondary-container/5 transition-colors">
+      <span class="material-symbols-outlined">group</span>
+      <span class="font-label-lg text-label-lg">Clientes</span>
+    </a>
+    <a href="sucursales.html" class="flex items-center gap-3 px-4 py-3 rounded-lg border-l-4 border-transparent text-secondary-fixed-dim hover:text-white hover:bg-secondary-container/5 transition-colors">
+      <span class="material-symbols-outlined">store</span>
+      <span class="font-label-lg text-label-lg">Sucursales</span>
+    </a>
+    <a href="usuarios.html" class="flex items-center gap-3 px-4 py-3 rounded-lg border-l-4 border-transparent text-secondary-fixed-dim hover:text-white hover:bg-secondary-container/5 transition-colors">
+      <span class="material-symbols-outlined">manage_accounts</span>
+      <span class="font-label-lg text-label-lg">Usuarios</span>
+    </a>
+    <a href="compras.html" class="flex items-center gap-3 px-4 py-3 rounded-lg border-l-4 border-transparent text-secondary-fixed-dim hover:text-white hover:bg-secondary-container/5 transition-colors">
+      <span class="material-symbols-outlined">shopping_cart</span>
+      <span class="font-label-lg text-label-lg">Compras</span>
+    </a>
+    <a href="finanzas.html" class="flex items-center gap-3 px-4 py-3 rounded-lg border-l-4 border-transparent text-secondary-fixed-dim hover:text-white hover:bg-secondary-container/5 transition-colors">
+      <span class="material-symbols-outlined">payments</span>
+      <span class="font-label-lg text-label-lg">Finanzas</span>
+    </a>
+    <a href="analytics.html" class="flex items-center gap-3 px-4 py-3 rounded-lg border-l-4 border-transparent text-secondary-fixed-dim hover:text-white hover:bg-secondary-container/5 transition-colors">
+      <span class="material-symbols-outlined">analytics</span>
+      <span class="font-label-lg text-label-lg">Analítica</span>
+    </a>
+    <a href="tintometria.html" class="flex items-center gap-3 px-4 py-3 rounded-lg border-l-4 border-transparent text-secondary-fixed-dim hover:text-white hover:bg-secondary-container/5 transition-colors">
+      <span class="material-symbols-outlined">palette</span>
+      <span class="font-label-lg text-label-lg">Tintometría</span>
+    </a>
+    <a href="logistica.html" class="flex items-center gap-3 px-4 py-3 rounded-lg border-l-4 border-transparent text-secondary-fixed-dim hover:text-white hover:bg-secondary-container/5 transition-colors">
+      <span class="material-symbols-outlined">local_shipping</span>
+      <span class="font-label-lg text-label-lg">Logística</span>
+    </a>
+    <a href="integraciones.html" class="flex items-center gap-3 px-4 py-3 rounded-lg border-l-4 border-transparent text-secondary-fixed-dim hover:text-white hover:bg-secondary-container/5 transition-colors">
+      <span class="material-symbols-outlined">extension</span>
+      <span class="font-label-lg text-label-lg">Integraciones</span>
+    </a>
+  </div>
+  <div class="px-4 mt-auto pt-4 border-t border-secondary-fixed-dim/20 space-y-1">
+    <a href="configuracion.html" class="flex items-center gap-3 px-4 py-3 rounded-lg border-l-4 border-transparent text-secondary-fixed-dim hover:text-white hover:bg-secondary-container/5 transition-colors">
+      <span class="material-symbols-outlined">settings</span>
+      <span class="font-label-lg text-label-lg">Configuración</span>
+    </a>
+    <a href="soporte.html" class="flex items-center gap-3 px-4 py-3 rounded-lg border-l-4 border-transparent text-secondary-fixed-dim hover:text-white hover:bg-secondary-container/5 transition-colors">
+      <span class="material-symbols-outlined">help</span>
+      <span class="font-label-lg text-label-lg">Soporte</span>
+    </a>
+  </div>
+</nav>
+<!-- Main Content Wrapper -->
+<div class="flex-1 md:ml-[280px] flex flex-col min-h-screen">
+<!-- TopNavBar -->
+<header class="bg-surface dark:bg-surface-dim flex justify-between items-center h-16 px-container_padding_desktop shadow-sm border-b border-outline-variant sticky top-0 z-40">
+<div class="flex items-center gap-4">
+<button class="md:hidden text-on-surface hover:bg-surface-container-high p-2 rounded-full transition-all">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<div class="relative w-64 hidden sm:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-sm">search</span>
+<input class="w-full pl-9 pr-4 py-1.5 bg-surface-container-lowest border border-outline-variant rounded-full font-body-md text-body-md focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors" placeholder="Buscar en inventario..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<button class="text-on-surface-variant hover:bg-surface-container-high p-2 rounded-full transition-all relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-1.5 right-1.5 w-2 h-2 bg-error rounded-full"></span>
+</button>
+<button class="text-on-surface-variant hover:bg-surface-container-high p-2 rounded-full transition-all">
+<span class="material-symbols-outlined">storefront</span>
+</button>
+<div class="h-8 w-8 rounded-full bg-primary-container text-white flex items-center justify-center font-title-md ml-2 cursor-pointer border-2 border-surface shadow-sm">
+                    JD
+                </div>
+</div>
+</header>
+<!-- Main Workspace -->
+<main class="flex-1 p-container_padding_mobile md:p-container_padding_desktop overflow-y-auto">
+<!-- Header Actions -->
+<div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-stack_lg">
+<div>
+<h2 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-background tracking-tight">Inventario y Tintometría</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">Administrá el stock multi-sucursal y formulá colores personalizados.</p>
+</div>
+<div class="flex flex-wrap gap-3">
+<button class="flex items-center gap-2 px-4 py-2 border border-outline text-on-surface rounded-lg hover:bg-surface-container-high transition-colors font-label-lg text-label-lg shadow-sm bg-surface-container-lowest">
+<span class="material-symbols-outlined text-[18px]">sync_alt</span>
+                        Transferencia entre Sucursales
+                    </button>
+<button class="flex items-center gap-2 px-4 py-2 bg-primary-container text-white rounded-lg hover:bg-primary transition-colors font-label-lg text-label-lg shadow-sm">
+<span class="material-symbols-outlined text-[18px]">add_shopping_cart</span>
+                        Nueva Orden de Compra
+                    </button>
+</div>
+</div>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+<!-- Inventory List Panel (Span 8) -->
+<div class="lg:col-span-8 bg-surface-container-lowest border border-outline-variant rounded-xl shadow-[0_4px_12px_rgba(0,0,0,0.02)] flex flex-col h-[700px]">
+<div class="p-6 border-b border-outline-variant flex justify-between items-center bg-surface-container-low/30 rounded-t-xl">
+<h3 class="font-title-lg text-title-lg text-on-background flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">inventory_2</span>
+                            Stock Multi-Sucursal
+                        </h3>
+<div class="flex gap-2">
+<button class="p-1.5 text-on-surface-variant hover:bg-surface-container-high rounded-md transition-colors border border-outline-variant bg-surface-container-lowest">
+<span class="material-symbols-outlined text-[20px]">filter_list</span>
+</button>
+<button class="p-1.5 text-on-surface-variant hover:bg-surface-container-high rounded-md transition-colors border border-outline-variant bg-surface-container-lowest">
+<span class="material-symbols-outlined text-[20px]">download</span>
+</button>
+</div>
+</div>
+<div class="p-4 border-b border-outline-variant bg-surface-container-lowest flex gap-3 overflow-x-auto hide-scrollbar">
+<div class="relative min-w-[200px]">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-sm">search</span>
+<input class="w-full pl-9 pr-3 py-1.5 bg-surface-container-low border border-outline-variant rounded-md font-body-md text-body-md focus:outline-none focus:border-primary transition-colors" placeholder="Buscar producto, SKU..." type="text"/>
+</div>
+<select class="px-3 py-1.5 bg-surface-container-low border border-outline-variant rounded-md font-body-md text-body-md text-on-surface focus:outline-none focus:border-primary transition-colors min-w-[150px]">
+<option>Todas las Sucursales</option>
+<option>Central - CABA</option>
+<option>Norte - San Isidro</option>
+<option>Sur - Avellaneda</option>
+</select>
+<select class="px-3 py-1.5 bg-surface-container-low border border-outline-variant rounded-md font-body-md text-body-md text-on-surface focus:outline-none focus:border-primary transition-colors min-w-[130px]">
+<option>Categoría</option>
+<option>Pintura Látex</option>
+<option>Esmaltes</option>
+<option>Bases Tintométricas</option>
+</select>
+</div>
+<div class="flex-1 overflow-y-auto">
+<table class="w-full text-left border-collapse">
+<thead class="bg-surface-container sticky top-0 z-10 border-b border-outline-variant">
+<tr>
+<th class="py-3 px-4 font-label-lg text-label-lg text-on-surface-variant uppercase tracking-wider">SKU / Producto</th>
+<th class="py-3 px-4 font-label-lg text-label-lg text-on-surface-variant uppercase tracking-wider">Categoría</th>
+<th class="py-3 px-4 font-label-lg text-label-lg text-on-surface-variant uppercase tracking-wider">Stock Total</th>
+<th class="py-3 px-4 font-label-lg text-label-lg text-on-surface-variant uppercase tracking-wider">Sucursales</th>
+<th class="py-3 px-4 font-label-lg text-label-lg text-on-surface-variant uppercase tracking-wider text-right">Acciones</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/50">
+<!-- Row 1 -->
+<tr class="hover:bg-surface-container-low/50 transition-colors group cursor-pointer">
+<td class="py-3 px-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded bg-tertiary-fixed flex items-center justify-center text-on-tertiary-fixed">
+<span class="material-symbols-outlined text-[20px]">format_paint</span>
+</div>
+<div>
+<div class="font-title-md text-title-md text-on-background">Látex Premium Interior 20L</div>
+<div class="font-label-md text-label-md text-on-surface-variant">SKU: LTX-INT-020</div>
+</div>
+</div>
+</td>
+<td class="py-3 px-4"><span class="px-2 py-1 bg-surface-container-high rounded text-on-surface font-label-md text-label-md">Pintura Látex</span></td>
+<td class="py-3 px-4">
+<div class="font-title-md text-title-md text-on-background">1,245<span class="text-on-surface-variant font-body-md text-sm font-normal ml-1">un</span></div>
+</td>
+<td class="py-3 px-4">
+<div class="flex gap-1">
+<span class="w-2 h-2 rounded-full bg-emerald-500" title="Central: 800"></span>
+<span class="w-2 h-2 rounded-full bg-emerald-500" title="Norte: 300"></span>
+<span class="w-2 h-2 rounded-full bg-amber-500" title="Sur: 145"></span>
+</div>
+</td>
+<td class="py-3 px-4 text-right">
+<button class="text-on-surface-variant hover:text-primary transition-colors opacity-0 group-hover:opacity-100 p-1">
+<span class="material-symbols-outlined text-[20px]">history</span>
+</button>
+<button class="text-on-surface-variant hover:text-primary transition-colors opacity-0 group-hover:opacity-100 p-1">
+<span class="material-symbols-outlined text-[20px]">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Row 2 (Base Tintométrica) -->
+<tr class="hover:bg-surface-container-low/50 transition-colors group cursor-pointer bg-primary-fixed/10 border-l-2 border-primary">
+<td class="py-3 px-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded bg-primary-container flex items-center justify-center text-white">
+<span class="material-symbols-outlined text-[20px]">palette</span>
+</div>
+<div>
+<div class="font-title-md text-title-md text-on-background">Base Pastel Exterior 4L</div>
+<div class="font-label-md text-label-md text-on-surface-variant">SKU: BAS-EXT-P-04</div>
+</div>
+</div>
+</td>
+<td class="py-3 px-4"><span class="px-2 py-1 bg-surface-container-high rounded text-on-surface font-label-md text-label-md">Bases Tintométricas</span></td>
+<td class="py-3 px-4">
+<div class="font-title-md text-title-md text-on-background">320<span class="text-on-surface-variant font-body-md text-sm font-normal ml-1">un</span></div>
+</td>
+<td class="py-3 px-4">
+<div class="flex gap-1">
+<span class="w-2 h-2 rounded-full bg-emerald-500" title="Central: 200"></span>
+<span class="w-2 h-2 rounded-full bg-amber-500" title="Norte: 80"></span>
+<span class="w-2 h-2 rounded-full bg-error" title="Sur: 40"></span>
+</div>
+</td>
+<td class="py-3 px-4 text-right">
+<button class="text-primary hover:bg-primary/10 transition-colors p-1 rounded font-label-md text-label-md border border-primary px-2 mr-2">
+                                            Formular
+                                        </button>
+</td>
+</tr>
+<!-- More Rows placeholder -->
+<tr class="hover:bg-surface-container-low/50 transition-colors group cursor-pointer">
+<td class="py-3 px-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded bg-surface-container-high flex items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined text-[20px]">brush</span>
+</div>
+<div>
+<div class="font-title-md text-title-md text-on-background">Esmalte Sintético Brillante Blanco 1L</div>
+<div class="font-label-md text-label-md text-on-surface-variant">SKU: ESM-BLA-01</div>
+</div>
+</div>
+</td>
+<td class="py-3 px-4"><span class="px-2 py-1 bg-surface-container-high rounded text-on-surface font-label-md text-label-md">Esmaltes</span></td>
+<td class="py-3 px-4">
+<div class="font-title-md text-title-md text-error">12<span class="text-on-surface-variant font-body-md text-sm font-normal ml-1">un</span></div>
+</td>
+<td class="py-3 px-4">
+<div class="flex gap-1">
+<span class="w-2 h-2 rounded-full bg-error" title="Central: 5"></span>
+<span class="w-2 h-2 rounded-full bg-error" title="Norte: 7"></span>
+<span class="w-2 h-2 rounded-full bg-surface-container-highest" title="Sur: 0"></span>
+</div>
+</td>
+<td class="py-3 px-4 text-right">
+<button class="text-on-surface-variant hover:text-primary transition-colors opacity-0 group-hover:opacity-100 p-1">
+<span class="material-symbols-outlined text-[20px]">history</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Tintometria Workflow Panel (Span 4) -->
+<div class="lg:col-span-4 flex flex-col gap-gutter">
+<!-- Tintometria Active Card -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl shadow-[0_4px_12px_rgba(0,0,0,0.02)] p-6 relative overflow-hidden">
+<!-- Decorative gradient blob -->
+<div class="absolute -top-10 -right-10 w-32 h-32 bg-primary/5 rounded-full blur-2xl"></div>
+<div class="flex items-center justify-between mb-4 relative z-10">
+<h3 class="font-title-lg text-title-lg text-on-background flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">color_lens</span>
+                                Tintometría Activa
+                            </h3>
+<span class="px-2 py-1 bg-primary-container text-white rounded text-[10px] font-bold uppercase tracking-wide">Nuevo Color</span>
+</div>
+<div class="space-y-4 relative z-10">
+<!-- Color Selection -->
+<div>
+<label class="font-label-md text-label-md text-on-surface-variant block mb-1">Color Deseado (Código de Catálogo)</label>
+<div class="flex gap-2">
+<div class="relative flex-1">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-sm">search</span>
+<input class="w-full pl-9 pr-3 py-2 bg-surface-container-low border border-outline-variant rounded-md font-body-md text-body-md focus:outline-none focus:border-primary transition-colors" type="text" value="SW 6258 Tricorn Black"/>
+</div>
+<div class="w-10 h-10 rounded-md bg-[#2F2F30] border border-outline-variant flex-shrink-0 shadow-inner"></div>
+</div>
+</div>
+<!-- Base Selection -->
+<div class="p-3 bg-surface border border-outline-variant rounded-lg border-l-4 border-l-primary">
+<div class="flex justify-between items-start mb-2">
+<label class="font-label-md text-label-md text-on-surface-variant">Base Requerida</label>
+<span class="text-xs font-medium text-emerald-600 bg-emerald-50 px-1.5 py-0.5 rounded">En Stock: 320</span>
+</div>
+<div class="font-title-md text-title-md text-on-background">Base Pastel Exterior 4L</div>
+<div class="text-sm text-on-surface-variant mt-1">SKU: BAS-EXT-P-04</div>
+</div>
+<!-- Formula/Colorants -->
+<div>
+<label class="font-label-md text-label-md text-on-surface-variant block mb-2">Fórmula de Colorantes (oz/384)</label>
+<div class="space-y-2 bg-surface-container-lowest border border-outline-variant rounded-lg p-3">
+<div class="flex justify-between items-center text-sm">
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-full bg-black border border-outline-variant"></span>
+<span class="font-medium">B1 - Negro</span>
+</div>
+<span class="font-mono text-on-surface-variant">2Y 14x</span>
+</div>
+<div class="flex justify-between items-center text-sm">
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-full bg-[#8B4513] border border-outline-variant"></span>
+<span class="font-medium">R2 - Marrón</span>
+</div>
+<span class="font-mono text-on-surface-variant">0Y 3x</span>
+</div>
+</div>
+</div>
+<!-- Costing & Actions -->
+<div class="pt-4 border-t border-outline-variant flex flex-col gap-3">
+<div class="flex justify-between items-center">
+<span class="font-label-md text-label-md text-on-surface-variant">Costo Total Fórmula</span>
+<span class="font-title-lg text-title-lg text-primary-container">$ 4,250.00</span>
+</div>
+<div class="flex gap-2">
+<button class="flex-1 flex justify-center items-center gap-2 px-4 py-2 bg-surface-container-high text-on-surface rounded-lg hover:bg-surface-dim transition-colors font-label-lg text-label-lg">
+<span class="material-symbols-outlined text-[18px]">print</span>
+                                        Etiqueta
+                                    </button>
+<button class="flex-1 flex justify-center items-center gap-2 px-4 py-2 bg-primary-container text-white rounded-lg hover:bg-primary transition-colors font-label-lg text-label-lg shadow-sm">
+<span class="material-symbols-outlined text-[18px]">water_drop</span>
+                                        Dispensar
+                                    </button>
+</div>
+</div>
+</div>
+</div>
+<!-- History / Activity Widget -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl shadow-[0_4px_12px_rgba(0,0,0,0.02)] p-6 flex-1">
+<h3 class="font-title-md text-title-md text-on-background flex items-center gap-2 mb-4">
+<span class="material-symbols-outlined text-secondary">history</span>
+                            Últimos Movimientos
+                        </h3>
+<div class="space-y-4">
+<div class="flex gap-3 relative before:absolute before:left-4 before:top-8 before:bottom-0 before:w-px before:bg-outline-variant/50">
+<div class="w-8 h-8 rounded-full bg-tertiary-fixed text-on-tertiary-fixed flex items-center justify-center shrink-0 z-10 border-2 border-surface-container-lowest">
+<span class="material-symbols-outlined text-[16px]">sync_alt</span>
+</div>
+<div class="pb-2">
+<p class="font-body-md text-body-md text-on-background"><span class="font-medium">Transferencia</span> enviada a Sucursal Norte</p>
+<p class="font-label-md text-label-md text-on-surface-variant">Látex Premium Int 20L (50 un) • Hace 2 hs</p>
+</div>
+</div>
+<div class="flex gap-3 relative before:absolute before:left-4 before:top-8 before:bottom-0 before:w-px before:bg-outline-variant/50 last:before:hidden">
+<div class="w-8 h-8 rounded-full bg-primary-fixed text-on-primary-fixed flex items-center justify-center shrink-0 z-10 border-2 border-surface-container-lowest">
+<span class="material-symbols-outlined text-[16px]">water_drop</span>
+</div>
+<div>
+<p class="font-body-md text-body-md text-on-background"><span class="font-medium">Tintometría</span> completada</p>
+<p class="font-label-md text-label-md text-on-surface-variant">Color: SW 6258 • Base Pastel 4L • Hace 3 hs</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

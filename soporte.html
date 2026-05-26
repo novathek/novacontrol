@@ -1,0 +1,592 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Soporte y Ayuda — NovaControl</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet"/>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-background": "#181c20","outline": "#8f6f6c","surface-variant": "#e0e3e8","on-tertiary-fixed": "#071e27","error": "#ba1a1a","surface": "#f7f9ff","surface-container-high": "#e5e8ee","primary": "#af101a","on-tertiary": "#ffffff","background": "#f7f9ff","primary-container": "#d32f2f","on-secondary-fixed": "#1a1c1c","primary-fixed-dim": "#ffb3ac","error-container": "#ffdad6","surface-container-lowest": "#ffffff","on-primary-fixed": "#410003","on-tertiary-container": "#e9f7ff","surface-dim": "#d7dadf","on-primary-fixed-variant": "#930010","outline-variant": "#e4beba","inverse-primary": "#ffb3ac","secondary-container": "#dfe0e0","on-surface-variant": "#5b403d","surface-container-highest": "#e0e3e8","surface-tint": "#ba1a20","tertiary": "#455b65","on-primary-container": "#fff2f0","tertiary-fixed": "#cfe6f2","on-secondary-container": "#616363","on-primary": "#ffffff","primary-fixed": "#ffdad6","surface-bright": "#f7f9ff","on-error": "#ffffff","secondary": "#5d5f5f","surface-container-low": "#f1f4f9","inverse-on-surface": "#eef1f6","on-tertiary-fixed-variant": "#354a53","on-surface": "#181c20","secondary-fixed-dim": "#c6c6c7","inverse-surface": "#2d3135","on-secondary": "#ffffff","on-secondary-fixed-variant": "#454747","tertiary-container": "#5e737d","on-error-container": "#93000a","secondary-fixed": "#e2e2e2","tertiary-fixed-dim": "#b4cad6","surface-container": "#ebeef3"
+          },
+          "borderRadius": {"DEFAULT": "0.25rem","lg": "0.5rem","xl": "0.75rem","full": "9999px"},
+          "spacing": {"stack_sm": "8px","stack_lg": "24px","container_padding_desktop": "32px","container_padding_mobile": "16px","gutter": "24px","stack_md": "16px","base": "8px","sidebar_width": "280px"},
+          "fontFamily": {"body-md": ["Inter"],"label-lg": ["Inter"],"display-lg": ["Inter"],"headline-lg": ["Inter"],"title-md": ["Inter"],"body-lg": ["Inter"],"label-md": ["Inter"],"headline-lg-mobile": ["Inter"],"title-lg": ["Inter"]},
+          "fontSize": {"body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],"label-lg": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],"display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],"headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],"title-md": ["16px", {"lineHeight": "24px", "fontWeight": "600"}],"body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],"label-md": ["11px", {"lineHeight": "16px", "fontWeight": "500"}],"headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],"title-lg": ["20px", {"lineHeight": "28px", "fontWeight": "600"}]}
+        }
+      }
+    }
+  </script>
+  <style>
+    body { background-color: #f7f9ff; color: #181c20; font-family: 'Inter', sans-serif; }
+    .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+    .custom-scrollbar::-webkit-scrollbar { width: 4px; }
+    .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+    .custom-scrollbar::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 4px; }
+    .shadow-ambient-1 { box-shadow: 0 1px 2px 0 rgba(0,0,0,0.05), 0 1px 3px 0 rgba(0,0,0,0.1); }
+  </style>
+</head>
+<body class="bg-surface">
+
+  <!-- Sidebar -->
+  <nav class="bg-[#212529] fixed left-0 top-0 h-full w-[280px] shadow-lg flex flex-col py-6 z-50 overflow-y-auto custom-scrollbar">
+    <a href="index.html" class="px-6 mb-8 flex items-center gap-3 hover:opacity-90 transition-opacity">
+      <div class="w-10 h-10 rounded bg-primary-container flex items-center justify-center shrink-0">
+        <span class="font-bold text-white text-lg">NC</span>
+      </div>
+      <div>
+        <div class="text-[20px] font-bold text-white leading-tight">NovaControl</div>
+        <p class="text-[11px] text-secondary-fixed-dim opacity-80 uppercase tracking-wider">Paint & Hardware ERP</p>
+      </div>
+    </a>
+    <div class="flex-1 px-4 space-y-1">
+      <a href="index.html" class="flex items-center gap-3 px-4 py-3 rounded-lg border-l-4 border-transparent text-secondary-fixed-dim hover:text-white hover:bg-secondary-container/5 transition-colors">
+        <span class="material-symbols-outlined">dashboard</span>
+        <span class="font-label-lg text-label-lg">Panel Principal</span>
+      </a>
+      <a href="ventas.html" class="flex items-center gap-3 px-4 py-3 rounded-lg border-l-4 border-transparent text-secondary-fixed-dim hover:text-white hover:bg-secondary-container/5 transition-colors">
+        <span class="material-symbols-outlined">point_of_sale</span>
+        <span class="font-label-lg text-label-lg">Ventas / POS</span>
+      </a>
+      <a href="inventario.html" class="flex items-center gap-3 px-4 py-3 rounded-lg border-l-4 border-transparent text-secondary-fixed-dim hover:text-white hover:bg-secondary-container/5 transition-colors">
+        <span class="material-symbols-outlined">inventory_2</span>
+        <span class="font-label-lg text-label-lg">Inventario</span>
+      </a>
+      <a href="clientes.html" class="flex items-center gap-3 px-4 py-3 rounded-lg border-l-4 border-transparent text-secondary-fixed-dim hover:text-white hover:bg-secondary-container/5 transition-colors">
+        <span class="material-symbols-outlined">group</span>
+        <span class="font-label-lg text-label-lg">Clientes</span>
+      </a>
+      <a href="sucursales.html" class="flex items-center gap-3 px-4 py-3 rounded-lg border-l-4 border-transparent text-secondary-fixed-dim hover:text-white hover:bg-secondary-container/5 transition-colors">
+        <span class="material-symbols-outlined">store</span>
+        <span class="font-label-lg text-label-lg">Sucursales</span>
+      </a>
+      <a href="usuarios.html" class="flex items-center gap-3 px-4 py-3 rounded-lg border-l-4 border-transparent text-secondary-fixed-dim hover:text-white hover:bg-secondary-container/5 transition-colors">
+        <span class="material-symbols-outlined">manage_accounts</span>
+        <span class="font-label-lg text-label-lg">Usuarios</span>
+      </a>
+      <a href="compras.html" class="flex items-center gap-3 px-4 py-3 rounded-lg border-l-4 border-transparent text-secondary-fixed-dim hover:text-white hover:bg-secondary-container/5 transition-colors">
+        <span class="material-symbols-outlined">shopping_cart</span>
+        <span class="font-label-lg text-label-lg">Compras</span>
+      </a>
+      <a href="finanzas.html" class="flex items-center gap-3 px-4 py-3 rounded-lg border-l-4 border-transparent text-secondary-fixed-dim hover:text-white hover:bg-secondary-container/5 transition-colors">
+        <span class="material-symbols-outlined">payments</span>
+        <span class="font-label-lg text-label-lg">Finanzas</span>
+      </a>
+      <a href="analytics.html" class="flex items-center gap-3 px-4 py-3 rounded-lg border-l-4 border-transparent text-secondary-fixed-dim hover:text-white hover:bg-secondary-container/5 transition-colors">
+        <span class="material-symbols-outlined">analytics</span>
+        <span class="font-label-lg text-label-lg">Analítica</span>
+      </a>
+      <a href="tintometria.html" class="flex items-center gap-3 px-4 py-3 rounded-lg border-l-4 border-transparent text-secondary-fixed-dim hover:text-white hover:bg-secondary-container/5 transition-colors">
+        <span class="material-symbols-outlined">palette</span>
+        <span class="font-label-lg text-label-lg">Tintometría</span>
+      </a>
+      <a href="logistica.html" class="flex items-center gap-3 px-4 py-3 rounded-lg border-l-4 border-transparent text-secondary-fixed-dim hover:text-white hover:bg-secondary-container/5 transition-colors">
+        <span class="material-symbols-outlined">local_shipping</span>
+        <span class="font-label-lg text-label-lg">Logística</span>
+      </a>
+      <a href="integraciones.html" class="flex items-center gap-3 px-4 py-3 rounded-lg border-l-4 border-transparent text-secondary-fixed-dim hover:text-white hover:bg-secondary-container/5 transition-colors">
+        <span class="material-symbols-outlined">extension</span>
+        <span class="font-label-lg text-label-lg">Integraciones</span>
+      </a>
+    </div>
+    <div class="px-4 mt-auto pt-4 border-t border-secondary-fixed-dim/20 space-y-1">
+      <a href="configuracion.html" class="flex items-center gap-3 px-4 py-3 rounded-lg border-l-4 border-transparent text-secondary-fixed-dim hover:text-white hover:bg-secondary-container/5 transition-colors">
+        <span class="material-symbols-outlined">settings</span>
+        <span class="font-label-lg text-label-lg">Configuración</span>
+      </a>
+      <a href="soporte.html" class="flex items-center gap-3 px-4 py-3 rounded-lg border-l-4 border-primary bg-secondary-container/10 text-white font-bold">
+        <span class="material-symbols-outlined">help</span>
+        <span class="font-label-lg text-label-lg">Soporte</span>
+      </a>
+    </div>
+  </nav>
+
+  <!-- Header -->
+  <header class="bg-surface border-b border-outline-variant shadow-sm fixed top-0 flex justify-between items-center h-16 px-container_padding_desktop ml-[280px] w-[calc(100%-280px)] z-40">
+    <div class="flex items-center gap-4">
+      <span class="font-title-lg text-title-lg font-black text-on-surface">NovaControl</span>
+    </div>
+    <div class="flex-1 max-w-md mx-8 hidden md:block">
+      <div class="relative w-full">
+        <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-sm">search</span>
+        <input class="w-full pl-10 pr-4 py-2 bg-surface-container-high border-none rounded-full font-body-md text-body-md focus:ring-2 focus:ring-primary focus:bg-surface-container-lowest transition-colors placeholder:text-on-surface-variant/70" placeholder="Buscar en la base de conocimiento..." type="text"/>
+      </div>
+    </div>
+    <div class="flex items-center gap-4">
+      <button class="p-2 text-on-surface-variant hover:bg-surface-container-high transition-all rounded-full relative">
+        <span class="material-symbols-outlined">notifications</span>
+        <span class="absolute top-1.5 right-1.5 w-2.5 h-2.5 bg-error rounded-full border-2 border-surface"></span>
+      </button>
+      <div class="h-6 w-px bg-outline-variant mx-2"></div>
+      <button class="flex items-center gap-2 bg-primary-container hover:bg-primary text-white px-4 py-2 rounded-lg font-label-lg text-label-lg transition-colors">
+        <span class="material-symbols-outlined text-[18px]">add</span>
+        Nuevo Ticket
+      </button>
+      <div class="ml-2 w-8 h-8 rounded-full bg-tertiary-container overflow-hidden border border-outline-variant cursor-pointer">
+        <img alt="User Profile" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDVoNSJZlgHffk6jtXORNay54pEWS0paz9IWkL46batNPy5M7Bt-mR3JaX99_0L0R2hmvb4WLt6cNIpLoToYW8oEwaKjrKHpdYMjRc_COb5qgfL-pxisPdzMLEpADR_MkF7VPQddXji35cI6e893QkIB3sn83Qju_xMQEIU_PPamxnJgu_gZ1GmIcSDgfldDL0pcsOGepqvt4_SFhbxc02Hu0Qr9wFNAhdFzLsCbngaohj5jV0f9pqual4fYTYMslIuKOQcdAsncKMX"/>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="ml-[280px] pt-16 min-h-screen">
+    <div class="p-container_padding_desktop max-w-[1600px] mx-auto">
+
+      <!-- Page Header -->
+      <div class="mb-stack_lg flex justify-between items-end mt-6">
+        <div>
+          <h1 class="font-headline-lg text-headline-lg text-on-surface mb-1">Soporte y Ayuda</h1>
+          <p class="font-body-md text-body-md text-on-surface-variant">Centro de soporte, tickets y base de conocimiento</p>
+        </div>
+        <button class="flex items-center gap-2 bg-primary-container hover:bg-primary text-white px-4 py-2.5 rounded-lg font-label-lg text-label-lg transition-colors">
+          <span class="material-symbols-outlined text-[18px]">add_circle</span>
+          Nuevo Ticket de Soporte
+        </button>
+      </div>
+
+      <!-- KPI Cards -->
+      <div class="grid grid-cols-4 gap-gutter mb-stack_lg">
+        <div class="bg-surface-container-lowest rounded-lg border border-[#E0E0E0] shadow-ambient-1 p-6 hover:-translate-y-0.5 transition-transform cursor-pointer">
+          <div class="flex items-center justify-between mb-3">
+            <div class="w-10 h-10 rounded-lg bg-amber-100 flex items-center justify-center">
+              <span class="material-symbols-outlined text-amber-700">confirmation_number</span>
+            </div>
+            <span class="text-xs font-semibold text-amber-700 bg-amber-50 px-2 py-0.5 rounded-full">Pendientes</span>
+          </div>
+          <p class="font-body-md text-body-md text-on-surface-variant mb-1">Tickets Abiertos</p>
+          <p class="text-2xl font-bold text-on-surface">3</p>
+          <p class="font-body-md text-body-md text-on-surface-variant mt-1">1 de prioridad alta</p>
+        </div>
+        <div class="bg-surface-container-lowest rounded-lg border border-[#E0E0E0] shadow-ambient-1 p-6 hover:-translate-y-0.5 transition-transform cursor-pointer">
+          <div class="flex items-center justify-between mb-3">
+            <div class="w-10 h-10 rounded-lg bg-green-100 flex items-center justify-center">
+              <span class="material-symbols-outlined text-green-700">task_alt</span>
+            </div>
+            <span class="text-xs font-semibold text-green-700 bg-green-50 px-2 py-0.5 rounded-full">Este mes</span>
+          </div>
+          <p class="font-body-md text-body-md text-on-surface-variant mb-1">Resueltos este Mes</p>
+          <p class="text-2xl font-bold text-on-surface">24</p>
+          <p class="font-body-md text-body-md text-on-surface-variant mt-1">+6 vs. mes anterior</p>
+        </div>
+        <div class="bg-surface-container-lowest rounded-lg border border-[#E0E0E0] shadow-ambient-1 p-6 hover:-translate-y-0.5 transition-transform cursor-pointer">
+          <div class="flex items-center justify-between mb-3">
+            <div class="w-10 h-10 rounded-lg bg-tertiary/10 flex items-center justify-center">
+              <span class="material-symbols-outlined text-tertiary">timer</span>
+            </div>
+            <span class="text-xs font-semibold text-green-700 bg-green-50 px-2 py-0.5 rounded-full">↓ Rápido</span>
+          </div>
+          <p class="font-body-md text-body-md text-on-surface-variant mb-1">Tiempo Resp. Prom.</p>
+          <p class="text-2xl font-bold text-on-surface">1.8h</p>
+          <p class="font-body-md text-body-md text-on-surface-variant mt-1">SLA: &lt; 4h · Cumplido</p>
+        </div>
+        <div class="bg-surface-container-lowest rounded-lg border border-[#E0E0E0] shadow-ambient-1 p-6 hover:-translate-y-0.5 transition-transform cursor-pointer">
+          <div class="flex items-center justify-between mb-3">
+            <div class="w-10 h-10 rounded-lg bg-amber-100 flex items-center justify-center">
+              <span class="material-symbols-outlined text-amber-700">star</span>
+            </div>
+            <span class="text-xs font-semibold text-amber-700 bg-amber-50 px-2 py-0.5 rounded-full">★ Excelente</span>
+          </div>
+          <p class="font-body-md text-body-md text-on-surface-variant mb-1">Satisfacción</p>
+          <p class="text-2xl font-bold text-on-surface">4.8 / 5</p>
+          <p class="font-body-md text-body-md text-on-surface-variant mt-1">Basado en 24 reseñas</p>
+        </div>
+      </div>
+
+      <!-- Support Tickets Table -->
+      <div class="bg-surface-container-lowest rounded-lg border border-[#E0E0E0] shadow-ambient-1 p-6 mb-stack_lg">
+        <div class="flex items-center justify-between mb-6">
+          <div>
+            <h2 class="font-title-md text-title-md text-on-surface">Tickets de Soporte</h2>
+            <p class="font-body-md text-body-md text-on-surface-variant">Solicitudes activas y recientes</p>
+          </div>
+          <div class="flex gap-2">
+            <div class="flex items-center gap-2 bg-surface-container-low border border-outline-variant rounded-lg px-3 py-1.5">
+              <span class="material-symbols-outlined text-[16px] text-on-surface-variant">filter_list</span>
+              <select class="bg-transparent text-on-surface text-xs font-semibold border-none outline-none cursor-pointer">
+                <option>Todos los estados</option>
+                <option>Abierto</option>
+                <option>En progreso</option>
+                <option>Resuelto</option>
+              </select>
+            </div>
+            <button class="flex items-center gap-1.5 bg-surface-container-high hover:bg-surface-container-highest text-on-surface-variant px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors">
+              <span class="material-symbols-outlined text-[14px]">download</span>
+              Exportar
+            </button>
+          </div>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full">
+            <thead>
+              <tr class="border-b border-outline-variant/50">
+                <th class="text-left py-3 px-4 font-label-lg text-label-lg text-on-surface-variant uppercase">N° Ticket</th>
+                <th class="text-left py-3 px-4 font-label-lg text-label-lg text-on-surface-variant uppercase">Asunto</th>
+                <th class="text-left py-3 px-4 font-label-lg text-label-lg text-on-surface-variant uppercase">Prioridad</th>
+                <th class="text-left py-3 px-4 font-label-lg text-label-lg text-on-surface-variant uppercase">Sucursal</th>
+                <th class="text-left py-3 px-4 font-label-lg text-label-lg text-on-surface-variant uppercase">Creado</th>
+                <th class="text-left py-3 px-4 font-label-lg text-label-lg text-on-surface-variant uppercase">Estado</th>
+                <th class="text-left py-3 px-4 font-label-lg text-label-lg text-on-surface-variant uppercase">Acciones</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-outline-variant/30">
+              <!-- Ticket 1 -->
+              <tr class="hover:bg-surface-container-low transition-colors">
+                <td class="py-4 px-4">
+                  <span class="font-mono text-xs font-bold text-primary">#TKT-2026-0041</span>
+                </td>
+                <td class="py-4 px-4">
+                  <div class="font-medium text-on-surface text-sm">Tintómetro no responde en Suc. Norte</div>
+                  <div class="text-xs text-on-surface-variant">Reportado por: M. González</div>
+                </td>
+                <td class="py-4 px-4">
+                  <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-error/10 text-error flex items-center gap-1 w-fit">
+                    <span class="material-symbols-outlined text-[12px]">priority_high</span>
+                    Alta
+                  </span>
+                </td>
+                <td class="py-4 px-4 text-sm text-on-surface-variant">Sucursal Norte</td>
+                <td class="py-4 px-4 text-xs text-on-surface-variant">25/05/2026 09:14</td>
+                <td class="py-4 px-4">
+                  <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-100 text-amber-700">En Progreso</span>
+                </td>
+                <td class="py-4 px-4">
+                  <div class="flex gap-2">
+                    <button class="text-primary hover:text-primary/70 text-xs font-semibold flex items-center gap-1 transition-colors">
+                      <span class="material-symbols-outlined text-[14px]">open_in_new</span>
+                      Ver
+                    </button>
+                    <button class="text-on-surface-variant hover:text-on-surface text-xs font-semibold flex items-center gap-1 transition-colors">
+                      <span class="material-symbols-outlined text-[14px]">chat</span>
+                      Comentar
+                    </button>
+                  </div>
+                </td>
+              </tr>
+              <!-- Ticket 2 -->
+              <tr class="hover:bg-surface-container-low transition-colors">
+                <td class="py-4 px-4">
+                  <span class="font-mono text-xs font-bold text-primary">#TKT-2026-0040</span>
+                </td>
+                <td class="py-4 px-4">
+                  <div class="font-medium text-on-surface text-sm">Error al imprimir facturas A desde POS</div>
+                  <div class="text-xs text-on-surface-variant">Reportado por: A. Rodríguez</div>
+                </td>
+                <td class="py-4 px-4">
+                  <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-100 text-amber-700 flex items-center gap-1 w-fit">
+                    <span class="material-symbols-outlined text-[12px]">remove</span>
+                    Media
+                  </span>
+                </td>
+                <td class="py-4 px-4 text-sm text-on-surface-variant">Sucursal Centro</td>
+                <td class="py-4 px-4 text-xs text-on-surface-variant">24/05/2026 15:32</td>
+                <td class="py-4 px-4">
+                  <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-100 text-amber-700">Abierto</span>
+                </td>
+                <td class="py-4 px-4">
+                  <div class="flex gap-2">
+                    <button class="text-primary hover:text-primary/70 text-xs font-semibold flex items-center gap-1 transition-colors">
+                      <span class="material-symbols-outlined text-[14px]">open_in_new</span>
+                      Ver
+                    </button>
+                    <button class="text-on-surface-variant hover:text-on-surface text-xs font-semibold flex items-center gap-1 transition-colors">
+                      <span class="material-symbols-outlined text-[14px]">chat</span>
+                      Comentar
+                    </button>
+                  </div>
+                </td>
+              </tr>
+              <!-- Ticket 3 -->
+              <tr class="hover:bg-surface-container-low transition-colors">
+                <td class="py-4 px-4">
+                  <span class="font-mono text-xs font-bold text-primary">#TKT-2026-0039</span>
+                </td>
+                <td class="py-4 px-4">
+                  <div class="font-medium text-on-surface text-sm">Solicitud de alta usuario Suc. Sur</div>
+                  <div class="text-xs text-on-surface-variant">Reportado por: C. Fernández</div>
+                </td>
+                <td class="py-4 px-4">
+                  <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-tertiary/10 text-tertiary flex items-center gap-1 w-fit">
+                    <span class="material-symbols-outlined text-[12px]">keyboard_arrow_down</span>
+                    Baja
+                  </span>
+                </td>
+                <td class="py-4 px-4 text-sm text-on-surface-variant">Sucursal Sur</td>
+                <td class="py-4 px-4 text-xs text-on-surface-variant">24/05/2026 10:05</td>
+                <td class="py-4 px-4">
+                  <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-100 text-amber-700">Abierto</span>
+                </td>
+                <td class="py-4 px-4">
+                  <div class="flex gap-2">
+                    <button class="text-primary hover:text-primary/70 text-xs font-semibold flex items-center gap-1 transition-colors">
+                      <span class="material-symbols-outlined text-[14px]">open_in_new</span>
+                      Ver
+                    </button>
+                    <button class="text-on-surface-variant hover:text-on-surface text-xs font-semibold flex items-center gap-1 transition-colors">
+                      <span class="material-symbols-outlined text-[14px]">check</span>
+                      Resolver
+                    </button>
+                  </div>
+                </td>
+              </tr>
+              <!-- Ticket 4 -->
+              <tr class="hover:bg-surface-container-low transition-colors">
+                <td class="py-4 px-4">
+                  <span class="font-mono text-xs font-bold text-secondary">#TKT-2026-0038</span>
+                </td>
+                <td class="py-4 px-4">
+                  <div class="font-medium text-on-surface text-sm">Integración AFIP desconectada</div>
+                  <div class="text-xs text-on-surface-variant">Reportado por: Administrador</div>
+                </td>
+                <td class="py-4 px-4">
+                  <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-error/10 text-error flex items-center gap-1 w-fit">
+                    <span class="material-symbols-outlined text-[12px]">priority_high</span>
+                    Alta
+                  </span>
+                </td>
+                <td class="py-4 px-4 text-sm text-on-surface-variant">Todas</td>
+                <td class="py-4 px-4 text-xs text-on-surface-variant">23/05/2026 18:20</td>
+                <td class="py-4 px-4">
+                  <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-green-100 text-green-700">Resuelto</span>
+                </td>
+                <td class="py-4 px-4">
+                  <div class="flex gap-2">
+                    <button class="text-primary hover:text-primary/70 text-xs font-semibold flex items-center gap-1 transition-colors">
+                      <span class="material-symbols-outlined text-[14px]">open_in_new</span>
+                      Ver
+                    </button>
+                    <button class="text-on-surface-variant hover:text-on-surface text-xs font-semibold flex items-center gap-1 transition-colors">
+                      <span class="material-symbols-outlined text-[14px]">archive</span>
+                      Archivar
+                    </button>
+                  </div>
+                </td>
+              </tr>
+              <!-- Ticket 5 -->
+              <tr class="hover:bg-surface-container-low transition-colors">
+                <td class="py-4 px-4">
+                  <span class="font-mono text-xs font-bold text-secondary">#TKT-2026-0037</span>
+                </td>
+                <td class="py-4 px-4">
+                  <div class="font-medium text-on-surface text-sm">Capacitación en módulo de Analytics</div>
+                  <div class="text-xs text-on-surface-variant">Reportado por: R. Pérez</div>
+                </td>
+                <td class="py-4 px-4">
+                  <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-tertiary/10 text-tertiary flex items-center gap-1 w-fit">
+                    <span class="material-symbols-outlined text-[12px]">keyboard_arrow_down</span>
+                    Baja
+                  </span>
+                </td>
+                <td class="py-4 px-4 text-sm text-on-surface-variant">Sucursal Oeste</td>
+                <td class="py-4 px-4 text-xs text-on-surface-variant">22/05/2026 11:45</td>
+                <td class="py-4 px-4">
+                  <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-green-100 text-green-700">Resuelto</span>
+                </td>
+                <td class="py-4 px-4">
+                  <div class="flex gap-2">
+                    <button class="text-primary hover:text-primary/70 text-xs font-semibold flex items-center gap-1 transition-colors">
+                      <span class="material-symbols-outlined text-[14px]">open_in_new</span>
+                      Ver
+                    </button>
+                    <button class="text-on-surface-variant hover:text-on-surface text-xs font-semibold flex items-center gap-1 transition-colors">
+                      <span class="material-symbols-outlined text-[14px]">archive</span>
+                      Archivar
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Bottom Row: Knowledge Base + Contact Card -->
+      <div class="grid grid-cols-3 gap-gutter">
+
+        <!-- Knowledge Base Cards (2/3 width) -->
+        <div class="col-span-2">
+          <div class="flex items-center justify-between mb-4">
+            <div>
+              <h2 class="font-title-md text-title-md text-on-surface">Base de Conocimiento</h2>
+              <p class="font-body-md text-body-md text-on-surface-variant">Documentación y guías de uso del sistema</p>
+            </div>
+            <button class="text-primary hover:text-primary/80 text-xs font-semibold flex items-center gap-1">
+              Ver toda la documentación
+              <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+            </button>
+          </div>
+          <div class="grid grid-cols-2 gap-4">
+
+            <!-- Card 1: Configuración Inicial -->
+            <div class="bg-surface-container-lowest rounded-lg border border-[#E0E0E0] shadow-ambient-1 p-5 hover:-translate-y-0.5 transition-transform cursor-pointer group">
+              <div class="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center mb-4">
+                <span class="material-symbols-outlined text-primary">rocket_launch</span>
+              </div>
+              <h3 class="font-semibold text-on-surface text-sm mb-2">Configuración Inicial</h3>
+              <p class="text-xs text-on-surface-variant mb-4">Primeros pasos para configurar NovaControl: empresa, sucursales, usuarios y permisos básicos.</p>
+              <div class="flex items-center justify-between">
+                <span class="text-xs text-on-surface-variant flex items-center gap-1">
+                  <span class="material-symbols-outlined text-[12px]">description</span>
+                  12 artículos
+                </span>
+                <button class="text-primary text-xs font-semibold group-hover:underline flex items-center gap-1">
+                  Leer guía
+                  <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Card 2: Gestión de Inventario -->
+            <div class="bg-surface-container-lowest rounded-lg border border-[#E0E0E0] shadow-ambient-1 p-5 hover:-translate-y-0.5 transition-transform cursor-pointer group">
+              <div class="w-10 h-10 rounded-lg bg-tertiary/10 flex items-center justify-center mb-4">
+                <span class="material-symbols-outlined text-tertiary">inventory_2</span>
+              </div>
+              <h3 class="font-semibold text-on-surface text-sm mb-2">Gestión de Inventario</h3>
+              <p class="text-xs text-on-surface-variant mb-4">Cómo gestionar stock, recepciones de mercadería, ajustes y transferencias entre sucursales.</p>
+              <div class="flex items-center justify-between">
+                <span class="text-xs text-on-surface-variant flex items-center gap-1">
+                  <span class="material-symbols-outlined text-[12px]">description</span>
+                  18 artículos
+                </span>
+                <button class="text-primary text-xs font-semibold group-hover:underline flex items-center gap-1">
+                  Leer guía
+                  <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Card 3: Facturación AFIP -->
+            <div class="bg-surface-container-lowest rounded-lg border border-[#E0E0E0] shadow-ambient-1 p-5 hover:-translate-y-0.5 transition-transform cursor-pointer group">
+              <div class="w-10 h-10 rounded-lg bg-blue-100 flex items-center justify-center mb-4">
+                <span class="material-symbols-outlined text-blue-700">receipt_long</span>
+              </div>
+              <h3 class="font-semibold text-on-surface text-sm mb-2">Facturación AFIP</h3>
+              <p class="text-xs text-on-surface-variant mb-4">Configuración del servicio ARCA, emisión de comprobantes A, B y C, y resolución de errores comunes.</p>
+              <div class="flex items-center justify-between">
+                <span class="text-xs text-on-surface-variant flex items-center gap-1">
+                  <span class="material-symbols-outlined text-[12px]">description</span>
+                  24 artículos
+                </span>
+                <button class="text-primary text-xs font-semibold group-hover:underline flex items-center gap-1">
+                  Leer guía
+                  <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Card 4: Integración Tintómetro -->
+            <div class="bg-surface-container-lowest rounded-lg border border-[#E0E0E0] shadow-ambient-1 p-5 hover:-translate-y-0.5 transition-transform cursor-pointer group">
+              <div class="w-10 h-10 rounded-lg bg-amber-100 flex items-center justify-center mb-4">
+                <span class="material-symbols-outlined text-amber-700">palette</span>
+              </div>
+              <h3 class="font-semibold text-on-surface text-sm mb-2">Integración Tintómetro</h3>
+              <p class="text-xs text-on-surface-variant mb-4">Vinculación con Qualimix QM-3, Corob C800i, carga de fórmulas y calibración del equipo.</p>
+              <div class="flex items-center justify-between">
+                <span class="text-xs text-on-surface-variant flex items-center gap-1">
+                  <span class="material-symbols-outlined text-[12px]">description</span>
+                  9 artículos
+                </span>
+                <button class="text-primary text-xs font-semibold group-hover:underline flex items-center gap-1">
+                  Leer guía
+                  <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+                </button>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Contact Card (1/3 width) -->
+        <div class="space-y-4">
+          <div>
+            <h2 class="font-title-md text-title-md text-on-surface mb-1">Contacto Directo</h2>
+            <p class="font-body-md text-body-md text-on-surface-variant">Soporte técnico disponible L–V 8–20h</p>
+          </div>
+
+          <!-- Contact Info Card -->
+          <div class="bg-surface-container-lowest rounded-lg border border-[#E0E0E0] shadow-ambient-1 p-5 space-y-4">
+            <!-- Phone -->
+            <div class="flex items-center gap-4 p-3 bg-surface-container-low rounded-lg hover:bg-surface-container-high transition-colors cursor-pointer group">
+              <div class="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-primary">phone</span>
+              </div>
+              <div>
+                <p class="text-xs text-on-surface-variant font-semibold uppercase tracking-wide">Teléfono</p>
+                <p class="text-sm font-bold text-on-surface group-hover:text-primary transition-colors">0800-345-NOVA (6682)</p>
+                <p class="text-xs text-on-surface-variant">Llamada gratuita · 24/7 críticos</p>
+              </div>
+            </div>
+
+            <!-- Email -->
+            <div class="flex items-center gap-4 p-3 bg-surface-container-low rounded-lg hover:bg-surface-container-high transition-colors cursor-pointer group">
+              <div class="w-10 h-10 rounded-lg bg-blue-100 flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-blue-700">mail</span>
+              </div>
+              <div>
+                <p class="text-xs text-on-surface-variant font-semibold uppercase tracking-wide">Email</p>
+                <p class="text-sm font-bold text-on-surface group-hover:text-primary transition-colors">soporte@novacontrol.ar</p>
+                <p class="text-xs text-on-surface-variant">Respuesta &lt; 2h hábiles</p>
+              </div>
+            </div>
+
+            <!-- WhatsApp -->
+            <div class="flex items-center gap-4 p-3 bg-green-50 border border-green-200 rounded-lg hover:bg-green-100 transition-colors cursor-pointer group">
+              <div class="w-10 h-10 rounded-lg bg-green-200 flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-green-800">chat</span>
+              </div>
+              <div>
+                <p class="text-xs text-green-800 font-semibold uppercase tracking-wide">WhatsApp Business</p>
+                <p class="text-sm font-bold text-green-900 group-hover:underline">+54 9 11 5500-6682</p>
+                <p class="text-xs text-green-700">Respuesta inmediata en horario</p>
+              </div>
+            </div>
+
+            <div class="pt-2 border-t border-outline-variant/30">
+              <div class="flex items-center gap-2 mb-2">
+                <span class="w-2.5 h-2.5 bg-green-500 rounded-full animate-pulse"></span>
+                <span class="text-xs font-semibold text-green-700">Soporte disponible ahora</span>
+              </div>
+              <p class="text-xs text-on-surface-variant">Horario estándar: L–V 08:00 – 20:00 (ARG)</p>
+              <p class="text-xs text-on-surface-variant">Urgencias 24/7 para clientes Enterprise</p>
+            </div>
+          </div>
+
+          <!-- Status Card -->
+          <div class="bg-surface-container-lowest rounded-lg border border-[#E0E0E0] shadow-ambient-1 p-5">
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="text-sm font-bold text-on-surface">Estado del Servicio</h3>
+              <span class="text-xs font-semibold text-green-700 bg-green-50 px-2 py-0.5 rounded-full">Operacional</span>
+            </div>
+            <div class="space-y-2">
+              <div class="flex justify-between items-center">
+                <span class="text-xs text-on-surface-variant">API Principal</span>
+                <span class="text-xs font-semibold text-green-600 flex items-center gap-1"><span class="w-1.5 h-1.5 bg-green-500 rounded-full"></span> OK</span>
+              </div>
+              <div class="flex justify-between items-center">
+                <span class="text-xs text-on-surface-variant">Base de Datos</span>
+                <span class="text-xs font-semibold text-green-600 flex items-center gap-1"><span class="w-1.5 h-1.5 bg-green-500 rounded-full"></span> OK</span>
+              </div>
+              <div class="flex justify-between items-center">
+                <span class="text-xs text-on-surface-variant">AFIP/ARCA</span>
+                <span class="text-xs font-semibold text-green-600 flex items-center gap-1"><span class="w-1.5 h-1.5 bg-green-500 rounded-full"></span> OK</span>
+              </div>
+              <div class="flex justify-between items-center">
+                <span class="text-xs text-on-surface-variant">Módulo Tintómetro</span>
+                <span class="text-xs font-semibold text-amber-600 flex items-center gap-1"><span class="w-1.5 h-1.5 bg-amber-500 rounded-full"></span> Degradado</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </main>
+
+</body>
+</html>

@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Analítica &amp; Reportes — NovaControl</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet"/>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-background": "#181c20","outline": "#8f6f6c","surface-variant": "#e0e3e8","on-tertiary-fixed": "#071e27","error": "#ba1a1a","surface": "#f7f9ff","surface-container-high": "#e5e8ee","primary": "#af101a","on-tertiary": "#ffffff","background": "#f7f9ff","primary-container": "#d32f2f","on-secondary-fixed": "#1a1c1c","primary-fixed-dim": "#ffb3ac","error-container": "#ffdad6","surface-container-lowest": "#ffffff","on-primary-fixed": "#410003","on-tertiary-container": "#e9f7ff","surface-dim": "#d7dadf","on-primary-fixed-variant": "#930010","outline-variant": "#e4beba","inverse-primary": "#ffb3ac","secondary-container": "#dfe0e0","on-surface-variant": "#5b403d","surface-container-highest": "#e0e3e8","surface-tint": "#ba1a20","tertiary": "#455b65","on-primary-container": "#fff2f0","tertiary-fixed": "#cfe6f2","on-secondary-container": "#616363","on-primary": "#ffffff","primary-fixed": "#ffdad6","surface-bright": "#f7f9ff","on-error": "#ffffff","secondary": "#5d5f5f","surface-container-low": "#f1f4f9","inverse-on-surface": "#eef1f6","on-tertiary-fixed-variant": "#354a53","on-surface": "#181c20","secondary-fixed-dim": "#c6c6c7","inverse-surface": "#2d3135","on-secondary": "#ffffff","on-secondary-fixed-variant": "#454747","tertiary-container": "#5e737d","on-error-container": "#93000a","secondary-fixed": "#e2e2e2","tertiary-fixed-dim": "#b4cad6","surface-container": "#ebeef3"
+          },
+          "borderRadius": {"DEFAULT": "0.25rem","lg": "0.5rem","xl": "0.75rem","full": "9999px"},
+          "spacing": {"stack_sm": "8px","stack_lg": "24px","container_padding_desktop": "32px","container_padding_mobile": "16px","gutter": "24px","stack_md": "16px","base": "8px","sidebar_width": "280px"},
+          "fontFamily": {"body-md": ["Inter"],"label-lg": ["Inter"],"display-lg": ["Inter"],"headline-lg": ["Inter"],"title-md": ["Inter"],"body-lg": ["Inter"],"label-md": ["Inter"],"headline-lg-mobile": ["Inter"],"title-lg": ["Inter"]},
+          "fontSize": {"body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],"label-lg": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],"display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],"headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],"title-md": ["16px", {"lineHeight": "24px", "fontWeight": "600"}],"body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],"label-md": ["11px", {"lineHeight": "16px", "fontWeight": "500"}],"headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],"title-lg": ["20px", {"lineHeight": "28px", "fontWeight": "600"}]}
+        }
+      }
+    }
+  </script>
+  <style>
+    body { background-color: #f7f9ff; color: #181c20; font-family: 'Inter', sans-serif; }
+    .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+    .custom-scrollbar::-webkit-scrollbar { width: 4px; }
+    .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+    .custom-scrollbar::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 4px; }
+    .shadow-ambient-1 { box-shadow: 0 1px 2px 0 rgba(0,0,0,0.05), 0 1px 3px 0 rgba(0,0,0,0.1); }
+    .bar-chart-bar {
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      transition: opacity 0.2s;
+    }
+    .bar-chart-bar:hover { opacity: 0.8; }
+  </style>
+</head>
+<body class="bg-surface">
+
+  <!-- Sidebar -->
+  <nav class="bg-[#212529] fixed left-0 top-0 h-full w-[280px] shadow-lg flex flex-col py-6 z-50 overflow-y-auto custom-scrollbar">
+    <a href="index.html" class="px-6 mb-8 flex items-center gap-3 hover:opacity-90 transition-opacity">
+      <div class="w-10 h-10 rounded bg-primary-container flex items-center justify-center shrink-0">
+        <span class="font-bold text-white text-lg">NC</span>
+      </div>
+      <div>
+        <div class="text-[20px] font-bold text-white leading-tight">NovaControl</div>
+        <p class="text-[11px] text-secondary-fixed-dim opacity-80 uppercase tracking-wider">Pinturas &amp; Ferretería ERP</p>
+      </div>
+    </a>
+    <div class="flex-1 px-4 space-y-1">
+      <a href="index.html" class="flex items-center gap-3 px-4 py-3 rounded-lg border-l-4 border-transparent text-secondary-fixed-dim hover:text-white hover:bg-secondary-container/5 transition-colors">
+        <span class="material-symbols-outlined">dashboard</span>
+        <span class="font-label-lg text-label-lg">Panel Principal</span>
+      </a>
+      <a href="ventas.html" class="flex items-center gap-3 px-4 py-3 rounded-lg border-l-4 border-transparent text-secondary-fixed-dim hover:text-white hover:bg-secondary-container/5 transition-colors">
+        <span class="material-symbols-outlined">point_of_sale</span>
+        <span class="font-label-lg text-label-lg">Ventas / POS</span>
+      </a>
+      <a href="inventario.html" class="flex items-center gap-3 px-4 py-3 rounded-lg border-l-4 border-transparent text-secondary-fixed-dim hover:text-white hover:bg-secondary-container/5 transition-colors">
+        <span class="material-symbols-outlined">inventory_2</span>
+        <span class="font-label-lg text-label-lg">Inventario</span>
+      </a>
+      <a href="clientes.html" class="flex items-center gap-3 px-4 py-3 rounded-lg border-l-4 border-transparent text-secondary-fixed-dim hover:text-white hover:bg-secondary-container/5 transition-colors">
+        <span class="material-symbols-outlined">group</span>
+        <span class="font-label-lg text-label-lg">Clientes</span>
+      </a>
+      <a href="sucursales.html" class="flex items-center gap-3 px-4 py-3 rounded-lg border-l-4 border-transparent text-secondary-fixed-dim hover:text-white hover:bg-secondary-container/5 transition-colors">
+        <span class="material-symbols-outlined">store</span>
+        <span class="font-label-lg text-label-lg">Sucursales</span>
+      </a>
+      <a href="usuarios.html" class="flex items-center gap-3 px-4 py-3 rounded-lg border-l-4 border-transparent text-secondary-fixed-dim hover:text-white hover:bg-secondary-container/5 transition-colors">
+        <span class="material-symbols-outlined">manage_accounts</span>
+        <span class="font-label-lg text-label-lg">Usuarios</span>
+      </a>
+      <a href="compras.html" class="flex items-center gap-3 px-4 py-3 rounded-lg border-l-4 border-transparent text-secondary-fixed-dim hover:text-white hover:bg-secondary-container/5 transition-colors">
+        <span class="material-symbols-outlined">shopping_cart</span>
+        <span class="font-label-lg text-label-lg">Compras</span>
+      </a>
+      <a href="finanzas.html" class="flex items-center gap-3 px-4 py-3 rounded-lg border-l-4 border-transparent text-secondary-fixed-dim hover:text-white hover:bg-secondary-container/5 transition-colors">
+        <span class="material-symbols-outlined">payments</span>
+        <span class="font-label-lg text-label-lg">Finanzas</span>
+      </a>
+      <a href="analytics.html" class="flex items-center gap-3 px-4 py-3 rounded-lg border-l-4 border-primary bg-secondary-container/10 text-white font-bold">
+        <span class="material-symbols-outlined">analytics</span>
+        <span class="font-label-lg text-label-lg">Analítica</span>
+      </a>
+      <a href="tintometria.html" class="flex items-center gap-3 px-4 py-3 rounded-lg border-l-4 border-transparent text-secondary-fixed-dim hover:text-white hover:bg-secondary-container/5 transition-colors">
+        <span class="material-symbols-outlined">palette</span>
+        <span class="font-label-lg text-label-lg">Tintometría</span>
+      </a>
+      <a href="logistica.html" class="flex items-center gap-3 px-4 py-3 rounded-lg border-l-4 border-transparent text-secondary-fixed-dim hover:text-white hover:bg-secondary-container/5 transition-colors">
+        <span class="material-symbols-outlined">local_shipping</span>
+        <span class="font-label-lg text-label-lg">Logística</span>
+      </a>
+      <a href="integraciones.html" class="flex items-center gap-3 px-4 py-3 rounded-lg border-l-4 border-transparent text-secondary-fixed-dim hover:text-white hover:bg-secondary-container/5 transition-colors">
+        <span class="material-symbols-outlined">extension</span>
+        <span class="font-label-lg text-label-lg">Integraciones</span>
+      </a>
+    </div>
+    <div class="px-4 mt-auto pt-4 border-t border-secondary-fixed-dim/20 space-y-1">
+      <a href="configuracion.html" class="flex items-center gap-3 px-4 py-3 rounded-lg border-l-4 border-transparent text-secondary-fixed-dim hover:text-white hover:bg-secondary-container/5 transition-colors">
+        <span class="material-symbols-outlined">settings</span>
+        <span class="font-label-lg text-label-lg">Configuración</span>
+      </a>
+      <a href="soporte.html" class="flex items-center gap-3 px-4 py-3 rounded-lg border-l-4 border-transparent text-secondary-fixed-dim hover:text-white hover:bg-secondary-container/5 transition-colors">
+        <span class="material-symbols-outlined">help</span>
+        <span class="font-label-lg text-label-lg">Soporte</span>
+      </a>
+    </div>
+  </nav>
+
+  <!-- Header -->
+  <header class="bg-surface border-b border-outline-variant shadow-sm fixed top-0 flex justify-between items-center h-16 px-container_padding_desktop ml-[280px] w-[calc(100%-280px)] z-40">
+    <div class="flex items-center gap-4">
+      <span class="font-title-lg text-title-lg font-black text-on-surface">NovaControl</span>
+    </div>
+    <div class="flex-1 max-w-md mx-8 hidden md:block">
+      <div class="relative w-full">
+        <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-sm">search</span>
+        <input class="w-full pl-10 pr-4 py-2 bg-surface-container-high border-none rounded-full font-body-md text-body-md focus:ring-2 focus:ring-primary focus:bg-surface-container-lowest transition-colors placeholder:text-on-surface-variant/70" placeholder="Buscar reportes, métricas, productos..." type="text"/>
+      </div>
+    </div>
+    <div class="flex items-center gap-4">
+      <button class="p-2 text-on-surface-variant hover:bg-surface-container-high transition-all rounded-full relative">
+        <span class="material-symbols-outlined">notifications</span>
+        <span class="absolute top-1.5 right-1.5 w-2.5 h-2.5 bg-error rounded-full border-2 border-surface"></span>
+      </button>
+      <div class="h-6 w-px bg-outline-variant mx-2"></div>
+      <button class="flex items-center gap-2 bg-primary-container hover:bg-primary/90 text-white px-4 py-2 rounded-lg font-label-lg text-label-lg transition-colors">
+        <span class="material-symbols-outlined text-[18px]">download</span>
+        Exportar Reporte
+      </button>
+      <div class="ml-2 w-8 h-8 rounded-full bg-tertiary-container overflow-hidden border border-outline-variant cursor-pointer">
+        <img alt="Perfil de Usuario" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDVoNSJZlgHffk6jtXORNay54pEWS0paz9IWkL46batNPy5M7Bt-mR3JaX99_0L0R2hmvb4WLt6cNIpLoToYW8oEwaKjrKHpdYMjRc_COb5qgfL-pxisPdzMLEpADR_MkF7VPQddXji35cI6e893QkIB3sn83Qju_xMQEIU_PPamxnJgu_gZ1GmIcSDgfldDL0pcsOGepqvt4_SFhbxc02Hu0Qr9wFNAhdFzLsCbngaohj5jV0f9pqual4fYTYMslIuKOQcdAsncKMX"/>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="ml-[280px] pt-16 min-h-screen">
+    <div class="p-container_padding_desktop max-w-[1600px] mx-auto">
+
+      <!-- Page Header -->
+      <div class="mb-stack_lg flex justify-between items-end mt-6">
+        <div>
+          <h1 class="font-headline-lg text-headline-lg text-on-surface mb-1">Analítica &amp; Reportes</h1>
+          <p class="font-body-md text-body-md text-on-surface-variant">Métricas y análisis de rendimiento — Mayo 2026</p>
+        </div>
+        <div class="flex gap-3">
+          <div class="flex items-center gap-2 bg-surface-container-lowest border border-outline-variant rounded-lg px-3 py-2">
+            <span class="material-symbols-outlined text-on-surface-variant text-[18px]">calendar_month</span>
+            <select class="bg-transparent text-on-surface font-body-md text-body-md border-none outline-none cursor-pointer">
+              <option>Enero–Mayo 2026</option>
+              <option>2025 Completo</option>
+              <option>Último trimestre</option>
+            </select>
+          </div>
+          <button class="flex items-center gap-2 bg-surface-container-lowest border border-outline-variant hover:bg-surface-container-high text-on-surface px-4 py-2 rounded-lg font-label-lg text-label-lg transition-colors">
+            <span class="material-symbols-outlined text-[18px]">picture_as_pdf</span>
+            PDF
+          </button>
+          <button class="flex items-center gap-2 bg-surface-container-lowest border border-outline-variant hover:bg-surface-container-high text-on-surface px-4 py-2 rounded-lg font-label-lg text-label-lg transition-colors">
+            <span class="material-symbols-outlined text-[18px]">table_view</span>
+            Excel
+          </button>
+          <button class="flex items-center gap-2 bg-primary-container hover:bg-primary text-white px-4 py-2 rounded-lg font-label-lg text-label-lg transition-colors">
+            <span class="material-symbols-outlined text-[18px]">share</span>
+            Compartir
+          </button>
+        </div>
+      </div>
+
+      <!-- KPI Cards -->
+      <div class="grid grid-cols-4 gap-gutter mb-stack_lg">
+        <!-- Ventas YTD -->
+        <div class="bg-surface-container-lowest rounded-lg border border-[#E0E0E0] shadow-ambient-1 p-6 hover:-translate-y-0.5 transition-transform cursor-pointer">
+          <div class="flex items-center justify-between mb-3">
+            <div class="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center">
+              <span class="material-symbols-outlined text-primary">trending_up</span>
+            </div>
+            <span class="text-xs font-semibold text-green-600 bg-green-50 px-2 py-0.5 rounded-full">YTD 2026</span>
+          </div>
+          <p class="font-body-md text-body-md text-on-surface-variant mb-1">Ventas YTD</p>
+          <p class="text-2xl font-bold text-on-surface">$8,340,200</p>
+          <p class="font-body-md text-body-md text-green-600 mt-1">+12.4% vs año anterior</p>
+        </div>
+
+        <!-- Crecimiento YoY -->
+        <div class="bg-surface-container-lowest rounded-lg border border-[#E0E0E0] shadow-ambient-1 p-6 hover:-translate-y-0.5 transition-transform cursor-pointer">
+          <div class="flex items-center justify-between mb-3">
+            <div class="w-10 h-10 rounded-lg bg-green-100 flex items-center justify-center">
+              <span class="material-symbols-outlined text-green-700">show_chart</span>
+            </div>
+            <span class="text-xs font-semibold text-green-600 bg-green-50 px-2 py-0.5 rounded-full">↑ Creciendo</span>
+          </div>
+          <p class="font-body-md text-body-md text-on-surface-variant mb-1">Crecimiento YoY</p>
+          <p class="text-2xl font-bold text-green-700">+12.4%</p>
+          <p class="font-body-md text-body-md text-on-surface-variant mt-1">vs. $7,418,850 (2025)</p>
+        </div>
+
+        <!-- Productos Activos -->
+        <div class="bg-surface-container-lowest rounded-lg border border-[#E0E0E0] shadow-ambient-1 p-6 hover:-translate-y-0.5 transition-transform cursor-pointer">
+          <div class="flex items-center justify-between mb-3">
+            <div class="w-10 h-10 rounded-lg bg-tertiary/10 flex items-center justify-center">
+              <span class="material-symbols-outlined text-tertiary">inventory_2</span>
+            </div>
+            <span class="text-xs font-semibold text-tertiary bg-tertiary/10 px-2 py-0.5 rounded-full">Catálogo</span>
+          </div>
+          <p class="font-body-md text-body-md text-on-surface-variant mb-1">Productos Activos</p>
+          <p class="text-2xl font-bold text-on-surface">2,847</p>
+          <p class="font-body-md text-body-md text-on-surface-variant mt-1">+156 nuevos este mes</p>
+        </div>
+
+        <!-- NPS Score -->
+        <div class="bg-surface-container-lowest rounded-lg border border-[#E0E0E0] shadow-ambient-1 p-6 hover:-translate-y-0.5 transition-transform cursor-pointer">
+          <div class="flex items-center justify-between mb-3">
+            <div class="w-10 h-10 rounded-lg bg-amber-100 flex items-center justify-center">
+              <span class="material-symbols-outlined text-amber-700">star</span>
+            </div>
+            <span class="text-xs font-semibold text-amber-700 bg-amber-50 px-2 py-0.5 rounded-full">Excelente</span>
+          </div>
+          <p class="font-body-md text-body-md text-on-surface-variant mb-1">Puntuación NPS</p>
+          <p class="text-2xl font-bold text-on-surface">72</p>
+          <p class="font-body-md text-body-md text-on-surface-variant mt-1">+5 puntos vs. Q1 2026</p>
+        </div>
+      </div>
+
+      <!-- Charts Row -->
+      <div class="grid grid-cols-3 gap-gutter mb-stack_lg">
+
+        <!-- Monthly Sales Bar Chart -->
+        <div class="col-span-2 bg-surface-container-lowest rounded-lg border border-[#E0E0E0] shadow-ambient-1 p-6">
+          <div class="flex items-center justify-between mb-6">
+            <div>
+              <h2 class="font-title-md text-title-md text-on-surface">Ventas Mensuales 2026</h2>
+              <p class="font-body-md text-body-md text-on-surface-variant">Enero – Mayo 2026</p>
+            </div>
+            <div class="flex gap-2">
+              <button class="px-3 py-1 rounded-full bg-primary text-white text-xs font-semibold">Barras</button>
+              <button class="px-3 py-1 rounded-full bg-surface-container-high text-on-surface-variant text-xs font-semibold hover:bg-surface-container-highest transition-colors">Línea</button>
+            </div>
+          </div>
+          <!-- Bar Chart -->
+          <div class="flex items-end gap-4 h-48 px-4">
+            <!-- Ene -->
+            <div class="flex-1 flex flex-col items-center gap-2">
+              <span class="text-xs font-bold text-on-surface-variant">$1.42M</span>
+              <div class="w-full rounded-t-md bg-primary/80 hover:bg-primary transition-colors cursor-pointer relative group" style="height: 72%;">
+                <div class="absolute -top-8 left-1/2 -translate-x-1/2 bg-on-surface text-surface text-xs px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">$1,420,000</div>
+              </div>
+              <span class="text-xs text-on-surface-variant font-medium">Ene</span>
+            </div>
+            <!-- Feb -->
+            <div class="flex-1 flex flex-col items-center gap-2">
+              <span class="text-xs font-bold text-on-surface-variant">$1.38M</span>
+              <div class="w-full rounded-t-md bg-primary/80 hover:bg-primary transition-colors cursor-pointer relative group" style="height: 65%;">
+                <div class="absolute -top-8 left-1/2 -translate-x-1/2 bg-on-surface text-surface text-xs px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">$1,380,000</div>
+              </div>
+              <span class="text-xs text-on-surface-variant font-medium">Feb</span>
+            </div>
+            <!-- Mar -->
+            <div class="flex-1 flex flex-col items-center gap-2">
+              <span class="text-xs font-bold text-on-surface-variant">$1.65M</span>
+              <div class="w-full rounded-t-md bg-primary/80 hover:bg-primary transition-colors cursor-pointer relative group" style="height: 82%;">
+                <div class="absolute -top-8 left-1/2 -translate-x-1/2 bg-on-surface text-surface text-xs px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">$1,650,000</div>
+              </div>
+              <span class="text-xs text-on-surface-variant font-medium">Mar</span>
+            </div>
+            <!-- Abr -->
+            <div class="flex-1 flex flex-col items-center gap-2">
+              <span class="text-xs font-bold text-on-surface-variant">$1.89M</span>
+              <div class="w-full rounded-t-md bg-primary/80 hover:bg-primary transition-colors cursor-pointer relative group" style="height: 94%;">
+                <div class="absolute -top-8 left-1/2 -translate-x-1/2 bg-on-surface text-surface text-xs px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">$1,890,000</div>
+              </div>
+              <span class="text-xs text-on-surface-variant font-medium">Abr</span>
+            </div>
+            <!-- May -->
+            <div class="flex-1 flex flex-col items-center gap-2">
+              <span class="text-xs font-bold text-on-surface-variant">$2.00M</span>
+              <div class="w-full rounded-t-md bg-green-500 hover:bg-green-600 transition-colors cursor-pointer relative group" style="height: 100%;">
+                <div class="absolute -top-8 left-1/2 -translate-x-1/2 bg-on-surface text-surface text-xs px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">$2,002,200</div>
+              </div>
+              <span class="text-xs text-on-surface-variant font-medium">May</span>
+            </div>
+          </div>
+          <div class="mt-4 flex items-center gap-6 pt-4 border-t border-outline-variant/30">
+            <div class="flex items-center gap-2">
+              <div class="w-3 h-3 rounded bg-primary"></div>
+              <span class="text-xs text-on-surface-variant">Ventas 2026</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <div class="w-3 h-3 rounded bg-green-500"></div>
+              <span class="text-xs text-on-surface-variant">Mes actual (récord)</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Ventas por Categoría -->
+        <div class="bg-surface-container-lowest rounded-lg border border-[#E0E0E0] shadow-ambient-1 p-6">
+          <div class="mb-6">
+            <h2 class="font-title-md text-title-md text-on-surface">Ventas por Categoría</h2>
+            <p class="font-body-md text-body-md text-on-surface-variant">Distribución YTD 2026</p>
+          </div>
+          <div class="space-y-5">
+            <!-- Pinturas Látex -->
+            <div>
+              <div class="flex justify-between items-center mb-1.5">
+                <span class="font-body-md text-body-md text-on-surface font-medium">Pinturas Látex</span>
+                <span class="text-xs font-bold text-primary">35%</span>
+              </div>
+              <div class="w-full bg-surface-container-high rounded-full h-2.5">
+                <div class="bg-primary h-2.5 rounded-full transition-all duration-700" style="width: 35%"></div>
+              </div>
+              <span class="text-xs text-on-surface-variant">$2,919,070</span>
+            </div>
+            <!-- Esmaltes -->
+            <div>
+              <div class="flex justify-between items-center mb-1.5">
+                <span class="font-body-md text-body-md text-on-surface font-medium">Esmaltes</span>
+                <span class="text-xs font-bold text-amber-600">25%</span>
+              </div>
+              <div class="w-full bg-surface-container-high rounded-full h-2.5">
+                <div class="bg-amber-500 h-2.5 rounded-full transition-all duration-700" style="width: 25%"></div>
+              </div>
+              <span class="text-xs text-on-surface-variant">$2,085,050</span>
+            </div>
+            <!-- Impermeabilizantes -->
+            <div>
+              <div class="flex justify-between items-center mb-1.5">
+                <span class="font-body-md text-body-md text-on-surface font-medium">Impermeabilizantes</span>
+                <span class="text-xs font-bold text-tertiary">18%</span>
+              </div>
+              <div class="w-full bg-surface-container-high rounded-full h-2.5">
+                <div class="bg-tertiary h-2.5 rounded-full transition-all duration-700" style="width: 18%"></div>
+              </div>
+              <span class="text-xs text-on-surface-variant">$1,501,236</span>
+            </div>
+            <!-- Ferretería -->
+            <div>
+              <div class="flex justify-between items-center mb-1.5">
+                <span class="font-body-md text-body-md text-on-surface font-medium">Ferretería</span>
+                <span class="text-xs font-bold text-blue-600">14%</span>
+              </div>
+              <div class="w-full bg-surface-container-high rounded-full h-2.5">
+                <div class="bg-blue-500 h-2.5 rounded-full transition-all duration-700" style="width: 14%"></div>
+              </div>
+              <span class="text-xs text-on-surface-variant">$1,167,628</span>
+            </div>
+            <!-- Otros -->
+            <div>
+              <div class="flex justify-between items-center mb-1.5">
+                <span class="font-body-md text-body-md text-on-surface font-medium">Otros</span>
+                <span class="text-xs font-bold text-on-surface-variant">8%</span>
+              </div>
+              <div class="w-full bg-surface-container-high rounded-full h-2.5">
+                <div class="bg-secondary h-2.5 rounded-full transition-all duration-700" style="width: 8%"></div>
+              </div>
+              <span class="text-xs text-on-surface-variant">$667,216</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Top 5 Productos Table -->
+      <div class="bg-surface-container-lowest rounded-lg border border-[#E0E0E0] shadow-ambient-1 p-6">
+        <div class="flex items-center justify-between mb-6">
+          <div>
+            <h2 class="font-title-md text-title-md text-on-surface">Top 5 Productos más Vendidos</h2>
+            <p class="font-body-md text-body-md text-on-surface-variant">Enero – Mayo 2026 · Todas las sucursales</p>
+          </div>
+          <button class="flex items-center gap-2 text-primary hover:text-primary/80 font-label-lg text-label-lg transition-colors">
+            <span class="material-symbols-outlined text-[16px]">open_in_new</span>
+            Ver reporte completo
+          </button>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full">
+            <thead>
+              <tr class="border-b border-outline-variant/50">
+                <th class="text-left py-3 px-4 font-label-lg text-label-lg text-on-surface-variant uppercase">#</th>
+                <th class="text-left py-3 px-4 font-label-lg text-label-lg text-on-surface-variant uppercase">Producto</th>
+                <th class="text-left py-3 px-4 font-label-lg text-label-lg text-on-surface-variant uppercase">Categoría</th>
+                <th class="text-right py-3 px-4 font-label-lg text-label-lg text-on-surface-variant uppercase">Unidades</th>
+                <th class="text-right py-3 px-4 font-label-lg text-label-lg text-on-surface-variant uppercase">Ingresos</th>
+                <th class="text-right py-3 px-4 font-label-lg text-label-lg text-on-surface-variant uppercase">% Total</th>
+                <th class="text-left py-3 px-4 font-label-lg text-label-lg text-on-surface-variant uppercase">Tendencia</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-outline-variant/30">
+              <tr class="hover:bg-surface-container-low transition-colors">
+                <td class="py-4 px-4">
+                  <div class="w-7 h-7 rounded-full bg-amber-100 flex items-center justify-center">
+                    <span class="text-amber-700 font-bold text-xs">1</span>
+                  </div>
+                </td>
+                <td class="py-4 px-4">
+                  <div class="font-medium text-on-surface text-sm">Látex Interior Premium 20L</div>
+                  <div class="text-xs text-on-surface-variant">SKU: LAT-INT-20L-001</div>
+                </td>
+                <td class="py-4 px-4"><span class="px-2 py-1 rounded-full text-xs font-semibold bg-primary/10 text-primary">Pinturas Látex</span></td>
+                <td class="py-4 px-4 text-right font-semibold text-on-surface">4,821</td>
+                <td class="py-4 px-4 text-right font-bold text-on-surface">$1,205,250</td>
+                <td class="py-4 px-4 text-right">
+                  <div class="flex items-center justify-end gap-2">
+                    <div class="w-16 bg-surface-container-high rounded-full h-1.5"><div class="bg-primary h-1.5 rounded-full" style="width:14.4%"></div></div>
+                    <span class="text-xs font-bold text-on-surface">14.4%</span>
+                  </div>
+                </td>
+                <td class="py-4 px-4"><span class="text-green-600 flex items-center gap-1 text-sm"><span class="material-symbols-outlined text-[16px]">arrow_upward</span>+18%</span></td>
+              </tr>
+              <tr class="hover:bg-surface-container-low transition-colors">
+                <td class="py-4 px-4">
+                  <div class="w-7 h-7 rounded-full bg-secondary-fixed flex items-center justify-center">
+                    <span class="text-secondary font-bold text-xs">2</span>
+                  </div>
+                </td>
+                <td class="py-4 px-4">
+                  <div class="font-medium text-on-surface text-sm">Esmalte Sintético Brillante 4L</div>
+                  <div class="text-xs text-on-surface-variant">SKU: ESM-SIN-4L-BL</div>
+                </td>
+                <td class="py-4 px-4"><span class="px-2 py-1 rounded-full text-xs font-semibold bg-amber-100 text-amber-700">Esmaltes</span></td>
+                <td class="py-4 px-4 text-right font-semibold text-on-surface">3,640</td>
+                <td class="py-4 px-4 text-right font-bold text-on-surface">$982,800</td>
+                <td class="py-4 px-4 text-right">
+                  <div class="flex items-center justify-end gap-2">
+                    <div class="w-16 bg-surface-container-high rounded-full h-1.5"><div class="bg-amber-500 h-1.5 rounded-full" style="width:11.8%"></div></div>
+                    <span class="text-xs font-bold text-on-surface">11.8%</span>
+                  </div>
+                </td>
+                <td class="py-4 px-4"><span class="text-green-600 flex items-center gap-1 text-sm"><span class="material-symbols-outlined text-[16px]">arrow_upward</span>+9%</span></td>
+              </tr>
+              <tr class="hover:bg-surface-container-low transition-colors">
+                <td class="py-4 px-4">
+                  <div class="w-7 h-7 rounded-full bg-[#CD7F32]/20 flex items-center justify-center">
+                    <span class="text-[#CD7F32] font-bold text-xs">3</span>
+                  </div>
+                </td>
+                <td class="py-4 px-4">
+                  <div class="font-medium text-on-surface text-sm">Impermeabilizante Acrílico 10L</div>
+                  <div class="text-xs text-on-surface-variant">SKU: IMP-ACR-10L</div>
+                </td>
+                <td class="py-4 px-4"><span class="px-2 py-1 rounded-full text-xs font-semibold bg-tertiary/10 text-tertiary">Impermeabilizantes</span></td>
+                <td class="py-4 px-4 text-right font-semibold text-on-surface">2,910</td>
+                <td class="py-4 px-4 text-right font-bold text-on-surface">$814,800</td>
+                <td class="py-4 px-4 text-right">
+                  <div class="flex items-center justify-end gap-2">
+                    <div class="w-16 bg-surface-container-high rounded-full h-1.5"><div class="bg-tertiary h-1.5 rounded-full" style="width:9.8%"></div></div>
+                    <span class="text-xs font-bold text-on-surface">9.8%</span>
+                  </div>
+                </td>
+                <td class="py-4 px-4"><span class="text-red-600 flex items-center gap-1 text-sm"><span class="material-symbols-outlined text-[16px]">arrow_downward</span>-3%</span></td>
+              </tr>
+              <tr class="hover:bg-surface-container-low transition-colors">
+                <td class="py-4 px-4">
+                  <div class="w-7 h-7 rounded-full bg-surface-container-high flex items-center justify-center">
+                    <span class="text-on-surface-variant font-bold text-xs">4</span>
+                  </div>
+                </td>
+                <td class="py-4 px-4">
+                  <div class="font-medium text-on-surface text-sm">Barniz Marino 2L Ultra UV</div>
+                  <div class="text-xs text-on-surface-variant">SKU: BAR-MAR-2L-UV</div>
+                </td>
+                <td class="py-4 px-4"><span class="px-2 py-1 rounded-full text-xs font-semibold bg-blue-100 text-blue-700">Barnices</span></td>
+                <td class="py-4 px-4 text-right font-semibold text-on-surface">2,280</td>
+                <td class="py-4 px-4 text-right font-bold text-on-surface">$592,800</td>
+                <td class="py-4 px-4 text-right">
+                  <div class="flex items-center justify-end gap-2">
+                    <div class="w-16 bg-surface-container-high rounded-full h-1.5"><div class="bg-blue-500 h-1.5 rounded-full" style="width:7.1%"></div></div>
+                    <span class="text-xs font-bold text-on-surface">7.1%</span>
+                  </div>
+                </td>
+                <td class="py-4 px-4"><span class="text-green-600 flex items-center gap-1 text-sm"><span class="material-symbols-outlined text-[16px]">arrow_upward</span>+22%</span></td>
+              </tr>
+              <tr class="hover:bg-surface-container-low transition-colors">
+                <td class="py-4 px-4">
+                  <div class="w-7 h-7 rounded-full bg-surface-container-high flex items-center justify-center">
+                    <span class="text-on-surface-variant font-bold text-xs">5</span>
+                  </div>
+                </td>
+                <td class="py-4 px-4">
+                  <div class="font-medium text-on-surface text-sm">Látex Exterior Fibrado 20L</div>
+                  <div class="text-xs text-on-surface-variant">SKU: LAT-EXT-20L-FIB</div>
+                </td>
+                <td class="py-4 px-4"><span class="px-2 py-1 rounded-full text-xs font-semibold bg-primary/10 text-primary">Pinturas Látex</span></td>
+                <td class="py-4 px-4 text-right font-semibold text-on-surface">1,950</td>
+                <td class="py-4 px-4 text-right font-bold text-on-surface">$526,500</td>
+                <td class="py-4 px-4 text-right">
+                  <div class="flex items-center justify-end gap-2">
+                    <div class="w-16 bg-surface-container-high rounded-full h-1.5"><div class="bg-primary h-1.5 rounded-full" style="width:6.3%"></div></div>
+                    <span class="text-xs font-bold text-on-surface">6.3%</span>
+                  </div>
+                </td>
+                <td class="py-4 px-4"><span class="text-green-600 flex items-center gap-1 text-sm"><span class="material-symbols-outlined text-[16px]">arrow_upward</span>+7%</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+</body>
+</html>

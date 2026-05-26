@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sucursales — NovaControl</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet"/>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-background": "#181c20","outline": "#8f6f6c","surface-variant": "#e0e3e8","on-tertiary-fixed": "#071e27","error": "#ba1a1a","surface": "#f7f9ff","surface-container-high": "#e5e8ee","primary": "#af101a","on-tertiary": "#ffffff","background": "#f7f9ff","primary-container": "#d32f2f","on-secondary-fixed": "#1a1c1c","primary-fixed-dim": "#ffb3ac","error-container": "#ffdad6","surface-container-lowest": "#ffffff","on-primary-fixed": "#410003","on-tertiary-container": "#e9f7ff","surface-dim": "#d7dadf","on-primary-fixed-variant": "#930010","outline-variant": "#e4beba","inverse-primary": "#ffb3ac","secondary-container": "#dfe0e0","on-surface-variant": "#5b403d","surface-container-highest": "#e0e3e8","surface-tint": "#ba1a20","tertiary": "#455b65","on-primary-container": "#fff2f0","tertiary-fixed": "#cfe6f2","on-secondary-container": "#616363","on-primary": "#ffffff","primary-fixed": "#ffdad6","surface-bright": "#f7f9ff","on-error": "#ffffff","secondary": "#5d5f5f","surface-container-low": "#f1f4f9","inverse-on-surface": "#eef1f6","on-tertiary-fixed-variant": "#354a53","on-surface": "#181c20","secondary-fixed-dim": "#c6c6c7","inverse-surface": "#2d3135","on-secondary": "#ffffff","on-secondary-fixed-variant": "#454747","tertiary-container": "#5e737d","on-error-container": "#93000a","secondary-fixed": "#e2e2e2","tertiary-fixed-dim": "#b4cad6","surface-container": "#ebeef3"
+          },
+          "borderRadius": {"DEFAULT": "0.25rem","lg": "0.5rem","xl": "0.75rem","full": "9999px"},
+          "spacing": {"stack_sm": "8px","stack_lg": "24px","container_padding_desktop": "32px","container_padding_mobile": "16px","gutter": "24px","stack_md": "16px","base": "8px","sidebar_width": "280px"},
+          "fontFamily": {"body-md": ["Inter"],"label-lg": ["Inter"],"display-lg": ["Inter"],"headline-lg": ["Inter"],"title-md": ["Inter"],"body-lg": ["Inter"],"label-md": ["Inter"],"headline-lg-mobile": ["Inter"],"title-lg": ["Inter"]},
+          "fontSize": {"body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],"label-lg": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],"display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],"headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],"title-md": ["16px", {"lineHeight": "24px", "fontWeight": "600"}],"body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],"label-md": ["11px", {"lineHeight": "16px", "fontWeight": "500"}],"headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],"title-lg": ["20px", {"lineHeight": "28px", "fontWeight": "600"}]}
+        }
+      }
+    }
+  </script>
+  <style>
+    body { background-color: #f7f9ff; color: #181c20; font-family: 'Inter', sans-serif; }
+    .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+    .custom-scrollbar::-webkit-scrollbar { width: 4px; }
+    .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+    .custom-scrollbar::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 4px; }
+    .shadow-ambient-1 { box-shadow: 0 1px 2px 0 rgba(0,0,0,0.05), 0 1px 3px 0 rgba(0,0,0,0.1); }
+  </style>
+</head>
+<body class="bg-background">
+
+  <!-- SIDEBAR -->
+  <nav class="bg-[#212529] fixed left-0 top-0 h-full w-[280px] shadow-lg flex flex-col py-6 z-50 overflow-y-auto custom-scrollbar">
+    <a href="index.html" class="px-6 mb-8 flex items-center gap-3 hover:opacity-90 transition-opacity">
+      <div class="w-10 h-10 rounded bg-primary-container flex items-center justify-center shrink-0">
+        <span class="font-bold text-white text-lg">NC</span>
+      </div>
+      <div>
+        <div class="text-[20px] font-bold text-white leading-tight">NovaControl</div>
+        <p class="text-[11px] text-secondary-fixed-dim opacity-80 uppercase tracking-wider">Pinturas &amp; Ferretería ERP</p>
+      </div>
+    </a>
+    <div class="flex-1 px-4 space-y-1">
+      <a href="index.html" class="flex items-center gap-3 px-4 py-3 rounded-lg border-l-4 border-transparent text-secondary-fixed-dim hover:text-white hover:bg-secondary-container/5 transition-colors">
+        <span class="material-symbols-outlined">dashboard</span>
+        <span class="font-label-lg text-label-lg">Panel Principal</span>
+      </a>
+      <a href="ventas.html" class="flex items-center gap-3 px-4 py-3 rounded-lg border-l-4 border-transparent text-secondary-fixed-dim hover:text-white hover:bg-secondary-container/5 transition-colors">
+        <span class="material-symbols-outlined">point_of_sale</span>
+        <span class="font-label-lg text-label-lg">Ventas / POS</span>
+      </a>
+      <a href="inventario.html" class="flex items-center gap-3 px-4 py-3 rounded-lg border-l-4 border-transparent text-secondary-fixed-dim hover:text-white hover:bg-secondary-container/5 transition-colors">
+        <span class="material-symbols-outlined">inventory_2</span>
+        <span class="font-label-lg text-label-lg">Inventario</span>
+      </a>
+      <a href="clientes.html" class="flex items-center gap-3 px-4 py-3 rounded-lg border-l-4 border-transparent text-secondary-fixed-dim hover:text-white hover:bg-secondary-container/5 transition-colors">
+        <span class="material-symbols-outlined">group</span>
+        <span class="font-label-lg text-label-lg">Clientes</span>
+      </a>
+      <a href="sucursales.html" class="flex items-center gap-3 px-4 py-3 rounded-lg border-l-4 border-primary bg-secondary-container/10 text-white font-bold">
+        <span class="material-symbols-outlined">store</span>
+        <span class="font-label-lg text-label-lg">Sucursales</span>
+      </a>
+      <a href="usuarios.html" class="flex items-center gap-3 px-4 py-3 rounded-lg border-l-4 border-transparent text-secondary-fixed-dim hover:text-white hover:bg-secondary-container/5 transition-colors">
+        <span class="material-symbols-outlined">manage_accounts</span>
+        <span class="font-label-lg text-label-lg">Usuarios</span>
+      </a>
+      <a href="compras.html" class="flex items-center gap-3 px-4 py-3 rounded-lg border-l-4 border-transparent text-secondary-fixed-dim hover:text-white hover:bg-secondary-container/5 transition-colors">
+        <span class="material-symbols-outlined">shopping_cart</span>
+        <span class="font-label-lg text-label-lg">Compras</span>
+      </a>
+      <a href="finanzas.html" class="flex items-center gap-3 px-4 py-3 rounded-lg border-l-4 border-transparent text-secondary-fixed-dim hover:text-white hover:bg-secondary-container/5 transition-colors">
+        <span class="material-symbols-outlined">payments</span>
+        <span class="font-label-lg text-label-lg">Finanzas</span>
+      </a>
+      <a href="analytics.html" class="flex items-center gap-3 px-4 py-3 rounded-lg border-l-4 border-transparent text-secondary-fixed-dim hover:text-white hover:bg-secondary-container/5 transition-colors">
+        <span class="material-symbols-outlined">analytics</span>
+        <span class="font-label-lg text-label-lg">Analítica</span>
+      </a>
+      <a href="tintometria.html" class="flex items-center gap-3 px-4 py-3 rounded-lg border-l-4 border-transparent text-secondary-fixed-dim hover:text-white hover:bg-secondary-container/5 transition-colors">
+        <span class="material-symbols-outlined">palette</span>
+        <span class="font-label-lg text-label-lg">Tintometría</span>
+      </a>
+      <a href="logistica.html" class="flex items-center gap-3 px-4 py-3 rounded-lg border-l-4 border-transparent text-secondary-fixed-dim hover:text-white hover:bg-secondary-container/5 transition-colors">
+        <span class="material-symbols-outlined">local_shipping</span>
+        <span class="font-label-lg text-label-lg">Logística</span>
+      </a>
+      <a href="integraciones.html" class="flex items-center gap-3 px-4 py-3 rounded-lg border-l-4 border-transparent text-secondary-fixed-dim hover:text-white hover:bg-secondary-container/5 transition-colors">
+        <span class="material-symbols-outlined">extension</span>
+        <span class="font-label-lg text-label-lg">Integraciones</span>
+      </a>
+    </div>
+    <div class="px-4 mt-auto pt-4 border-t border-secondary-fixed-dim/20 space-y-1">
+      <a href="configuracion.html" class="flex items-center gap-3 px-4 py-3 rounded-lg border-l-4 border-transparent text-secondary-fixed-dim hover:text-white hover:bg-secondary-container/5 transition-colors">
+        <span class="material-symbols-outlined">settings</span>
+        <span class="font-label-lg text-label-lg">Configuración</span>
+      </a>
+      <a href="soporte.html" class="flex items-center gap-3 px-4 py-3 rounded-lg border-l-4 border-transparent text-secondary-fixed-dim hover:text-white hover:bg-secondary-container/5 transition-colors">
+        <span class="material-symbols-outlined">help</span>
+        <span class="font-label-lg text-label-lg">Soporte</span>
+      </a>
+    </div>
+  </nav>
+
+  <!-- HEADER -->
+  <header class="bg-surface border-b border-outline-variant shadow-sm fixed top-0 flex justify-between items-center h-16 px-container_padding_desktop ml-[280px] w-[calc(100%-280px)] z-40">
+    <div class="flex items-center gap-4">
+      <span class="font-title-lg text-title-lg font-black text-on-surface">NovaControl</span>
+    </div>
+    <div class="flex-1 max-w-md mx-8 hidden md:block">
+      <div class="relative w-full">
+        <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-sm">search</span>
+        <input class="w-full pl-10 pr-4 py-2 bg-surface-container-high border-none rounded-full font-body-md text-body-md focus:ring-2 focus:ring-primary focus:bg-surface-container-lowest transition-colors placeholder:text-on-surface-variant/70" placeholder="Buscar sucursales, productos, usuarios..." type="text"/>
+      </div>
+    </div>
+    <div class="flex items-center gap-4">
+      <button class="p-2 text-on-surface-variant hover:bg-surface-container-high transition-all rounded-full relative">
+        <span class="material-symbols-outlined">notifications</span>
+        <span class="absolute top-1.5 right-1.5 w-2.5 h-2.5 bg-error rounded-full border-2 border-surface"></span>
+      </button>
+      <div class="h-6 w-px bg-outline-variant mx-2"></div>
+      <button class="flex items-center gap-2 bg-primary-container hover:bg-primary/90 text-white px-4 py-2 rounded-lg font-label-lg text-label-lg transition-colors">
+        <span class="material-symbols-outlined text-[18px]">add_business</span>
+        Nueva Sucursal
+      </button>
+      <div class="ml-2 w-8 h-8 rounded-full bg-tertiary-container overflow-hidden border border-outline-variant cursor-pointer">
+        <img alt="Perfil de Usuario" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDVoNSJZlgHffk6jtXORNay54pEWS0paz9IWkL46batNPy5M7Bt-mR3JaX99_0L0R2hmvb4WLt6cNIpLoToYW8oEwaKjrKHpdYMjRc_COb5qgfL-pxisPdzMLEpADR_MkF7VPQddXji35cI6e893QkIB3sn83Qju_xMQEIU_PPamxnJgu_gZ1GmIcSDgfldDL0pcsOGepqvt4_SFhbxc02Hu0Qr9wFNAhdFzLsCbngaohj5jV0f9pqual4fYTYMslIuKOQcdAsncKMX"/>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="ml-[280px] pt-16 min-h-screen">
+    <div class="p-container_padding_desktop max-w-[1600px] mx-auto">
+
+      <!-- Page Header -->
+      <div class="mb-stack_lg flex justify-between items-end mt-6">
+        <div>
+          <h1 class="font-headline-lg text-headline-lg text-on-surface mb-1">Red de Sucursales</h1>
+          <p class="font-body-md text-body-md text-on-surface-variant">Monitorea el rendimiento, personal y estado de cada punto de venta de la red.</p>
+        </div>
+        <div class="flex items-center gap-3">
+          <button class="flex items-center gap-2 border border-outline-variant text-on-surface-variant hover:bg-surface-container-high px-4 py-2 rounded-lg font-label-lg text-label-lg transition-colors">
+            <span class="material-symbols-outlined text-[18px]">map</span>
+            Ver Mapa
+          </button>
+          <button class="flex items-center gap-2 bg-primary-container hover:bg-primary/90 text-white px-4 py-2 rounded-lg font-label-lg text-label-lg transition-colors shadow-ambient-1">
+            <span class="material-symbols-outlined text-[18px]">add_business</span>
+            Nueva Sucursal
+          </button>
+        </div>
+      </div>
+
+      <!-- KPI Cards -->
+      <div class="grid grid-cols-4 gap-gutter mb-stack_lg">
+        <div class="bg-surface-container-lowest rounded-lg border border-[#E0E0E0] shadow-ambient-1 p-6 hover:-translate-y-0.5 transition-transform cursor-pointer">
+          <div class="flex items-start justify-between mb-3">
+            <div class="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center">
+              <span class="material-symbols-outlined text-primary">store</span>
+            </div>
+            <span class="text-xs font-semibold text-tertiary bg-tertiary/10 px-2 py-1 rounded-full">+1 este año</span>
+          </div>
+          <div class="text-[28px] font-bold text-on-surface leading-tight">8</div>
+          <div class="text-body-md text-on-surface-variant mt-1">Total Sucursales</div>
+          <div class="mt-3 flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+            <span class="text-xs text-on-surface-variant">7 activas · 1 mantenimiento</span>
+          </div>
+        </div>
+
+        <div class="bg-surface-container-lowest rounded-lg border border-[#E0E0E0] shadow-ambient-1 p-6 hover:-translate-y-0.5 transition-transform cursor-pointer">
+          <div class="flex items-start justify-between mb-3">
+            <div class="w-10 h-10 rounded-lg bg-emerald-50 flex items-center justify-center">
+              <span class="material-symbols-outlined text-emerald-600">payments</span>
+            </div>
+            <span class="text-xs font-semibold text-emerald-600 bg-emerald-50 px-2 py-1 rounded-full">+9.4%</span>
+          </div>
+          <div class="text-[28px] font-bold text-on-surface leading-tight">$1,240,500</div>
+          <div class="text-body-md text-on-surface-variant mt-1">Facturación Total</div>
+          <div class="mt-3 h-1 bg-surface-container-high rounded-full">
+            <div class="h-1 bg-emerald-500 rounded-full" style="width:82%"></div>
+          </div>
+        </div>
+
+        <div class="bg-surface-container-lowest rounded-lg border border-[#E0E0E0] shadow-ambient-1 p-6 hover:-translate-y-0.5 transition-transform cursor-pointer">
+          <div class="flex items-start justify-between mb-3">
+            <div class="w-10 h-10 rounded-lg bg-tertiary/10 flex items-center justify-center">
+              <span class="material-symbols-outlined text-tertiary">badge</span>
+            </div>
+            <span class="text-xs font-semibold text-tertiary bg-tertiary/10 px-2 py-1 rounded-full">+3 este mes</span>
+          </div>
+          <div class="text-[28px] font-bold text-on-surface leading-tight">47</div>
+          <div class="text-body-md text-on-surface-variant mt-1">Empleados Totales</div>
+          <div class="mt-3 h-1 bg-surface-container-high rounded-full">
+            <div class="h-1 bg-tertiary rounded-full" style="width:60%"></div>
+          </div>
+        </div>
+
+        <div class="bg-surface-container-lowest rounded-lg border border-[#E0E0E0] shadow-ambient-1 p-6 hover:-translate-y-0.5 transition-transform cursor-pointer">
+          <div class="flex items-start justify-between mb-3">
+            <div class="w-10 h-10 rounded-lg bg-amber-50 flex items-center justify-center">
+              <span class="material-symbols-outlined text-amber-600">trending_up</span>
+            </div>
+            <span class="text-xs font-semibold text-amber-600 bg-amber-50 px-2 py-1 rounded-full">vs año ant.</span>
+          </div>
+          <div class="text-[28px] font-bold text-on-surface leading-tight">+6.2%</div>
+          <div class="text-body-md text-on-surface-variant mt-1">Crecimiento Promedio</div>
+          <div class="mt-3 h-1 bg-surface-container-high rounded-full">
+            <div class="h-1 bg-amber-500 rounded-full" style="width:62%"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Branch Cards Grid 2x4 -->
+      <div class="grid grid-cols-2 gap-gutter lg:grid-cols-4">
+
+        <!-- Sucursal Centro -->
+        <div class="bg-surface-container-lowest rounded-lg border border-[#E0E0E0] shadow-ambient-1 overflow-hidden hover:-translate-y-0.5 transition-all cursor-pointer group">
+          <div class="h-2 bg-primary"></div>
+          <div class="p-5">
+            <div class="flex items-start justify-between mb-3">
+              <div>
+                <h3 class="font-semibold text-on-surface text-base">Sucursal Centro</h3>
+                <p class="text-xs text-on-surface-variant mt-0.5">Av. Corrientes 1200, CABA</p>
+              </div>
+              <span class="px-2 py-1 bg-emerald-50 text-emerald-700 text-xs font-bold rounded-full">Activa</span>
+            </div>
+            <div class="flex items-center gap-2 mb-4 text-xs text-on-surface-variant">
+              <span class="material-symbols-outlined text-[14px]">person</span>
+              <span>Gerente: Laura Martínez</span>
+            </div>
+            <div class="space-y-2">
+              <div class="flex justify-between items-center">
+                <span class="text-xs text-on-surface-variant">Facturación mensual</span>
+                <span class="text-sm font-bold text-on-surface">$280,000</span>
+              </div>
+              <div class="h-1.5 bg-surface-container-high rounded-full">
+                <div class="h-1.5 bg-primary rounded-full" style="width:87%"></div>
+              </div>
+              <div class="flex justify-between items-center pt-1">
+                <div class="flex items-center gap-1 text-xs text-on-surface-variant">
+                  <span class="material-symbols-outlined text-[14px]">group</span>
+                  <span>9 empleados</span>
+                </div>
+                <div class="flex items-center gap-1 text-xs text-emerald-600 font-semibold">
+                  <span class="material-symbols-outlined text-[14px]">trending_up</span>
+                  <span>+11.2%</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="px-5 pb-4 flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+            <button class="flex-1 text-xs py-1.5 bg-primary/10 text-primary font-semibold rounded-lg hover:bg-primary/20 transition-colors">Ver detalle</button>
+            <button class="px-3 py-1.5 text-xs border border-outline-variant text-on-surface-variant rounded-lg hover:bg-surface-container-high transition-colors">Editar</button>
+          </div>
+        </div>
+
+        <!-- Sucursal Norte -->
+        <div class="bg-surface-container-lowest rounded-lg border border-[#E0E0E0] shadow-ambient-1 overflow-hidden hover:-translate-y-0.5 transition-all cursor-pointer group">
+          <div class="h-2 bg-tertiary"></div>
+          <div class="p-5">
+            <div class="flex items-start justify-between mb-3">
+              <div>
+                <h3 class="font-semibold text-on-surface text-base">Sucursal Norte</h3>
+                <p class="text-xs text-on-surface-variant mt-0.5">Av. Cabildo 3450, Núñez</p>
+              </div>
+              <span class="px-2 py-1 bg-emerald-50 text-emerald-700 text-xs font-bold rounded-full">Activa</span>
+            </div>
+            <div class="flex items-center gap-2 mb-4 text-xs text-on-surface-variant">
+              <span class="material-symbols-outlined text-[14px]">person</span>
+              <span>Gerente: Carlos Rodríguez</span>
+            </div>
+            <div class="space-y-2">
+              <div class="flex justify-between items-center">
+                <span class="text-xs text-on-surface-variant">Facturación mensual</span>
+                <span class="text-sm font-bold text-on-surface">$210,000</span>
+              </div>
+              <div class="h-1.5 bg-surface-container-high rounded-full">
+                <div class="h-1.5 bg-tertiary rounded-full" style="width:65%"></div>
+              </div>
+              <div class="flex justify-between items-center pt-1">
+                <div class="flex items-center gap-1 text-xs text-on-surface-variant">
+                  <span class="material-symbols-outlined text-[14px]">group</span>
+                  <span>7 empleados</span>
+                </div>
+                <div class="flex items-center gap-1 text-xs text-emerald-600 font-semibold">
+                  <span class="material-symbols-outlined text-[14px]">trending_up</span>
+                  <span>+7.8%</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="px-5 pb-4 flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+            <button class="flex-1 text-xs py-1.5 bg-tertiary/10 text-tertiary font-semibold rounded-lg hover:bg-tertiary/20 transition-colors">Ver detalle</button>
+            <button class="px-3 py-1.5 text-xs border border-outline-variant text-on-surface-variant rounded-lg hover:bg-surface-container-high transition-colors">Editar</button>
+          </div>
+        </div>
+
+        <!-- Sucursal Sur -->
+        <div class="bg-surface-container-lowest rounded-lg border border-[#E0E0E0] shadow-ambient-1 overflow-hidden hover:-translate-y-0.5 transition-all cursor-pointer group">
+          <div class="h-2 bg-amber-500"></div>
+          <div class="p-5">
+            <div class="flex items-start justify-between mb-3">
+              <div>
+                <h3 class="font-semibold text-on-surface text-base">Sucursal Sur</h3>
+                <p class="text-xs text-on-surface-variant mt-0.5">Rivadavia 8900, Liniers</p>
+              </div>
+              <span class="px-2 py-1 bg-emerald-50 text-emerald-700 text-xs font-bold rounded-full">Activa</span>
+            </div>
+            <div class="flex items-center gap-2 mb-4 text-xs text-on-surface-variant">
+              <span class="material-symbols-outlined text-[14px]">person</span>
+              <span>Gerente: Ana Gómez</span>
+            </div>
+            <div class="space-y-2">
+              <div class="flex justify-between items-center">
+                <span class="text-xs text-on-surface-variant">Facturación mensual</span>
+                <span class="text-sm font-bold text-on-surface">$180,000</span>
+              </div>
+              <div class="h-1.5 bg-surface-container-high rounded-full">
+                <div class="h-1.5 bg-amber-500 rounded-full" style="width:56%"></div>
+              </div>
+              <div class="flex justify-between items-center pt-1">
+                <div class="flex items-center gap-1 text-xs text-on-surface-variant">
+                  <span class="material-symbols-outlined text-[14px]">group</span>
+                  <span>6 empleados</span>
+                </div>
+                <div class="flex items-center gap-1 text-xs text-emerald-600 font-semibold">
+                  <span class="material-symbols-outlined text-[14px]">trending_up</span>
+                  <span>+4.3%</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="px-5 pb-4 flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+            <button class="flex-1 text-xs py-1.5 bg-amber-50 text-amber-700 font-semibold rounded-lg hover:bg-amber-100 transition-colors">Ver detalle</button>
+            <button class="px-3 py-1.5 text-xs border border-outline-variant text-on-surface-variant rounded-lg hover:bg-surface-container-high transition-colors">Editar</button>
+          </div>
+        </div>
+
+        <!-- Sucursal Este -->
+        <div class="bg-surface-container-lowest rounded-lg border border-[#E0E0E0] shadow-ambient-1 overflow-hidden hover:-translate-y-0.5 transition-all cursor-pointer group">
+          <div class="h-2 bg-indigo-500"></div>
+          <div class="p-5">
+            <div class="flex items-start justify-between mb-3">
+              <div>
+                <h3 class="font-semibold text-on-surface text-base">Sucursal Este</h3>
+                <p class="text-xs text-on-surface-variant mt-0.5">Mitre 560, Quilmes</p>
+              </div>
+              <span class="px-2 py-1 bg-emerald-50 text-emerald-700 text-xs font-bold rounded-full">Activa</span>
+            </div>
+            <div class="flex items-center gap-2 mb-4 text-xs text-on-surface-variant">
+              <span class="material-symbols-outlined text-[14px]">person</span>
+              <span>Gerente: Diego Vidal</span>
+            </div>
+            <div class="space-y-2">
+              <div class="flex justify-between items-center">
+                <span class="text-xs text-on-surface-variant">Facturación mensual</span>
+                <span class="text-sm font-bold text-on-surface">$140,000</span>
+              </div>
+              <div class="h-1.5 bg-surface-container-high rounded-full">
+                <div class="h-1.5 bg-indigo-500 rounded-full" style="width:43%"></div>
+              </div>
+              <div class="flex justify-between items-center pt-1">
+                <div class="flex items-center gap-1 text-xs text-on-surface-variant">
+                  <span class="material-symbols-outlined text-[14px]">group</span>
+                  <span>5 empleados</span>
+                </div>
+                <div class="flex items-center gap-1 text-xs text-emerald-600 font-semibold">
+                  <span class="material-symbols-outlined text-[14px]">trending_up</span>
+                  <span>+5.1%</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="px-5 pb-4 flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+            <button class="flex-1 text-xs py-1.5 bg-indigo-50 text-indigo-700 font-semibold rounded-lg hover:bg-indigo-100 transition-colors">Ver detalle</button>
+            <button class="px-3 py-1.5 text-xs border border-outline-variant text-on-surface-variant rounded-lg hover:bg-surface-container-high transition-colors">Editar</button>
+          </div>
+        </div>
+
+        <!-- Sucursal Oeste -->
+        <div class="bg-surface-container-lowest rounded-lg border border-[#E0E0E0] shadow-ambient-1 overflow-hidden hover:-translate-y-0.5 transition-all cursor-pointer group">
+          <div class="h-2 bg-rose-400"></div>
+          <div class="p-5">
+            <div class="flex items-start justify-between mb-3">
+              <div>
+                <h3 class="font-semibold text-on-surface text-base">Sucursal Oeste</h3>
+                <p class="text-xs text-on-surface-variant mt-0.5">Gaona 2100, Caballito</p>
+              </div>
+              <span class="px-2 py-1 bg-amber-50 text-amber-700 text-xs font-bold rounded-full">Mantenimiento</span>
+            </div>
+            <div class="flex items-center gap-2 mb-4 text-xs text-on-surface-variant">
+              <span class="material-symbols-outlined text-[14px]">person</span>
+              <span>Gerente: Valeria Ruiz</span>
+            </div>
+            <div class="space-y-2">
+              <div class="flex justify-between items-center">
+                <span class="text-xs text-on-surface-variant">Facturación mensual</span>
+                <span class="text-sm font-bold text-on-surface">$90,000</span>
+              </div>
+              <div class="h-1.5 bg-surface-container-high rounded-full">
+                <div class="h-1.5 bg-rose-400 rounded-full" style="width:28%"></div>
+              </div>
+              <div class="flex justify-between items-center pt-1">
+                <div class="flex items-center gap-1 text-xs text-on-surface-variant">
+                  <span class="material-symbols-outlined text-[14px]">group</span>
+                  <span>4 empleados</span>
+                </div>
+                <div class="flex items-center gap-1 text-xs text-rose-600 font-semibold">
+                  <span class="material-symbols-outlined text-[14px]">trending_down</span>
+                  <span>-2.1%</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="px-5 pb-4 flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+            <button class="flex-1 text-xs py-1.5 bg-rose-50 text-rose-700 font-semibold rounded-lg hover:bg-rose-100 transition-colors">Ver detalle</button>
+            <button class="px-3 py-1.5 text-xs border border-outline-variant text-on-surface-variant rounded-lg hover:bg-surface-container-high transition-colors">Editar</button>
+          </div>
+        </div>
+
+        <!-- Sucursal Villa del Parque -->
+        <div class="bg-surface-container-lowest rounded-lg border border-[#E0E0E0] shadow-ambient-1 overflow-hidden hover:-translate-y-0.5 transition-all cursor-pointer group">
+          <div class="h-2 bg-teal-500"></div>
+          <div class="p-5">
+            <div class="flex items-start justify-between mb-3">
+              <div>
+                <h3 class="font-semibold text-on-surface text-base">Villa del Parque</h3>
+                <p class="text-xs text-on-surface-variant mt-0.5">Av. San Martín 4500, VdP</p>
+              </div>
+              <span class="px-2 py-1 bg-emerald-50 text-emerald-700 text-xs font-bold rounded-full">Activa</span>
+            </div>
+            <div class="flex items-center gap-2 mb-4 text-xs text-on-surface-variant">
+              <span class="material-symbols-outlined text-[14px]">person</span>
+              <span>Gerente: Pablo Sosa</span>
+            </div>
+            <div class="space-y-2">
+              <div class="flex justify-between items-center">
+                <span class="text-xs text-on-surface-variant">Facturación mensual</span>
+                <span class="text-sm font-bold text-on-surface">$95,000</span>
+              </div>
+              <div class="h-1.5 bg-surface-container-high rounded-full">
+                <div class="h-1.5 bg-teal-500 rounded-full" style="width:30%"></div>
+              </div>
+              <div class="flex justify-between items-center pt-1">
+                <div class="flex items-center gap-1 text-xs text-on-surface-variant">
+                  <span class="material-symbols-outlined text-[14px]">group</span>
+                  <span>5 empleados</span>
+                </div>
+                <div class="flex items-center gap-1 text-xs text-emerald-600 font-semibold">
+                  <span class="material-symbols-outlined text-[14px]">trending_up</span>
+                  <span>+6.9%</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="px-5 pb-4 flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+            <button class="flex-1 text-xs py-1.5 bg-teal-50 text-teal-700 font-semibold rounded-lg hover:bg-teal-100 transition-colors">Ver detalle</button>
+            <button class="px-3 py-1.5 text-xs border border-outline-variant text-on-surface-variant rounded-lg hover:bg-surface-container-high transition-colors">Editar</button>
+          </div>
+        </div>
+
+        <!-- Sucursal Palermo -->
+        <div class="bg-surface-container-lowest rounded-lg border border-[#E0E0E0] shadow-ambient-1 overflow-hidden hover:-translate-y-0.5 transition-all cursor-pointer group">
+          <div class="h-2 bg-violet-500"></div>
+          <div class="p-5">
+            <div class="flex items-start justify-between mb-3">
+              <div>
+                <h3 class="font-semibold text-on-surface text-base">Sucursal Palermo</h3>
+                <p class="text-xs text-on-surface-variant mt-0.5">Thames 1800, Palermo</p>
+              </div>
+              <span class="px-2 py-1 bg-emerald-50 text-emerald-700 text-xs font-bold rounded-full">Activa</span>
+            </div>
+            <div class="flex items-center gap-2 mb-4 text-xs text-on-surface-variant">
+              <span class="material-symbols-outlined text-[14px]">person</span>
+              <span>Gerente: Sofía López</span>
+            </div>
+            <div class="space-y-2">
+              <div class="flex justify-between items-center">
+                <span class="text-xs text-on-surface-variant">Facturación mensual</span>
+                <span class="text-sm font-bold text-on-surface">$120,000</span>
+              </div>
+              <div class="h-1.5 bg-surface-container-high rounded-full">
+                <div class="h-1.5 bg-violet-500 rounded-full" style="width:37%"></div>
+              </div>
+              <div class="flex justify-between items-center pt-1">
+                <div class="flex items-center gap-1 text-xs text-on-surface-variant">
+                  <span class="material-symbols-outlined text-[14px]">group</span>
+                  <span>6 empleados</span>
+                </div>
+                <div class="flex items-center gap-1 text-xs text-emerald-600 font-semibold">
+                  <span class="material-symbols-outlined text-[14px]">trending_up</span>
+                  <span>+9.1%</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="px-5 pb-4 flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+            <button class="flex-1 text-xs py-1.5 bg-violet-50 text-violet-700 font-semibold rounded-lg hover:bg-violet-100 transition-colors">Ver detalle</button>
+            <button class="px-3 py-1.5 text-xs border border-outline-variant text-on-surface-variant rounded-lg hover:bg-surface-container-high transition-colors">Editar</button>
+          </div>
+        </div>
+
+        <!-- Sucursal Quilmes -->
+        <div class="bg-surface-container-lowest rounded-lg border border-[#E0E0E0] shadow-ambient-1 overflow-hidden hover:-translate-y-0.5 transition-all cursor-pointer group">
+          <div class="h-2 bg-orange-500"></div>
+          <div class="p-5">
+            <div class="flex items-start justify-between mb-3">
+              <div>
+                <h3 class="font-semibold text-on-surface text-base">Sucursal Quilmes</h3>
+                <p class="text-xs text-on-surface-variant mt-0.5">Hipólito Yrigoyen 980, Quilmes</p>
+              </div>
+              <span class="px-2 py-1 bg-emerald-50 text-emerald-700 text-xs font-bold rounded-full">Activa</span>
+            </div>
+            <div class="flex items-center gap-2 mb-4 text-xs text-on-surface-variant">
+              <span class="material-symbols-outlined text-[14px]">person</span>
+              <span>Gerente: Martín Ferreyra</span>
+            </div>
+            <div class="space-y-2">
+              <div class="flex justify-between items-center">
+                <span class="text-xs text-on-surface-variant">Facturación mensual</span>
+                <span class="text-sm font-bold text-on-surface">$125,000</span>
+              </div>
+              <div class="h-1.5 bg-surface-container-high rounded-full">
+                <div class="h-1.5 bg-orange-500 rounded-full" style="width:39%"></div>
+              </div>
+              <div class="flex justify-between items-center pt-1">
+                <div class="flex items-center gap-1 text-xs text-on-surface-variant">
+                  <span class="material-symbols-outlined text-[14px]">group</span>
+                  <span>5 empleados</span>
+                </div>
+                <div class="flex items-center gap-1 text-xs text-emerald-600 font-semibold">
+                  <span class="material-symbols-outlined text-[14px]">trending_up</span>
+                  <span>+8.3%</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="px-5 pb-4 flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+            <button class="flex-1 text-xs py-1.5 bg-orange-50 text-orange-700 font-semibold rounded-lg hover:bg-orange-100 transition-colors">Ver detalle</button>
+            <button class="px-3 py-1.5 text-xs border border-outline-variant text-on-surface-variant rounded-lg hover:bg-surface-container-high transition-colors">Editar</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+</body>
+</html>

@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+
+<html lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Ventas / POS - NovaControl</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-background": "#181c20",
+                      "outline": "#8f6f6c",
+                      "surface-variant": "#e0e3e8",
+                      "on-tertiary-fixed": "#071e27",
+                      "error": "#ba1a1a",
+                      "surface": "#f7f9ff",
+                      "surface-container-high": "#e5e8ee",
+                      "primary": "#af101a",
+                      "on-tertiary": "#ffffff",
+                      "background": "#f7f9ff",
+                      "primary-container": "#d32f2f",
+                      "on-secondary-fixed": "#1a1c1c",
+                      "primary-fixed-dim": "#ffb3ac",
+                      "error-container": "#ffdad6",
+                      "surface-container-lowest": "#ffffff",
+                      "on-primary-fixed": "#410003",
+                      "on-tertiary-container": "#e9f7ff",
+                      "surface-dim": "#d7dadf",
+                      "on-primary-fixed-variant": "#930010",
+                      "outline-variant": "#e4beba",
+                      "inverse-primary": "#ffb3ac",
+                      "secondary-container": "#dfe0e0",
+                      "on-surface-variant": "#5b403d",
+                      "surface-container-highest": "#e0e3e8",
+                      "surface-tint": "#ba1a20",
+                      "tertiary": "#455b65",
+                      "on-primary-container": "#fff2f0",
+                      "tertiary-fixed": "#cfe6f2",
+                      "on-secondary-container": "#616363",
+                      "on-primary": "#ffffff",
+                      "primary-fixed": "#ffdad6",
+                      "surface-bright": "#f7f9ff",
+                      "on-error": "#ffffff",
+                      "secondary": "#5d5f5f",
+                      "surface-container-low": "#f1f4f9",
+                      "inverse-on-surface": "#eef1f6",
+                      "on-tertiary-fixed-variant": "#354a53",
+                      "on-surface": "#181c20",
+                      "secondary-fixed-dim": "#c6c6c7",
+                      "inverse-surface": "#2d3135",
+                      "on-secondary": "#ffffff",
+                      "on-secondary-fixed-variant": "#454747",
+                      "tertiary-container": "#5e737d",
+                      "on-error-container": "#93000a",
+                      "secondary-fixed": "#e2e2e2",
+                      "tertiary-fixed-dim": "#b4cad6",
+                      "surface-container": "#ebeef3"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "stack_sm": "8px",
+                      "stack_lg": "24px",
+                      "container_padding_desktop": "32px",
+                      "container_padding_mobile": "16px",
+                      "gutter": "24px",
+                      "stack_md": "16px",
+                      "base": "8px",
+                      "sidebar_width": "280px"
+              },
+              "fontFamily": {
+                      "body-md": [
+                              "Inter"
+                      ],
+                      "label-lg": [
+                              "Inter"
+                      ],
+                      "display-lg": [
+                              "Inter"
+                      ],
+                      "headline-lg": [
+                              "Inter"
+                      ],
+                      "title-md": [
+                              "Inter"
+                      ],
+                      "body-lg": [
+                              "Inter"
+                      ],
+                      "label-md": [
+                              "Inter"
+                      ],
+                      "headline-lg-mobile": [
+                              "Inter"
+                      ],
+                      "title-lg": [
+                              "Inter"
+                      ]
+              },
+              "fontSize": {
+                      "body-md": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "label-lg": [
+                              "12px",
+                              {
+                                      "lineHeight": "16px",
+                                      "letterSpacing": "0.05em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "display-lg": [
+                              "48px",
+                              {
+                                      "lineHeight": "56px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "headline-lg": [
+                              "32px",
+                              {
+                                      "lineHeight": "40px",
+                                      "letterSpacing": "-0.01em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "title-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-lg": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "label-md": [
+                              "11px",
+                              {
+                                      "lineHeight": "16px",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "headline-lg-mobile": [
+                              "24px",
+                              {
+                                      "lineHeight": "32px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "title-lg": [
+                              "20px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "600"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; background-color: #f7f9ff; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .material-symbols-outlined.filled { font-variation-settings: 'FILL' 1; }
+        
+        /* Custom Scrollbar for Cart */
+        .cart-scroll::-webkit-scrollbar {
+            width: 6px;
+        }
+        .cart-scroll::-webkit-scrollbar-track {
+            background: #f1f4f9; 
+        }
+        .cart-scroll::-webkit-scrollbar-thumb {
+            background: #dfe0e0; 
+            border-radius: 10px;
+        }
+        .cart-scroll::-webkit-scrollbar-thumb:hover {
+            background: #c6c6c7; 
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background flex h-screen overflow-hidden">
+<!-- SideNavBar -->
+<nav class="bg-[#212529] fixed left-0 top-0 h-full w-[280px] shadow-lg flex flex-col py-6 z-50 overflow-y-auto">
+  <a href="index.html" class="px-6 mb-8 flex items-center gap-3 hover:opacity-90 transition-opacity">
+    <div class="w-10 h-10 rounded bg-primary-container flex items-center justify-center shrink-0">
+      <span class="font-bold text-white text-lg">NC</span>
+    </div>
+    <div>
+      <div class="text-[20px] font-bold text-white leading-tight">NovaControl</div>
+      <p class="text-[11px] text-secondary-fixed-dim opacity-80 uppercase tracking-wider">Pinturas &amp; Ferretería ERP</p>
+    </div>
+  </a>
+  <div class="flex-1 px-4 space-y-1">
+    <a href="index.html" class="flex items-center gap-3 px-4 py-3 rounded-lg border-l-4 border-transparent text-secondary-fixed-dim hover:text-white hover:bg-secondary-container/5 transition-colors">
+      <span class="material-symbols-outlined">dashboard</span>
+      <span class="font-label-lg text-label-lg">Panel Principal</span>
+    </a>
+    <a href="ventas.html" class="flex items-center gap-3 px-4 py-3 rounded-lg border-l-4 border-primary bg-secondary-container/10 text-white font-bold">
+      <span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1">point_of_sale</span>
+      <span class="font-label-lg text-label-lg">Ventas / POS</span>
+    </a>
+    <a href="inventario.html" class="flex items-center gap-3 px-4 py-3 rounded-lg border-l-4 border-transparent text-secondary-fixed-dim hover:text-white hover:bg-secondary-container/5 transition-colors">
+      <span class="material-symbols-outlined">inventory_2</span>
+      <span class="font-label-lg text-label-lg">Inventario</span>
+    </a>
+    <a href="clientes.html" class="flex items-center gap-3 px-4 py-3 rounded-lg border-l-4 border-transparent text-secondary-fixed-dim hover:text-white hover:bg-secondary-container/5 transition-colors">
+      <span class="material-symbols-outlined">group</span>
+      <span class="font-label-lg text-label-lg">Clientes</span>
+    </a>
+    <a href="sucursales.html" class="flex items-center gap-3 px-4 py-3 rounded-lg border-l-4 border-transparent text-secondary-fixed-dim hover:text-white hover:bg-secondary-container/5 transition-colors">
+      <span class="material-symbols-outlined">store</span>
+      <span class="font-label-lg text-label-lg">Sucursales</span>
+    </a>
+    <a href="usuarios.html" class="flex items-center gap-3 px-4 py-3 rounded-lg border-l-4 border-transparent text-secondary-fixed-dim hover:text-white hover:bg-secondary-container/5 transition-colors">
+      <span class="material-symbols-outlined">manage_accounts</span>
+      <span class="font-label-lg text-label-lg">Usuarios</span>
+    </a>
+    <a href="compras.html" class="flex items-center gap-3 px-4 py-3 rounded-lg border-l-4 border-transparent text-secondary-fixed-dim hover:text-white hover:bg-secondary-container/5 transition-colors">
+      <span class="material-symbols-outlined">shopping_cart</span>
+      <span class="font-label-lg text-label-lg">Compras</span>
+    </a>
+    <a href="finanzas.html" class="flex items-center gap-3 px-4 py-3 rounded-lg border-l-4 border-transparent text-secondary-fixed-dim hover:text-white hover:bg-secondary-container/5 transition-colors">
+      <span class="material-symbols-outlined">payments</span>
+      <span class="font-label-lg text-label-lg">Finanzas</span>
+    </a>
+    <a href="analytics.html" class="flex items-center gap-3 px-4 py-3 rounded-lg border-l-4 border-transparent text-secondary-fixed-dim hover:text-white hover:bg-secondary-container/5 transition-colors">
+      <span class="material-symbols-outlined">analytics</span>
+      <span class="font-label-lg text-label-lg">Analítica</span>
+    </a>
+    <a href="tintometria.html" class="flex items-center gap-3 px-4 py-3 rounded-lg border-l-4 border-transparent text-secondary-fixed-dim hover:text-white hover:bg-secondary-container/5 transition-colors">
+      <span class="material-symbols-outlined">palette</span>
+      <span class="font-label-lg text-label-lg">Tintometría</span>
+    </a>
+    <a href="logistica.html" class="flex items-center gap-3 px-4 py-3 rounded-lg border-l-4 border-transparent text-secondary-fixed-dim hover:text-white hover:bg-secondary-container/5 transition-colors">
+      <span class="material-symbols-outlined">local_shipping</span>
+      <span class="font-label-lg text-label-lg">Logística</span>
+    </a>
+    <a href="integraciones.html" class="flex items-center gap-3 px-4 py-3 rounded-lg border-l-4 border-transparent text-secondary-fixed-dim hover:text-white hover:bg-secondary-container/5 transition-colors">
+      <span class="material-symbols-outlined">extension</span>
+      <span class="font-label-lg text-label-lg">Integraciones</span>
+    </a>
+  </div>
+  <div class="px-4 mt-auto pt-4 border-t border-secondary-fixed-dim/20 space-y-1">
+    <a href="configuracion.html" class="flex items-center gap-3 px-4 py-3 rounded-lg border-l-4 border-transparent text-secondary-fixed-dim hover:text-white hover:bg-secondary-container/5 transition-colors">
+      <span class="material-symbols-outlined">settings</span>
+      <span class="font-label-lg text-label-lg">Configuración</span>
+    </a>
+    <a href="soporte.html" class="flex items-center gap-3 px-4 py-3 rounded-lg border-l-4 border-transparent text-secondary-fixed-dim hover:text-white hover:bg-secondary-container/5 transition-colors">
+      <span class="material-symbols-outlined">help</span>
+      <span class="font-label-lg text-label-lg">Soporte</span>
+    </a>
+  </div>
+</nav>
+<!-- Main Content Area -->
+<div class="flex-1 ml-0 md:ml-[280px] flex flex-col h-full w-full">
+<!-- TopNavBar -->
+<header class="bg-surface border-b border-outline-variant shadow-sm flex justify-between items-center h-16 px-container_padding_desktop shrink-0">
+<div class="flex items-center gap-4">
+<button class="md:hidden text-on-surface p-2">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<div class="relative w-64 md:w-96">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+<input class="w-full pl-10 pr-4 py-2 bg-surface-container-low border border-outline-variant rounded-full text-on-surface font-body-md text-body-md focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors" placeholder="Buscar producto (F2)..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="text-on-surface-variant hover:bg-surface-container-high transition-all p-2 rounded-full Click: opacity-80">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="text-on-surface-variant hover:bg-surface-container-high transition-all p-2 rounded-full Click: opacity-80 hidden sm:block">
+<span class="material-symbols-outlined">storefront</span>
+</button>
+<div class="w-8 h-8 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center font-title-md font-bold ml-2">
+                    JP
+                </div>
+</div>
+</header>
+<!-- POS Workspace -->
+<main class="flex-1 flex overflow-hidden">
+<!-- Left Panel: Products & Search -->
+<div class="flex-1 flex flex-col p-container_padding_desktop bg-background overflow-y-auto">
+<!-- Customer Selection -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-4 mb-stack_lg shadow-sm">
+<div class="flex items-center justify-between mb-4">
+<h2 class="font-title-md text-title-md text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">person_search</span>
+                            Datos del Cliente
+                        </h2>
+<button class="text-primary font-label-lg text-label-lg hover:underline">Nuevo Cliente</button>
+</div>
+<div class="flex flex-col md:flex-row gap-4 items-start md:items-center">
+<div class="relative flex-1 w-full">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+<input class="w-full pl-10 pr-4 py-2 border border-outline-variant rounded-lg text-on-surface font-body-md text-body-md focus:border-primary focus:ring-1 focus:ring-primary bg-surface" placeholder="Buscar por Nombre, CUIT o Teléfono..." type="text" value="Constructora Norte S.A."/>
+</div>
+<div class="flex gap-4 items-center bg-surface-container p-3 rounded-lg border border-outline-variant">
+<div>
+<span class="block font-label-md text-label-md text-on-surface-variant">Estado de Cuenta</span>
+<span class="font-title-md text-title-md text-error flex items-center gap-1">
+<span class="material-symbols-outlined text-error text-sm">warning</span>
+                                    Vencido: $45,000
+                                </span>
+</div>
+<div class="h-8 w-px bg-outline-variant"></div>
+<div>
+<span class="block font-label-md text-label-md text-on-surface-variant">Límite de Crédito</span>
+<span class="font-title-md text-title-md text-on-surface">$500,000</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Product Quick Selection (Categories/Grid) -->
+<div class="flex-1 flex flex-col">
+<div class="flex justify-between items-center mb-4">
+<h2 class="font-title-md text-title-md text-on-surface">Catálogo Rápido</h2>
+<div class="flex gap-2">
+<button class="px-4 py-1 rounded-full bg-surface-container-high text-on-surface font-label-md text-label-md border border-outline-variant">Pinturas</button>
+<button class="px-4 py-1 rounded-full bg-primary text-on-primary font-label-md text-label-md">Ferretería</button>
+<button class="px-4 py-1 rounded-full bg-surface-container-high text-on-surface font-label-md text-label-md border border-outline-variant">Herramientas</button>
+</div>
+</div>
+<!-- Bento Grid for Products -->
+<div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 overflow-y-auto pb-4">
+<!-- Product Card 1 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-4 shadow-sm hover:shadow-md transition-shadow cursor-pointer group flex flex-col justify-between">
+<div>
+<div class="text-xs font-semibold text-primary mb-1">SKU: HW-442</div>
+<h3 class="font-title-md text-title-md text-on-surface leading-tight mb-2 group-hover:text-primary transition-colors">Cemento Portland 50kg</h3>
+<p class="text-on-surface-variant font-label-md text-label-md">Loma Negra</p>
+</div>
+<div class="mt-4 pt-4 border-t border-outline-variant flex justify-between items-end">
+<div>
+<span class="block font-label-md text-label-md text-on-surface-variant mb-1">Stock: Central</span>
+<span class="inline-flex items-center gap-1 bg-surface-container-high px-2 py-1 rounded text-xs font-semibold text-on-surface">
+<span class="w-2 h-2 rounded-full bg-green-500"></span> 145 un
+                                    </span>
+</div>
+<div class="font-title-lg text-title-lg text-on-surface font-bold">$4,500</div>
+</div>
+</div>
+<!-- Product Card 2 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-4 shadow-sm hover:shadow-md transition-shadow cursor-pointer group flex flex-col justify-between">
+<div>
+<div class="text-xs font-semibold text-primary mb-1">SKU: PT-110</div>
+<h3 class="font-title-md text-title-md text-on-surface leading-tight mb-2 group-hover:text-primary transition-colors">Látex Interior Mate 20L</h3>
+<p class="text-on-surface-variant font-label-md text-label-md">Alba</p>
+</div>
+<div class="mt-4 pt-4 border-t border-outline-variant flex justify-between items-end">
+<div>
+<span class="block font-label-md text-label-md text-on-surface-variant mb-1">Stock: Central</span>
+<span class="inline-flex items-center gap-1 bg-surface-container-high px-2 py-1 rounded text-xs font-semibold text-on-surface">
+<span class="w-2 h-2 rounded-full bg-yellow-500"></span> 12 un
+                                    </span>
+</div>
+<div class="font-title-lg text-title-lg text-on-surface font-bold">$22,000</div>
+</div>
+</div>
+<!-- Product Card 3 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-4 shadow-sm hover:shadow-md transition-shadow cursor-pointer group flex flex-col justify-between">
+<div>
+<div class="text-xs font-semibold text-primary mb-1">SKU: TL-893</div>
+<h3 class="font-title-md text-title-md text-on-surface leading-tight mb-2 group-hover:text-primary transition-colors">Taladro Inalámbrico 18V</h3>
+<p class="text-on-surface-variant font-label-md text-label-md">DeWalt</p>
+</div>
+<div class="mt-4 pt-4 border-t border-outline-variant flex justify-between items-end">
+<div>
+<span class="block font-label-md text-label-md text-on-surface-variant mb-1">Stock: Suc. Norte</span>
+<span class="inline-flex items-center gap-1 bg-error-container px-2 py-1 rounded text-xs font-semibold text-on-error-container">
+<span class="w-2 h-2 rounded-full bg-error"></span> 0 un
+                                    </span>
+</div>
+<div class="font-title-lg text-title-lg text-on-surface font-bold">$85,000</div>
+</div>
+</div>
+<!-- Product Card 4 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-4 shadow-sm hover:shadow-md transition-shadow cursor-pointer group flex flex-col justify-between">
+<div>
+<div class="text-xs font-semibold text-primary mb-1">SKU: HW-201</div>
+<h3 class="font-title-md text-title-md text-on-surface leading-tight mb-2 group-hover:text-primary transition-colors">Tornillos 6x2" (Caja 100)</h3>
+<p class="text-on-surface-variant font-label-md text-label-md">Genérico</p>
+</div>
+<div class="mt-4 pt-4 border-t border-outline-variant flex justify-between items-end">
+<div>
+<span class="block font-label-md text-label-md text-on-surface-variant mb-1">Stock: Central</span>
+<span class="inline-flex items-center gap-1 bg-surface-container-high px-2 py-1 rounded text-xs font-semibold text-on-surface">
+<span class="w-2 h-2 rounded-full bg-green-500"></span> 500+ un
+                                    </span>
+</div>
+<div class="font-title-lg text-title-lg text-on-surface font-bold">$1,200</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Panel: Cart / Current Sale -->
+<div class="w-full md:w-[400px] lg:w-[450px] bg-surface-container-lowest border-l border-outline-variant flex flex-col shadow-[-4px_0_15px_rgba(0,0,0,0.05)] z-10 shrink-0">
+<!-- Cart Header -->
+<div class="p-4 border-b border-outline-variant bg-surface flex justify-between items-center">
+<div>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface font-bold">Venta Actual</h2>
+<span class="font-label-md text-label-md text-on-surface-variant">Ticket #0001-0000452</span>
+</div>
+<button class="text-error hover:bg-error-container p-2 rounded-full transition-colors" title="Limpiar carrito">
+<span class="material-symbols-outlined">delete</span>
+</button>
+</div>
+<!-- Cart Items List -->
+<div class="flex-1 overflow-y-auto p-2 cart-scroll">
+<!-- Item 1 -->
+<div class="p-3 mb-2 bg-surface rounded-lg border border-surface-variant flex gap-3 items-start group">
+<div class="flex-1">
+<h4 class="font-title-md text-title-md text-on-surface leading-tight mb-1">Cemento Portland 50kg</h4>
+<div class="font-label-md text-label-md text-on-surface-variant mb-2">SKU: HW-442 | Unit.: $4,500</div>
+<div class="flex items-center gap-2">
+<div class="flex items-center border border-outline-variant rounded bg-surface-container-lowest">
+<button class="px-2 py-1 text-on-surface-variant hover:text-on-surface hover:bg-surface-variant transition-colors"><span class="material-symbols-outlined text-sm">remove</span></button>
+<input class="w-12 text-center py-1 border-x border-outline-variant border-y-0 bg-transparent font-title-md text-title-md text-on-surface focus:ring-0" type="text" value="10"/>
+<button class="px-2 py-1 text-on-surface-variant hover:text-on-surface hover:bg-surface-variant transition-colors"><span class="material-symbols-outlined text-sm">add</span></button>
+</div>
+<span class="text-xs text-secondary">% Desc.</span>
+</div>
+</div>
+<div class="flex flex-col items-end justify-between h-full">
+<div class="font-title-md text-title-md text-on-surface font-bold">$45,000</div>
+<button class="text-on-surface-variant hover:text-error mt-4 opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-sm">close</span>
+</button>
+</div>
+</div>
+<!-- Item 2 -->
+<div class="p-3 mb-2 bg-surface rounded-lg border border-surface-variant flex gap-3 items-start group">
+<div class="flex-1">
+<h4 class="font-title-md text-title-md text-on-surface leading-tight mb-1">Látex Interior Mate 20L</h4>
+<div class="font-label-md text-label-md text-on-surface-variant mb-2">SKU: PT-110 | Unit.: $22,000</div>
+<div class="flex items-center gap-2">
+<div class="flex items-center border border-outline-variant rounded bg-surface-container-lowest">
+<button class="px-2 py-1 text-on-surface-variant hover:text-on-surface hover:bg-surface-variant transition-colors"><span class="material-symbols-outlined text-sm">remove</span></button>
+<input class="w-12 text-center py-1 border-x border-outline-variant border-y-0 bg-transparent font-title-md text-title-md text-on-surface focus:ring-0" type="text" value="2"/>
+<button class="px-2 py-1 text-on-surface-variant hover:text-on-surface hover:bg-surface-variant transition-colors"><span class="material-symbols-outlined text-sm">add</span></button>
+</div>
+<span class="text-xs text-secondary">% Desc.</span>
+</div>
+</div>
+<div class="flex flex-col items-end justify-between h-full">
+<div class="font-title-md text-title-md text-on-surface font-bold">$44,000</div>
+<button class="text-on-surface-variant hover:text-error mt-4 opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-sm">close</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Totals & Payment Section -->
+<div class="bg-surface-container-low border-t border-outline-variant p-4">
+<!-- Totals -->
+<div class="space-y-2 mb-4">
+<div class="flex justify-between font-body-md text-body-md text-on-surface-variant">
+<span>Subtotal</span>
+<span>$89,000.00</span>
+</div>
+<div class="flex justify-between font-body-md text-body-md text-on-surface-variant">
+<span>IVA (21%)</span>
+<span>$18,690.00</span>
+</div>
+<div class="flex justify-between font-body-md text-body-md text-success">
+<span>Descuento</span>
+<span>-$0.00</span>
+</div>
+<div class="flex justify-between font-headline-lg-mobile text-headline-lg-mobile text-on-surface font-bold pt-2 border-t border-outline-variant">
+<span>Total</span>
+<span>$107,690.00</span>
+</div>
+</div>
+<!-- Payment Methods (Bento Style) -->
+<h3 class="font-label-lg text-label-lg text-on-surface-variant mb-2 uppercase tracking-wider">Método de Pago</h3>
+<div class="grid grid-cols-2 gap-2 mb-4">
+<button class="bg-surface-container-lowest border border-outline-variant hover:border-primary hover:bg-primary/5 rounded-lg p-3 flex flex-col items-center justify-center gap-1 transition-colors">
+<span class="material-symbols-outlined text-primary">payments</span>
+<span class="font-label-md text-label-md text-on-surface">Efectivo</span>
+</button>
+<button class="bg-surface-container-lowest border border-outline-variant hover:border-[#009EE3] hover:bg-[#009EE3]/5 rounded-lg p-3 flex flex-col items-center justify-center gap-1 transition-colors">
+<span class="material-symbols-outlined text-[#009EE3]">qr_code_scanner</span>
+<span class="font-label-md text-label-md text-on-surface">MercadoPago</span>
+</button>
+<button class="bg-surface-container-lowest border border-outline-variant hover:border-primary hover:bg-primary/5 rounded-lg p-3 flex flex-col items-center justify-center gap-1 transition-colors">
+<span class="material-symbols-outlined text-primary">account_balance</span>
+<span class="font-label-md text-label-md text-on-surface">Transferencia</span>
+</button>
+<button class="bg-primary/10 border border-primary text-primary rounded-lg p-3 flex flex-col items-center justify-center gap-1 transition-colors relative">
+<span class="absolute top-1 right-1 w-2 h-2 rounded-full bg-error" title="Cliente con saldo vencido"></span>
+<span class="material-symbols-outlined">receipt_long</span>
+<span class="font-label-md text-label-md">Cta. Corriente</span>
+</button>
+</div>
+<!-- Action Buttons -->
+<div class="flex flex-col gap-2">
+<label class="flex items-center gap-2 mb-2 cursor-pointer">
+<input checked="" class="rounded border-outline-variant text-primary focus:ring-primary w-4 h-4 bg-surface-container-lowest" type="checkbox"/>
+<span class="font-label-md text-label-md text-on-surface">Generar Factura Electrónica AFIP (Factura A)</span>
+</label>
+<button class="w-full bg-primary hover:bg-primary-container text-on-primary font-title-lg text-title-lg font-bold py-4 rounded-xl shadow-sm hover:shadow-md transition-all flex justify-center items-center gap-2">
+<span class="material-symbols-outlined">point_of_sale</span>
+                            Completar Venta (F12)
+                        </button>
+<button class="w-full bg-transparent border border-outline-variant hover:bg-surface-container-highest text-on-surface font-title-md text-title-md py-2 rounded-lg transition-colors">
+                            Guardar como Presupuesto
+                        </button>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

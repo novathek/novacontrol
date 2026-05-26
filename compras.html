@@ -1,0 +1,533 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Compras — NovaControl</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet"/>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-background": "#181c20","outline": "#8f6f6c","surface-variant": "#e0e3e8","on-tertiary-fixed": "#071e27","error": "#ba1a1a","surface": "#f7f9ff","surface-container-high": "#e5e8ee","primary": "#af101a","on-tertiary": "#ffffff","background": "#f7f9ff","primary-container": "#d32f2f","on-secondary-fixed": "#1a1c1c","primary-fixed-dim": "#ffb3ac","error-container": "#ffdad6","surface-container-lowest": "#ffffff","on-primary-fixed": "#410003","on-tertiary-container": "#e9f7ff","surface-dim": "#d7dadf","on-primary-fixed-variant": "#930010","outline-variant": "#e4beba","inverse-primary": "#ffb3ac","secondary-container": "#dfe0e0","on-surface-variant": "#5b403d","surface-container-highest": "#e0e3e8","surface-tint": "#ba1a20","tertiary": "#455b65","on-primary-container": "#fff2f0","tertiary-fixed": "#cfe6f2","on-secondary-container": "#616363","on-primary": "#ffffff","primary-fixed": "#ffdad6","surface-bright": "#f7f9ff","on-error": "#ffffff","secondary": "#5d5f5f","surface-container-low": "#f1f4f9","inverse-on-surface": "#eef1f6","on-tertiary-fixed-variant": "#354a53","on-surface": "#181c20","secondary-fixed-dim": "#c6c6c7","inverse-surface": "#2d3135","on-secondary": "#ffffff","on-secondary-fixed-variant": "#454747","tertiary-container": "#5e737d","on-error-container": "#93000a","secondary-fixed": "#e2e2e2","tertiary-fixed-dim": "#b4cad6","surface-container": "#ebeef3"
+          },
+          "borderRadius": {"DEFAULT": "0.25rem","lg": "0.5rem","xl": "0.75rem","full": "9999px"},
+          "spacing": {"stack_sm": "8px","stack_lg": "24px","container_padding_desktop": "32px","container_padding_mobile": "16px","gutter": "24px","stack_md": "16px","base": "8px","sidebar_width": "280px"},
+          "fontFamily": {"body-md": ["Inter"],"label-lg": ["Inter"],"display-lg": ["Inter"],"headline-lg": ["Inter"],"title-md": ["Inter"],"body-lg": ["Inter"],"label-md": ["Inter"],"headline-lg-mobile": ["Inter"],"title-lg": ["Inter"]},
+          "fontSize": {"body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],"label-lg": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],"display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],"headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],"title-md": ["16px", {"lineHeight": "24px", "fontWeight": "600"}],"body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],"label-md": ["11px", {"lineHeight": "16px", "fontWeight": "500"}],"headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],"title-lg": ["20px", {"lineHeight": "28px", "fontWeight": "600"}]}
+        }
+      }
+    }
+  </script>
+  <style>
+    body { background-color: #f7f9ff; color: #181c20; font-family: 'Inter', sans-serif; }
+    .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+    .custom-scrollbar::-webkit-scrollbar { width: 4px; }
+    .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+    .custom-scrollbar::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 4px; }
+    .shadow-ambient-1 { box-shadow: 0 1px 2px 0 rgba(0,0,0,0.05), 0 1px 3px 0 rgba(0,0,0,0.1); }
+  </style>
+</head>
+<body class="bg-background">
+
+  <!-- SIDEBAR -->
+  <nav class="bg-[#212529] fixed left-0 top-0 h-full w-[280px] shadow-lg flex flex-col py-6 z-50 overflow-y-auto custom-scrollbar">
+    <a href="index.html" class="px-6 mb-8 flex items-center gap-3 hover:opacity-90 transition-opacity">
+      <div class="w-10 h-10 rounded bg-primary-container flex items-center justify-center shrink-0">
+        <span class="font-bold text-white text-lg">NC</span>
+      </div>
+      <div>
+        <div class="text-[20px] font-bold text-white leading-tight">NovaControl</div>
+        <p class="text-[11px] text-secondary-fixed-dim opacity-80 uppercase tracking-wider">Paint & Hardware ERP</p>
+      </div>
+    </a>
+    <div class="flex-1 px-4 space-y-1">
+      <a href="index.html" class="flex items-center gap-3 px-4 py-3 rounded-lg border-l-4 border-transparent text-secondary-fixed-dim hover:text-white hover:bg-secondary-container/5 transition-colors">
+        <span class="material-symbols-outlined">dashboard</span>
+        <span class="font-label-lg text-label-lg">Panel Principal</span>
+      </a>
+      <a href="ventas.html" class="flex items-center gap-3 px-4 py-3 rounded-lg border-l-4 border-transparent text-secondary-fixed-dim hover:text-white hover:bg-secondary-container/5 transition-colors">
+        <span class="material-symbols-outlined">point_of_sale</span>
+        <span class="font-label-lg text-label-lg">Ventas / POS</span>
+      </a>
+      <a href="inventario.html" class="flex items-center gap-3 px-4 py-3 rounded-lg border-l-4 border-transparent text-secondary-fixed-dim hover:text-white hover:bg-secondary-container/5 transition-colors">
+        <span class="material-symbols-outlined">inventory_2</span>
+        <span class="font-label-lg text-label-lg">Inventario</span>
+      </a>
+      <a href="clientes.html" class="flex items-center gap-3 px-4 py-3 rounded-lg border-l-4 border-transparent text-secondary-fixed-dim hover:text-white hover:bg-secondary-container/5 transition-colors">
+        <span class="material-symbols-outlined">group</span>
+        <span class="font-label-lg text-label-lg">Clientes</span>
+      </a>
+      <a href="sucursales.html" class="flex items-center gap-3 px-4 py-3 rounded-lg border-l-4 border-transparent text-secondary-fixed-dim hover:text-white hover:bg-secondary-container/5 transition-colors">
+        <span class="material-symbols-outlined">store</span>
+        <span class="font-label-lg text-label-lg">Sucursales</span>
+      </a>
+      <a href="usuarios.html" class="flex items-center gap-3 px-4 py-3 rounded-lg border-l-4 border-transparent text-secondary-fixed-dim hover:text-white hover:bg-secondary-container/5 transition-colors">
+        <span class="material-symbols-outlined">manage_accounts</span>
+        <span class="font-label-lg text-label-lg">Usuarios</span>
+      </a>
+      <a href="compras.html" class="flex items-center gap-3 px-4 py-3 rounded-lg border-l-4 border-primary bg-secondary-container/10 text-white font-bold">
+        <span class="material-symbols-outlined">shopping_cart</span>
+        <span class="font-label-lg text-label-lg">Compras</span>
+      </a>
+      <a href="finanzas.html" class="flex items-center gap-3 px-4 py-3 rounded-lg border-l-4 border-transparent text-secondary-fixed-dim hover:text-white hover:bg-secondary-container/5 transition-colors">
+        <span class="material-symbols-outlined">payments</span>
+        <span class="font-label-lg text-label-lg">Finanzas</span>
+      </a>
+      <a href="analytics.html" class="flex items-center gap-3 px-4 py-3 rounded-lg border-l-4 border-transparent text-secondary-fixed-dim hover:text-white hover:bg-secondary-container/5 transition-colors">
+        <span class="material-symbols-outlined">analytics</span>
+        <span class="font-label-lg text-label-lg">Analítica</span>
+      </a>
+      <a href="tintometria.html" class="flex items-center gap-3 px-4 py-3 rounded-lg border-l-4 border-transparent text-secondary-fixed-dim hover:text-white hover:bg-secondary-container/5 transition-colors">
+        <span class="material-symbols-outlined">palette</span>
+        <span class="font-label-lg text-label-lg">Tintometría</span>
+      </a>
+      <a href="logistica.html" class="flex items-center gap-3 px-4 py-3 rounded-lg border-l-4 border-transparent text-secondary-fixed-dim hover:text-white hover:bg-secondary-container/5 transition-colors">
+        <span class="material-symbols-outlined">local_shipping</span>
+        <span class="font-label-lg text-label-lg">Logística</span>
+      </a>
+      <a href="integraciones.html" class="flex items-center gap-3 px-4 py-3 rounded-lg border-l-4 border-transparent text-secondary-fixed-dim hover:text-white hover:bg-secondary-container/5 transition-colors">
+        <span class="material-symbols-outlined">extension</span>
+        <span class="font-label-lg text-label-lg">Integraciones</span>
+      </a>
+    </div>
+    <div class="px-4 mt-auto pt-4 border-t border-secondary-fixed-dim/20 space-y-1">
+      <a href="configuracion.html" class="flex items-center gap-3 px-4 py-3 rounded-lg border-l-4 border-transparent text-secondary-fixed-dim hover:text-white hover:bg-secondary-container/5 transition-colors">
+        <span class="material-symbols-outlined">settings</span>
+        <span class="font-label-lg text-label-lg">Configuración</span>
+      </a>
+      <a href="soporte.html" class="flex items-center gap-3 px-4 py-3 rounded-lg border-l-4 border-transparent text-secondary-fixed-dim hover:text-white hover:bg-secondary-container/5 transition-colors">
+        <span class="material-symbols-outlined">help</span>
+        <span class="font-label-lg text-label-lg">Soporte</span>
+      </a>
+    </div>
+  </nav>
+
+  <!-- HEADER -->
+  <header class="bg-surface border-b border-outline-variant shadow-sm fixed top-0 flex justify-between items-center h-16 px-container_padding_desktop ml-[280px] w-[calc(100%-280px)] z-40">
+    <div class="flex items-center gap-4">
+      <span class="font-title-lg text-title-lg font-black text-on-surface">NovaControl</span>
+    </div>
+    <div class="flex-1 max-w-md mx-8 hidden md:block">
+      <div class="relative w-full">
+        <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-sm">search</span>
+        <input class="w-full pl-10 pr-4 py-2 bg-surface-container-high border-none rounded-full font-body-md text-body-md focus:ring-2 focus:ring-primary focus:bg-surface-container-lowest transition-colors placeholder:text-on-surface-variant/70" placeholder="Buscar órdenes, proveedores..." type="text"/>
+      </div>
+    </div>
+    <div class="flex items-center gap-4">
+      <button class="p-2 text-on-surface-variant hover:bg-surface-container-high transition-all rounded-full relative">
+        <span class="material-symbols-outlined">notifications</span>
+        <span class="absolute top-1.5 right-1.5 w-2.5 h-2.5 bg-error rounded-full border-2 border-surface"></span>
+      </button>
+      <div class="h-6 w-px bg-outline-variant mx-2"></div>
+      <button class="flex items-center gap-2 bg-primary-container hover:bg-primary/90 text-white px-4 py-2 rounded-lg font-label-lg text-label-lg transition-colors">
+        <span class="material-symbols-outlined text-[18px]">add_shopping_cart</span>
+        Nueva OC
+      </button>
+      <div class="ml-2 w-8 h-8 rounded-full bg-tertiary-container overflow-hidden border border-outline-variant cursor-pointer">
+        <img alt="User Profile" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDVoNSJZlgHffk6jtXORNay54pEWS0paz9IWkL46batNPy5M7Bt-mR3JaX99_0L0R2hmvb4WLt6cNIpLoToYW8oEwaKjrKHpdYMjRc_COb5qgfL-pxisPdzMLEpADR_MkF7VPQddXji35cI6e893QkIB3sn83Qju_xMQEIU_PPamxnJgu_gZ1GmIcSDgfldDL0pcsOGepqvt4_SFhbxc02Hu0Qr9wFNAhdFzLsCbngaohj5jV0f9pqual4fYTYMslIuKOQcdAsncKMX"/>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="ml-[280px] pt-16 min-h-screen">
+    <div class="p-container_padding_desktop max-w-[1600px] mx-auto">
+
+      <!-- Page Header -->
+      <div class="mb-stack_lg flex justify-between items-end mt-6">
+        <div>
+          <h1 class="font-headline-lg text-headline-lg text-on-surface mb-1">Compras y Proveedores</h1>
+          <p class="font-body-md text-body-md text-on-surface-variant">Gestiona órdenes de compra, seguimiento de entregas y relación con proveedores.</p>
+        </div>
+        <div class="flex items-center gap-3">
+          <button class="flex items-center gap-2 border border-outline-variant text-on-surface-variant hover:bg-surface-container-high px-4 py-2 rounded-lg font-label-lg text-label-lg transition-colors">
+            <span class="material-symbols-outlined text-[18px]">file_download</span>
+            Exportar
+          </button>
+          <button class="flex items-center gap-2 bg-primary-container hover:bg-primary/90 text-white px-4 py-2 rounded-lg font-label-lg text-label-lg transition-colors shadow-ambient-1">
+            <span class="material-symbols-outlined text-[18px]">add_shopping_cart</span>
+            Nueva Orden de Compra
+          </button>
+        </div>
+      </div>
+
+      <!-- KPI Cards -->
+      <div class="grid grid-cols-4 gap-gutter mb-stack_lg">
+        <div class="bg-surface-container-lowest rounded-lg border border-[#E0E0E0] shadow-ambient-1 p-6 hover:-translate-y-0.5 transition-transform cursor-pointer">
+          <div class="flex items-start justify-between mb-3">
+            <div class="w-10 h-10 rounded-lg bg-amber-50 flex items-center justify-center">
+              <span class="material-symbols-outlined text-amber-600">pending_actions</span>
+            </div>
+            <span class="text-xs font-semibold text-amber-600 bg-amber-50 px-2 py-1 rounded-full">Requieren atención</span>
+          </div>
+          <div class="text-[28px] font-bold text-on-surface leading-tight">12</div>
+          <div class="text-body-md text-on-surface-variant mt-1">OC Pendientes</div>
+          <div class="mt-3 h-1 bg-surface-container-high rounded-full">
+            <div class="h-1 bg-amber-500 rounded-full" style="width:60%"></div>
+          </div>
+        </div>
+
+        <div class="bg-surface-container-lowest rounded-lg border border-[#E0E0E0] shadow-ambient-1 p-6 hover:-translate-y-0.5 transition-transform cursor-pointer">
+          <div class="flex items-start justify-between mb-3">
+            <div class="w-10 h-10 rounded-lg bg-blue-50 flex items-center justify-center">
+              <span class="material-symbols-outlined text-blue-600">local_shipping</span>
+            </div>
+            <span class="text-xs font-semibold text-blue-600 bg-blue-50 px-2 py-1 rounded-full">En ruta</span>
+          </div>
+          <div class="text-[28px] font-bold text-on-surface leading-tight">5</div>
+          <div class="text-body-md text-on-surface-variant mt-1">En Tránsito</div>
+          <div class="mt-3 h-1 bg-surface-container-high rounded-full">
+            <div class="h-1 bg-blue-500 rounded-full" style="width:25%"></div>
+          </div>
+        </div>
+
+        <div class="bg-surface-container-lowest rounded-lg border border-[#E0E0E0] shadow-ambient-1 p-6 hover:-translate-y-0.5 transition-transform cursor-pointer">
+          <div class="flex items-start justify-between mb-3">
+            <div class="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center">
+              <span class="material-symbols-outlined text-primary">payments</span>
+            </div>
+            <span class="text-xs font-semibold text-primary bg-primary/10 px-2 py-1 rounded-full">Mayo 2026</span>
+          </div>
+          <div class="text-[28px] font-bold text-on-surface leading-tight">$340,200</div>
+          <div class="text-body-md text-on-surface-variant mt-1">Gasto del Mes</div>
+          <div class="mt-3 h-1 bg-surface-container-high rounded-full">
+            <div class="h-1 bg-primary rounded-full" style="width:68%"></div>
+          </div>
+        </div>
+
+        <div class="bg-surface-container-lowest rounded-lg border border-[#E0E0E0] shadow-ambient-1 p-6 hover:-translate-y-0.5 transition-transform cursor-pointer">
+          <div class="flex items-start justify-between mb-3">
+            <div class="w-10 h-10 rounded-lg bg-emerald-50 flex items-center justify-center">
+              <span class="material-symbols-outlined text-emerald-600">savings</span>
+            </div>
+            <span class="text-xs font-semibold text-emerald-600 bg-emerald-50 px-2 py-1 rounded-full">Negociado</span>
+          </div>
+          <div class="text-[28px] font-bold text-on-surface leading-tight">$28,500</div>
+          <div class="text-body-md text-on-surface-variant mt-1">Ahorro Negociado</div>
+          <div class="mt-3 h-1 bg-surface-container-high rounded-full">
+            <div class="h-1 bg-emerald-500 rounded-full" style="width:38%"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Purchase Orders Table -->
+      <div class="bg-surface-container-lowest rounded-lg border border-[#E0E0E0] shadow-ambient-1 mb-stack_lg">
+        <div class="p-5 border-b border-outline-variant flex items-center justify-between">
+          <h2 class="font-semibold text-on-surface text-base flex items-center gap-2">
+            <span class="material-symbols-outlined text-primary text-[20px]">receipt_long</span>
+            Órdenes de Compra
+          </h2>
+          <div class="flex items-center gap-2">
+            <button class="text-sm border border-outline-variant text-on-surface-variant hover:bg-surface-container-high px-3 py-1.5 rounded-lg transition-colors">Todas</button>
+            <button class="text-sm border border-amber-200 text-amber-700 bg-amber-50 px-3 py-1.5 rounded-lg">Pendientes (12)</button>
+          </div>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full">
+            <thead>
+              <tr class="border-b border-outline-variant bg-surface-container-low">
+                <th class="text-left px-6 py-3 text-label-lg font-label-lg text-on-surface-variant uppercase tracking-wider">N° OC</th>
+                <th class="text-left px-4 py-3 text-label-lg font-label-lg text-on-surface-variant uppercase tracking-wider">Proveedor</th>
+                <th class="text-left px-4 py-3 text-label-lg font-label-lg text-on-surface-variant uppercase tracking-wider">Productos</th>
+                <th class="text-left px-4 py-3 text-label-lg font-label-lg text-on-surface-variant uppercase tracking-wider">Fecha</th>
+                <th class="text-right px-4 py-3 text-label-lg font-label-lg text-on-surface-variant uppercase tracking-wider">Monto</th>
+                <th class="text-center px-4 py-3 text-label-lg font-label-lg text-on-surface-variant uppercase tracking-wider">Estado</th>
+                <th class="text-center px-4 py-3 text-label-lg font-label-lg text-on-surface-variant uppercase tracking-wider">Acciones</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-outline-variant/30">
+
+              <tr class="hover:bg-surface-container-low transition-colors group">
+                <td class="px-6 py-4 font-mono text-sm font-bold text-on-surface">OC-2026-0847</td>
+                <td class="px-4 py-4">
+                  <div class="flex items-center gap-2">
+                    <div class="w-8 h-8 rounded-lg bg-blue-50 flex items-center justify-center text-xs font-bold text-blue-700">SW</div>
+                    <span class="text-sm font-semibold text-on-surface">Sherwin-Williams</span>
+                  </div>
+                </td>
+                <td class="px-4 py-4 text-sm text-on-surface-variant">Pintura látex premium · 200 unid.</td>
+                <td class="px-4 py-4 text-sm text-on-surface-variant">15/05/2026</td>
+                <td class="px-4 py-4 text-right font-bold text-on-surface text-sm">$85,400</td>
+                <td class="px-4 py-4 text-center">
+                  <span class="px-2 py-1 bg-amber-50 text-amber-700 text-xs font-bold rounded-full">Pendiente</span>
+                </td>
+                <td class="px-4 py-4 text-center">
+                  <div class="flex items-center justify-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
+                    <button class="p-1.5 hover:bg-surface-container-high rounded-lg"><span class="material-symbols-outlined text-[16px] text-tertiary">visibility</span></button>
+                    <button class="p-1.5 hover:bg-emerald-50 rounded-lg"><span class="material-symbols-outlined text-[16px] text-emerald-600">check_circle</span></button>
+                    <button class="p-1.5 hover:bg-error/10 rounded-lg"><span class="material-symbols-outlined text-[16px] text-error">cancel</span></button>
+                  </div>
+                </td>
+              </tr>
+
+              <tr class="hover:bg-surface-container-low transition-colors group">
+                <td class="px-6 py-4 font-mono text-sm font-bold text-on-surface">OC-2026-0846</td>
+                <td class="px-4 py-4">
+                  <div class="flex items-center gap-2">
+                    <div class="w-8 h-8 rounded-lg bg-amber-50 flex items-center justify-center text-xs font-bold text-amber-700">SK</div>
+                    <span class="text-sm font-semibold text-on-surface">Sikkens</span>
+                  </div>
+                </td>
+                <td class="px-4 py-4 text-sm text-on-surface-variant">Barniz marino · Sellador · 80 unid.</td>
+                <td class="px-4 py-4 text-sm text-on-surface-variant">12/05/2026</td>
+                <td class="px-4 py-4 text-right font-bold text-on-surface text-sm">$42,100</td>
+                <td class="px-4 py-4 text-center">
+                  <span class="px-2 py-1 bg-emerald-50 text-emerald-700 text-xs font-bold rounded-full">Aprobada</span>
+                </td>
+                <td class="px-4 py-4 text-center">
+                  <div class="flex items-center justify-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
+                    <button class="p-1.5 hover:bg-surface-container-high rounded-lg"><span class="material-symbols-outlined text-[16px] text-tertiary">visibility</span></button>
+                    <button class="p-1.5 hover:bg-surface-container-high rounded-lg"><span class="material-symbols-outlined text-[16px] text-on-surface-variant">edit</span></button>
+                    <button class="p-1.5 hover:bg-error/10 rounded-lg"><span class="material-symbols-outlined text-[16px] text-error">cancel</span></button>
+                  </div>
+                </td>
+              </tr>
+
+              <tr class="hover:bg-surface-container-low transition-colors group">
+                <td class="px-6 py-4 font-mono text-sm font-bold text-on-surface">OC-2026-0843</td>
+                <td class="px-4 py-4">
+                  <div class="flex items-center gap-2">
+                    <div class="w-8 h-8 rounded-lg bg-violet-50 flex items-center justify-center text-xs font-bold text-violet-700">BP</div>
+                    <span class="text-sm font-semibold text-on-surface">BASF Pinturas</span>
+                  </div>
+                </td>
+                <td class="px-4 py-4 text-sm text-on-surface-variant">Epoxi industrial · 120 unid.</td>
+                <td class="px-4 py-4 text-sm text-on-surface-variant">08/05/2026</td>
+                <td class="px-4 py-4 text-right font-bold text-on-surface text-sm">$78,600</td>
+                <td class="px-4 py-4 text-center">
+                  <span class="px-2 py-1 bg-blue-50 text-blue-700 text-xs font-bold rounded-full">En Tránsito</span>
+                </td>
+                <td class="px-4 py-4 text-center">
+                  <div class="flex items-center justify-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
+                    <button class="p-1.5 hover:bg-surface-container-high rounded-lg"><span class="material-symbols-outlined text-[16px] text-tertiary">visibility</span></button>
+                    <button class="p-1.5 hover:bg-surface-container-high rounded-lg"><span class="material-symbols-outlined text-[16px] text-on-surface-variant">local_shipping</span></button>
+                    <button class="p-1.5 hover:bg-error/10 rounded-lg"><span class="material-symbols-outlined text-[16px] text-error">cancel</span></button>
+                  </div>
+                </td>
+              </tr>
+
+              <tr class="hover:bg-surface-container-low transition-colors group">
+                <td class="px-6 py-4 font-mono text-sm font-bold text-on-surface">OC-2026-0841</td>
+                <td class="px-4 py-4">
+                  <div class="flex items-center gap-2">
+                    <div class="w-8 h-8 rounded-lg bg-teal-50 flex items-center justify-center text-xs font-bold text-teal-700">MF</div>
+                    <span class="text-sm font-semibold text-on-surface">Montana Ferretería</span>
+                  </div>
+                </td>
+                <td class="px-4 py-4 text-sm text-on-surface-variant">Pinceles · Rodillos · Espátulas · 300 unid.</td>
+                <td class="px-4 py-4 text-sm text-on-surface-variant">05/05/2026</td>
+                <td class="px-4 py-4 text-right font-bold text-on-surface text-sm">$19,800</td>
+                <td class="px-4 py-4 text-center">
+                  <span class="px-2 py-1 bg-tertiary/10 text-tertiary text-xs font-bold rounded-full">Recibida</span>
+                </td>
+                <td class="px-4 py-4 text-center">
+                  <div class="flex items-center justify-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
+                    <button class="p-1.5 hover:bg-surface-container-high rounded-lg"><span class="material-symbols-outlined text-[16px] text-tertiary">visibility</span></button>
+                    <button class="p-1.5 hover:bg-surface-container-high rounded-lg"><span class="material-symbols-outlined text-[16px] text-on-surface-variant">receipt</span></button>
+                  </div>
+                </td>
+              </tr>
+
+              <tr class="hover:bg-surface-container-low transition-colors group">
+                <td class="px-6 py-4 font-mono text-sm font-bold text-on-surface">OC-2026-0839</td>
+                <td class="px-4 py-4">
+                  <div class="flex items-center gap-2">
+                    <div class="w-8 h-8 rounded-lg bg-blue-50 flex items-center justify-center text-xs font-bold text-blue-700">SW</div>
+                    <span class="text-sm font-semibold text-on-surface">Sherwin-Williams</span>
+                  </div>
+                </td>
+                <td class="px-4 py-4 text-sm text-on-surface-variant">Impermeabilizante · Fijador · 150 unid.</td>
+                <td class="px-4 py-4 text-sm text-on-surface-variant">28/04/2026</td>
+                <td class="px-4 py-4 text-right font-bold text-on-surface text-sm">$61,300</td>
+                <td class="px-4 py-4 text-center">
+                  <span class="px-2 py-1 bg-tertiary/10 text-tertiary text-xs font-bold rounded-full">Recibida</span>
+                </td>
+                <td class="px-4 py-4 text-center">
+                  <div class="flex items-center justify-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
+                    <button class="p-1.5 hover:bg-surface-container-high rounded-lg"><span class="material-symbols-outlined text-[16px] text-tertiary">visibility</span></button>
+                    <button class="p-1.5 hover:bg-surface-container-high rounded-lg"><span class="material-symbols-outlined text-[16px] text-on-surface-variant">receipt</span></button>
+                  </div>
+                </td>
+              </tr>
+
+              <tr class="hover:bg-surface-container-low transition-colors group">
+                <td class="px-6 py-4 font-mono text-sm font-bold text-on-surface">OC-2026-0851</td>
+                <td class="px-4 py-4">
+                  <div class="flex items-center gap-2">
+                    <div class="w-8 h-8 rounded-lg bg-violet-50 flex items-center justify-center text-xs font-bold text-violet-700">BP</div>
+                    <span class="text-sm font-semibold text-on-surface">BASF Pinturas</span>
+                  </div>
+                </td>
+                <td class="px-4 py-4 text-sm text-on-surface-variant">Pintura antióxido · Convertidor · 90 unid.</td>
+                <td class="px-4 py-4 text-sm text-on-surface-variant">20/05/2026</td>
+                <td class="px-4 py-4 text-right font-bold text-on-surface text-sm">$53,000</td>
+                <td class="px-4 py-4 text-center">
+                  <span class="px-2 py-1 bg-amber-50 text-amber-700 text-xs font-bold rounded-full">Pendiente</span>
+                </td>
+                <td class="px-4 py-4 text-center">
+                  <div class="flex items-center justify-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
+                    <button class="p-1.5 hover:bg-surface-container-high rounded-lg"><span class="material-symbols-outlined text-[16px] text-tertiary">visibility</span></button>
+                    <button class="p-1.5 hover:bg-emerald-50 rounded-lg"><span class="material-symbols-outlined text-[16px] text-emerald-600">check_circle</span></button>
+                    <button class="p-1.5 hover:bg-error/10 rounded-lg"><span class="material-symbols-outlined text-[16px] text-error">cancel</span></button>
+                  </div>
+                </td>
+              </tr>
+
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Top Suppliers -->
+      <div>
+        <h2 class="font-semibold text-on-surface text-base mb-4 flex items-center gap-2">
+          <span class="material-symbols-outlined text-tertiary text-[20px]">handshake</span>
+          Proveedores Principales
+        </h2>
+        <div class="grid grid-cols-4 gap-gutter">
+
+          <!-- BASF -->
+          <div class="bg-surface-container-lowest rounded-lg border border-[#E0E0E0] shadow-ambient-1 p-5 hover:-translate-y-0.5 transition-all cursor-pointer">
+            <div class="flex items-center gap-3 mb-4">
+              <div class="w-12 h-12 rounded-xl bg-violet-50 flex items-center justify-center font-bold text-violet-700 text-lg">BP</div>
+              <div>
+                <h3 class="font-bold text-on-surface text-sm">BASF Pinturas</h3>
+                <p class="text-xs text-on-surface-variant">Pinturas industriales</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-1 mb-3">
+              <span class="material-symbols-outlined text-amber-400 text-[16px]" style="font-variation-settings:'FILL' 1">star</span>
+              <span class="material-symbols-outlined text-amber-400 text-[16px]" style="font-variation-settings:'FILL' 1">star</span>
+              <span class="material-symbols-outlined text-amber-400 text-[16px]" style="font-variation-settings:'FILL' 1">star</span>
+              <span class="material-symbols-outlined text-amber-400 text-[16px]" style="font-variation-settings:'FILL' 1">star</span>
+              <span class="material-symbols-outlined text-amber-400 text-[16px]" style="font-variation-settings:'FILL' 1">star</span>
+              <span class="text-xs font-semibold text-on-surface-variant ml-1">5.0</span>
+            </div>
+            <div class="space-y-1.5 text-xs">
+              <div class="flex justify-between">
+                <span class="text-on-surface-variant">Último pedido</span>
+                <span class="font-semibold text-on-surface">08/05/2026</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-on-surface-variant">Total YTD</span>
+                <span class="font-semibold text-on-surface">$412,000</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-on-surface-variant">OC abiertas</span>
+                <span class="font-semibold text-amber-600">2 pendientes</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sherwin-Williams -->
+          <div class="bg-surface-container-lowest rounded-lg border border-[#E0E0E0] shadow-ambient-1 p-5 hover:-translate-y-0.5 transition-all cursor-pointer">
+            <div class="flex items-center gap-3 mb-4">
+              <div class="w-12 h-12 rounded-xl bg-blue-50 flex items-center justify-center font-bold text-blue-700 text-lg">SW</div>
+              <div>
+                <h3 class="font-bold text-on-surface text-sm">Sherwin-Williams</h3>
+                <p class="text-xs text-on-surface-variant">Pinturas decorativas</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-1 mb-3">
+              <span class="material-symbols-outlined text-amber-400 text-[16px]" style="font-variation-settings:'FILL' 1">star</span>
+              <span class="material-symbols-outlined text-amber-400 text-[16px]" style="font-variation-settings:'FILL' 1">star</span>
+              <span class="material-symbols-outlined text-amber-400 text-[16px]" style="font-variation-settings:'FILL' 1">star</span>
+              <span class="material-symbols-outlined text-amber-400 text-[16px]" style="font-variation-settings:'FILL' 1">star</span>
+              <span class="material-symbols-outlined text-on-surface-variant text-[16px]">star</span>
+              <span class="text-xs font-semibold text-on-surface-variant ml-1">4.0</span>
+            </div>
+            <div class="space-y-1.5 text-xs">
+              <div class="flex justify-between">
+                <span class="text-on-surface-variant">Último pedido</span>
+                <span class="font-semibold text-on-surface">15/05/2026</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-on-surface-variant">Total YTD</span>
+                <span class="font-semibold text-on-surface">$538,200</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-on-surface-variant">OC abiertas</span>
+                <span class="font-semibold text-amber-600">1 pendiente</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sikkens -->
+          <div class="bg-surface-container-lowest rounded-lg border border-[#E0E0E0] shadow-ambient-1 p-5 hover:-translate-y-0.5 transition-all cursor-pointer">
+            <div class="flex items-center gap-3 mb-4">
+              <div class="w-12 h-12 rounded-xl bg-amber-50 flex items-center justify-center font-bold text-amber-700 text-lg">SK</div>
+              <div>
+                <h3 class="font-bold text-on-surface text-sm">Sikkens</h3>
+                <p class="text-xs text-on-surface-variant">Barnices y lacas</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-1 mb-3">
+              <span class="material-symbols-outlined text-amber-400 text-[16px]" style="font-variation-settings:'FILL' 1">star</span>
+              <span class="material-symbols-outlined text-amber-400 text-[16px]" style="font-variation-settings:'FILL' 1">star</span>
+              <span class="material-symbols-outlined text-amber-400 text-[16px]" style="font-variation-settings:'FILL' 1">star</span>
+              <span class="material-symbols-outlined text-amber-400 text-[16px]" style="font-variation-settings:'FILL' 1">star</span>
+              <span class="material-symbols-outlined text-amber-400 text-[16px]" style="font-variation-settings:'FILL' 0.5">star_half</span>
+              <span class="text-xs font-semibold text-on-surface-variant ml-1">4.5</span>
+            </div>
+            <div class="space-y-1.5 text-xs">
+              <div class="flex justify-between">
+                <span class="text-on-surface-variant">Último pedido</span>
+                <span class="font-semibold text-on-surface">12/05/2026</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-on-surface-variant">Total YTD</span>
+                <span class="font-semibold text-on-surface">$187,500</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-on-surface-variant">OC abiertas</span>
+                <span class="font-semibold text-emerald-600">Sin pendientes</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Montana Ferretería -->
+          <div class="bg-surface-container-lowest rounded-lg border border-[#E0E0E0] shadow-ambient-1 p-5 hover:-translate-y-0.5 transition-all cursor-pointer">
+            <div class="flex items-center gap-3 mb-4">
+              <div class="w-12 h-12 rounded-xl bg-teal-50 flex items-center justify-center font-bold text-teal-700 text-lg">MF</div>
+              <div>
+                <h3 class="font-bold text-on-surface text-sm">Montana Ferretería</h3>
+                <p class="text-xs text-on-surface-variant">Herramientas y accesorios</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-1 mb-3">
+              <span class="material-symbols-outlined text-amber-400 text-[16px]" style="font-variation-settings:'FILL' 1">star</span>
+              <span class="material-symbols-outlined text-amber-400 text-[16px]" style="font-variation-settings:'FILL' 1">star</span>
+              <span class="material-symbols-outlined text-amber-400 text-[16px]" style="font-variation-settings:'FILL' 1">star</span>
+              <span class="material-symbols-outlined text-amber-400 text-[16px]" style="font-variation-settings:'FILL' 1">star</span>
+              <span class="material-symbols-outlined text-on-surface-variant text-[16px]">star</span>
+              <span class="text-xs font-semibold text-on-surface-variant ml-1">4.0</span>
+            </div>
+            <div class="space-y-1.5 text-xs">
+              <div class="flex justify-between">
+                <span class="text-on-surface-variant">Último pedido</span>
+                <span class="font-semibold text-on-surface">05/05/2026</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-on-surface-variant">Total YTD</span>
+                <span class="font-semibold text-on-surface">$94,300</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-on-surface-variant">OC abiertas</span>
+                <span class="font-semibold text-emerald-600">Sin pendientes</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+</body>
+</html>
